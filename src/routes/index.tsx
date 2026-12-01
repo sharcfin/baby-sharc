@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/head";
+import { GITHUB_URL } from "@/lib/links";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -34,6 +35,19 @@ function Landing() {
           <Link to="/inputs" onClick={() => window.__lovableEvents?.track?.("project.calculator_entered", { destination: "inputs" })}>Use your own data</Link>
         </Button>
       </div>
+      <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        The project is also on GitHub, open for review and use directly.{" "}
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => window.__lovableEvents?.track?.("project.external_link_clicked", { action: "github_opened" })}
+          className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-primary"
+        >
+          Open it on GitHub
+          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+        </a>
+      </p>
     </section>
   );
 }

@@ -1,7 +1,10 @@
+import { QueryClient } from "@tanstack/react-query";
+import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Route as InputsRoute } from "@/routes/inputs";
 import { Route as SummaryRoute } from "@/routes/board-summary";
+import { routeTree } from "@/routeTree.gen";
 import { AppStateProvider } from "@/state/app-state";
 
 const track = vi.fn(() => null);
@@ -55,5 +58,20 @@ describe("Calculator analytics privacy", () => {
     await waitFor(() => expect(writeText).toHaveBeenCalledOnce());
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(track).not.toHaveBeenCalled();
+  });
+});
+
+describe("Landing page GitHub link", () => {
+  it("tracks the click as an action enum only, with no company data", async () => {
+    const router = createRouter({
+      routeTree,
+      history: createMemoryHistory({ initialEntries: ["/"] }),
+      context: { queryClient: new QueryClient() },
+    });
+    await router.load();
+    render(<RouterProvider router={router} />);
+    fireEvent.click(screen.getByRole("link", { name: /Open it on GitHub/i }));
+
+    expect(track.mock.calls).toEqual([["project.external_link_clicked", { action: "github_opened" }]]);
   });
 });
