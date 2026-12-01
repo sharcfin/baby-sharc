@@ -39,7 +39,7 @@ describe("Calculator analytics privacy", () => {
     const Summary = SummaryRoute.options.component;
     if (!Summary) throw new Error("Summary route has no component");
     render(<AppStateProvider><Summary /></AppStateProvider>);
-    fireEvent.click(screen.getByRole("button", { name: "Copy", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Copy$/ }));
     await waitFor(() => expect(track.mock.calls).toEqual([["project.calculator_interaction", {
       action: "summary_copied", own_data: false,
     }]]));
@@ -51,7 +51,7 @@ describe("Calculator analytics privacy", () => {
     const Summary = SummaryRoute.options.component;
     if (!Summary) throw new Error("Summary route has no component");
     render(<AppStateProvider><Summary /></AppStateProvider>);
-    fireEvent.click(screen.getByRole("button", { name: "Copy", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Copy$/ }));
     await waitFor(() => expect(writeText).toHaveBeenCalledOnce());
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(track).not.toHaveBeenCalled();
