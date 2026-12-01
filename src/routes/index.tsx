@@ -38,7 +38,7 @@ function Landing() {
         </div>
       </div>
       <p className="mt-10 max-w-2xl text-xl font-medium leading-snug sm:text-2xl">
-        The balance of people, AI, and systems behind every dollar.
+        The efficiency of people, AI, and systems behind every dollar.
       </p>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
         Most SaaS dashboards measure key revenue metrics. We measure the health behind each dollar.&nbsp;
