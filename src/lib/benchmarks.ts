@@ -13,7 +13,6 @@ export interface Band {
 export type Position = "top" | "aboveMedian" | "belowMedian" | "bottom";
 
 export const BENCHMARK_SOURCE = raw.source;
-export const BENCHMARKS_INTERACTIVE_URL = "https://www.benchmarkit.ai/2026-saas-ai-native-metrics";
 export const STAGES = raw.stages as { id: StageId; label: string }[];
 
 export function stageLabel(id: StageId): string {

@@ -219,5 +219,4 @@ Gross margin before product AI cost, comparable with classic SaaS.
 
 ## Benchmark sources
 
-- Benchmarkit 2026 B2B SaaS & AI-Native Metrics (calendar 2025 results, 342 companies). Primary source for every Benchmarked band.
-- Cross-checks, not displayed: High Alpha + Visible 2026 Startup Benchmarks Report; SaaS Capital 2026 private SaaS survey.
+- Peer benchmarks coming soon. Bands are built in but stay hidden until written permission to republish arrives.

@@ -4,6 +4,8 @@ Semantic versioning. Any formula change is a major version with a note on what c
 
 ## 1.0.0 (unreleased)
 
+- Peer benchmark suppression: metric tiles, the About page and the glossary page show only "Peer benchmarks coming soon", with no vendor name and no external benchmark links. The interactive benchmarks URL is removed from the code.
+
 - Renamed the tool to Sheena's SaaS + AI Efficiency Calculator across pages, navigation, metadata and summary exports; retained the supplied shark icon and existing URLs.
 
 - BS-005: Baby Sharc naming, final-domain canonical and share URLs, supplied brand share image at /og-image.png, pending-peer-benchmarks disclaimer, renamed repository link, and verified existing Sharc upgrade placements. Shared opportunity/read/watch-item thresholds include magic number below 0.75 (severe below 0.5); methodology and Larkspur tests updated. Decisions 15 and 16 added, 301 redirects verified, badge hidden. Benchmark history exposure remains an owner action, recorded in decision 13.

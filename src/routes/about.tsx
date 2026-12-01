@@ -1,7 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/head";
-import { BENCHMARK_SOURCE } from "@/lib/benchmarks";
-import { fmtMonthYearLong } from "@/lib/format";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -61,10 +59,9 @@ function About() {
 
       <Section title="Benchmarks">
         <p>
-          Benchmark bands come from Benchmarkit 2026, last updated{" "}
-          {fmtMonthYearLong(BENCHMARK_SOURCE.lastUpdated)}. The bands are built in but stay hidden until
-          Benchmarkit gives written permission to republish them. Metrics that belong to the resource-mix
-          framework have no public benchmark, so they carry no band at all.
+          Peer benchmarks coming soon. The bands are built in but stay hidden until written permission to
+          republish them arrives. Metrics that belong to the resource-mix framework have no public benchmark,
+          so they carry no band at all.
         </p>
       </Section>
 
