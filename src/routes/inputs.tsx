@@ -12,6 +12,7 @@ import { classTotal, functionTotal, summarizeWarnings } from "@/lib/validation";
 import { useAppState } from "@/state/app-state";
 
 export const Route = createFileRoute("/inputs")({
+  staticData: { sitemap: true },
   head: () => pageHead("Inputs", "Edit the monthly input grid, import or export CSV, and check that ARR and spend reconcile.", "/inputs"),
   component: Inputs,
 });

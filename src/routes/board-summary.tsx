@@ -8,6 +8,7 @@ import { pageHead } from "@/lib/head";
 import { useAppState } from "@/state/app-state";
 
 export const Route = createFileRoute("/board-summary")({
+  staticData: { sitemap: true },
   head: () => pageHead("Board summary", "A deterministic, MD&A-style board narrative built from every metric read. Copy, download as Markdown, or print to PDF.", "/board-summary"),
   component: BoardSummaryPage,
 });

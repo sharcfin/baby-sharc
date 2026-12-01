@@ -9,6 +9,7 @@ import { arrBridge, endingArr, t12mWindow } from "@/lib/metrics";
 import { useAppState } from "@/state/app-state";
 
 export const Route = createFileRoute("/growth")({
+  staticData: { sitemap: true },
   head: () => pageHead("Growth", "ARR bridge waterfall, monthly ARR, and net new ARR by component.", "/growth"),
   component: Growth,
 });

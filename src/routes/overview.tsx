@@ -7,6 +7,7 @@ import type { MetricId } from "@/lib/definitions";
 import { useAppState } from "@/state/app-state";
 
 export const Route = createFileRoute("/overview")({
+  staticData: { sitemap: true },
   head: () =>
     pageHead(
       "Overview",

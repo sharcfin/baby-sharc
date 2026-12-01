@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] SEO: Add a router-derived public sitemap, reference it in crawler rules, and align page search URLs with the custom domain
 - [x] Simplify homepage to the introduction only, with unframed layout and quieter spacing
 - [x] Landing page at /, calculator moved to /overview, new About page at /about
 - [ ] Get Benchmarkit written permission, then set VITE_SHOW_BENCHMARKS=true (waits on Sheena)

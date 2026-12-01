@@ -4,6 +4,7 @@ import { BENCHMARK_SOURCE } from "@/lib/benchmarks";
 import { fmtMonthYearLong } from "@/lib/format";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: () =>
     pageHead(
       "About",

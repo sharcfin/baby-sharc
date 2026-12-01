@@ -8,6 +8,7 @@ import { monthlyNetBurn, t12mWindow } from "@/lib/metrics";
 import { useAppState } from "@/state/app-state";
 
 export const Route = createFileRoute("/efficiency")({
+  staticData: { sitemap: true },
   head: () => pageHead("Efficiency and cash", "Net burn, burn multiple, runway, Rule of 40, FCF margin, and opex per dollar of net new ARR.", "/efficiency"),
   component: Efficiency,
 });

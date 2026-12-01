@@ -8,6 +8,7 @@ import { classSpend, RESOURCE_CLASSES, t12mWindow } from "@/lib/metrics";
 import { useAppState } from "@/state/app-state";
 
 export const Route = createFileRoute("/resource-mix")({
+  staticData: { sitemap: true },
   head: () => pageHead("Resource mix and AI", "Spend by resource class (People, Outsourced, AI, Systems, Other), productivity per employee, AI cost ratio, and AI margin drag.", "/resource-mix"),
   component: ResourceMix,
 });

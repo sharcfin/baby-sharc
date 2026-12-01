@@ -5,6 +5,7 @@ import { pageHead } from "@/lib/head";
 import { useAppState } from "@/state/app-state";
 
 export const Route = createFileRoute("/unit-economics")({
+  staticData: { sitemap: true },
   head: () => pageHead("Unit economics", "Gross margin, CAC, gross-margin-adjusted CAC payback, magic number, LTV, and LTV:CAC.", "/unit-economics"),
   component: UnitEconomics,
 });

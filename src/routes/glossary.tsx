@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/calc/AppShell";
 import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/glossary")({
+  staticData: { sitemap: true },
   head: () => pageHead("Glossary", "Every metric's definition and formula, with benchmark sources.", "/glossary"),
   component: Glossary,
 });

@@ -1,6 +1,6 @@
 import shareAsset from "@/assets/baby-sharc-share.png.asset.json";
 
-const SITE_URL = "https://baby-sharc-adventure.lovable.app";
+const SITE_URL = "https://babysharc.sharc.ai";
 const SHARE_IMAGE_URL = new URL(shareAsset.url, SITE_URL).href;
 
 export const APP_NAME = "SaaS + AI Efficiency Calculator";

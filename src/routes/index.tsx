@@ -6,6 +6,7 @@ import { pageHead } from "@/lib/head";
 import { GITHUB_URL } from "@/lib/links";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () =>
     pageHead(
       "Landing",

@@ -8,6 +8,7 @@ import { beginningArr, t12mWindow } from "@/lib/metrics";
 import { useAppState } from "@/state/app-state";
 
 export const Route = createFileRoute("/retention")({
+  staticData: { sitemap: true },
   head: () => pageHead("Retention", "GRR, NRR, and logo churn as T12M approximations, with a monthly trend.", "/retention"),
   component: Retention,
 });

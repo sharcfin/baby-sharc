@@ -19,6 +19,7 @@ import { Route as InputsRouteImport } from './routes/inputs'
 import { Route as OverviewRouteImport } from './routes/overview'
 import { Route as ResourceMixRouteImport } from './routes/resource-mix'
 import { Route as RetentionRouteImport } from './routes/retention'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as UnitEconomicsRouteImport } from './routes/unit-economics'
 
 const IndexRoute = IndexRouteImport.update({
@@ -71,6 +72,11 @@ const RetentionRoute = RetentionRouteImport.update({
   path: '/retention',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UnitEconomicsRoute = UnitEconomicsRouteImport.update({
   id: '/unit-economics',
   path: '/unit-economics',
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/overview': typeof OverviewRoute
   '/resource-mix': typeof ResourceMixRoute
   '/retention': typeof RetentionRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unit-economics': typeof UnitEconomicsRoute
 }
 export interface FileRoutesByTo {
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/overview': typeof OverviewRoute
   '/resource-mix': typeof ResourceMixRoute
   '/retention': typeof RetentionRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unit-economics': typeof UnitEconomicsRoute
 }
 export interface FileRoutesById {
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   '/overview': typeof OverviewRoute
   '/resource-mix': typeof ResourceMixRoute
   '/retention': typeof RetentionRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unit-economics': typeof UnitEconomicsRoute
 }
 export interface FileRouteTypes {
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
     | '/overview'
     | '/resource-mix'
     | '/retention'
+    | '/sitemap.xml'
     | '/unit-economics'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -143,6 +153,7 @@ export interface FileRouteTypes {
     | '/overview'
     | '/resource-mix'
     | '/retention'
+    | '/sitemap.xml'
     | '/unit-economics'
   id:
     | '__root__'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/overview'
     | '/resource-mix'
     | '/retention'
+    | '/sitemap.xml'
     | '/unit-economics'
   fileRoutesById: FileRoutesById
 }
@@ -170,6 +182,7 @@ export interface RootRouteChildren {
   OverviewRoute: typeof OverviewRoute
   ResourceMixRoute: typeof ResourceMixRoute
   RetentionRoute: typeof RetentionRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UnitEconomicsRoute: typeof UnitEconomicsRoute
 }
 
@@ -245,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RetentionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/unit-economics': {
       id: '/unit-economics'
       path: '/unit-economics'
@@ -266,6 +286,7 @@ const rootRouteChildren: RootRouteChildren = {
   OverviewRoute: OverviewRoute,
   ResourceMixRoute: ResourceMixRoute,
   RetentionRoute: RetentionRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   UnitEconomicsRoute: UnitEconomicsRoute,
 }
 export const routeTree = rootRouteImport
