@@ -10,11 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as BoardSummaryRouteImport } from './routes/board-summary'
 import { Route as EfficiencyRouteImport } from './routes/efficiency'
 import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as GrowthRouteImport } from './routes/growth'
 import { Route as InputsRouteImport } from './routes/inputs'
+import { Route as OverviewRouteImport } from './routes/overview'
 import { Route as ResourceMixRouteImport } from './routes/resource-mix'
 import { Route as RetentionRouteImport } from './routes/retention'
 import { Route as UnitEconomicsRouteImport } from './routes/unit-economics'
@@ -22,6 +24,11 @@ import { Route as UnitEconomicsRouteImport } from './routes/unit-economics'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BoardSummaryRoute = BoardSummaryRouteImport.update({
@@ -49,6 +56,11 @@ const InputsRoute = InputsRouteImport.update({
   path: '/inputs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OverviewRoute = OverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourceMixRoute = ResourceMixRouteImport.update({
   id: '/resource-mix',
   path: '/resource-mix',
@@ -67,22 +79,26 @@ const UnitEconomicsRoute = UnitEconomicsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/board-summary': typeof BoardSummaryRoute
   '/efficiency': typeof EfficiencyRoute
   '/glossary': typeof GlossaryRoute
   '/growth': typeof GrowthRoute
   '/inputs': typeof InputsRoute
+  '/overview': typeof OverviewRoute
   '/resource-mix': typeof ResourceMixRoute
   '/retention': typeof RetentionRoute
   '/unit-economics': typeof UnitEconomicsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/board-summary': typeof BoardSummaryRoute
   '/efficiency': typeof EfficiencyRoute
   '/glossary': typeof GlossaryRoute
   '/growth': typeof GrowthRoute
   '/inputs': typeof InputsRoute
+  '/overview': typeof OverviewRoute
   '/resource-mix': typeof ResourceMixRoute
   '/retention': typeof RetentionRoute
   '/unit-economics': typeof UnitEconomicsRoute
@@ -90,11 +106,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/board-summary': typeof BoardSummaryRoute
   '/efficiency': typeof EfficiencyRoute
   '/glossary': typeof GlossaryRoute
   '/growth': typeof GrowthRoute
   '/inputs': typeof InputsRoute
+  '/overview': typeof OverviewRoute
   '/resource-mix': typeof ResourceMixRoute
   '/retention': typeof RetentionRoute
   '/unit-economics': typeof UnitEconomicsRoute
@@ -103,33 +121,39 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/board-summary'
     | '/efficiency'
     | '/glossary'
     | '/growth'
     | '/inputs'
+    | '/overview'
     | '/resource-mix'
     | '/retention'
     | '/unit-economics'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/board-summary'
     | '/efficiency'
     | '/glossary'
     | '/growth'
     | '/inputs'
+    | '/overview'
     | '/resource-mix'
     | '/retention'
     | '/unit-economics'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/board-summary'
     | '/efficiency'
     | '/glossary'
     | '/growth'
     | '/inputs'
+    | '/overview'
     | '/resource-mix'
     | '/retention'
     | '/unit-economics'
@@ -137,11 +161,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   BoardSummaryRoute: typeof BoardSummaryRoute
   EfficiencyRoute: typeof EfficiencyRoute
   GlossaryRoute: typeof GlossaryRoute
   GrowthRoute: typeof GrowthRoute
   InputsRoute: typeof InputsRoute
+  OverviewRoute: typeof OverviewRoute
   ResourceMixRoute: typeof ResourceMixRoute
   RetentionRoute: typeof RetentionRoute
   UnitEconomicsRoute: typeof UnitEconomicsRoute
@@ -154,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/board-summary': {
@@ -191,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InputsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/overview': {
+      id: '/overview'
+      path: '/overview'
+      fullPath: '/overview'
+      preLoaderRoute: typeof OverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resource-mix': {
       id: '/resource-mix'
       path: '/resource-mix'
@@ -217,11 +257,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   BoardSummaryRoute: BoardSummaryRoute,
   EfficiencyRoute: EfficiencyRoute,
   GlossaryRoute: GlossaryRoute,
   GrowthRoute: GrowthRoute,
   InputsRoute: InputsRoute,
+  OverviewRoute: OverviewRoute,
   ResourceMixRoute: ResourceMixRoute,
   RetentionRoute: RetentionRoute,
   UnitEconomicsRoute: UnitEconomicsRoute,
