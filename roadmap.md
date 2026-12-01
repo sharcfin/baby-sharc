@@ -1,6 +1,7 @@
 # Roadmap
 
 - [x] Landing page: state that GitHub access is for transparency and that using the contents requires approval
+- [x] Show the selected or uploaded company name on every calculator screen, including Overview
 - [ ] License: decide whether the MIT LICENSE file is replaced by an all-rights-reserved reuse-by-approval notice (waits on Sheena; MIT currently grants reuse publicly)
 
 - [x] BS-006: Amend decisions, remove the benchmark-derived test band, document ARR chaining, add the warning tooltip, and correct cash-flow-positive and partial-period labels with regression tests

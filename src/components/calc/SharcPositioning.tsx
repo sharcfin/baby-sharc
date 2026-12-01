@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { CompanyName } from "@/components/calc/AppShell";
 import { Button } from "@/components/ui/button";
 import { beginOverviewVisit, POSITIONING, saveOverviewPreference, SHARC_URL } from "@/lib/positioning";
 
@@ -26,6 +27,7 @@ export function OverviewIntro() {
         >
           {expanded ? "Less" : "More"}
         </Button>
+        <CompanyName className="ml-auto" />
       </div>
       <div id="overview-positioning-details" hidden={!expanded} className="mt-3 max-w-3xl space-y-3 text-sm text-muted-foreground">
         <p>{POSITIONING.intro}</p>

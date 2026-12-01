@@ -33,6 +33,22 @@ export function SharkMark({ size = 32 }: { size?: number }) {
   return <img src={iconAsset.url} width={size} height={size} alt="" aria-hidden="true" className="shrink-0 object-contain" />;
 }
 
+/** The company whose numbers are on screen: the chosen example or the uploaded one. */
+export function CompanyName({ className = "" }: { className?: string }) {
+  const { dataset } = useAppState();
+  return (
+    <p className={`flex min-w-0 items-center gap-2 ${className}`}>
+      <span className="text-xs uppercase tracking-[0.02em] text-muted-foreground">Company</span>
+      <span
+        className="max-w-56 truncate rounded-md border border-border bg-surface px-2 py-0.5 text-sm font-semibold"
+        title={dataset.companyName}
+      >
+        {dataset.companyName}
+      </span>
+    </p>
+  );
+}
+
 const selectCls =
   "h-8 rounded-md border border-border bg-background px-2 text-sm text-foreground tabular";
 
@@ -161,7 +177,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 export function PageHeader({ title, intro }: { title: string; intro?: string }) {
   return (
     <div className="mb-6">
-      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <CompanyName />
+      </div>
       {intro ? <p className="mt-1 max-w-2xl text-muted-foreground">{intro}</p> : null}
     </div>
   );

@@ -4,6 +4,8 @@ Semantic versioning. Any formula change is a major version with a note on what c
 
 ## 1.0.0 (unreleased)
 
+- Company label on every calculator screen: the selected example or the uploaded company name now shows at the top right of each screen, including Overview, and follows the example switch and the Inputs company-name field. The landing and About pages stay free of it.
+
 - License: MIT removed; the code is all rights reserved and reuse requires written approval (README and landing page).
 - GitHub access framing: the landing page now says the repository is there for transparency and that using its contents requires approval, replacing the earlier "open for review and direct use" wording.
 

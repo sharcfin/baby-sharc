@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OverviewIntro, SharcUpgrade } from "@/components/calc/SharcPositioning";
 import { beginOverviewVisit, OVERVIEW_INTRO_KEY, saveOverviewPreference } from "@/lib/positioning";
+import { AppStateProvider } from "@/state/app-state";
 
 beforeEach(() => localStorage.clear());
 afterEach(() => {
@@ -41,7 +42,7 @@ describe("Overview intro preference", () => {
   });
 
   it("saves changes made through the collapse control", () => {
-    render(<OverviewIntro />);
+    render(<AppStateProvider><OverviewIntro /></AppStateProvider>);
     fireEvent.click(screen.getByRole("button", { name: "Less" }));
     expect(beginOverviewVisit(localStorage)).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "More" }));
