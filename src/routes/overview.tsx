@@ -38,20 +38,23 @@ function Overview() {
         title="Overview"
         intro="Most SaaS dashboards measure revenue. This one also measures how revenue gets produced: the balance of people, AI, and systems behind every dollar."
       />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="min-w-0">
       <TileGrid>
         {HEADLINE.map((id) => (
           <MetricTile key={id} id={id} tile={report.tiles[id]} />
         ))}
       </TileGrid>
-      <section aria-labelledby="opps" className="mt-8">
-        <h2 id="opps" className="text-lg font-semibold">Top efficiency opportunities</h2>
+      </div>
+      <aside aria-labelledby="opps" className="rounded-lg border border-border bg-surface p-4 lg:self-start">
+        <h2 id="opps" className="text-base font-semibold">Top efficiency opportunities</h2>
         <p className="mt-1 text-sm text-muted-foreground">Fixed rules of thumb applied to your numbers, biggest gap first. No AI, nothing leaves your browser.</p>
         {opps.length === 0 ? (
           <p className="mt-3 text-sm">No metric is past its rule-of-thumb threshold for this period.</p>
         ) : (
-          <ol className="mt-3 grid gap-3 md:grid-cols-3">
+          <ol className="mt-3 flex flex-col gap-3">
             {opps.map((o) => (
-              <li key={o.id} className="rounded-lg border border-border p-4">
+              <li key={o.id} className="rounded-lg border border-border bg-background p-3">
                 <h3 className="font-semibold">{o.title}</h3>
                 <p className="mt-1 text-sm tabular text-primary">{o.value}</p>
                 <p className="mt-2 text-sm text-muted-foreground">{o.why}</p>
@@ -62,7 +65,8 @@ function Overview() {
             ))}
           </ol>
         )}
-      </section>
+      </aside>
+      </div>
     </>
   );
 }
