@@ -23,14 +23,27 @@ export const NAV = [
 /** Pages that explain the tool rather than measure a company. */
 const MARKETING_PATHS = new Set<string>(["/", "/about"]);
 
-export function SwMark({ size = 32 }: { size?: number }) {
+/** Baby hammerhead mark. Path data matches public/favicon.svg. */
+export function SharkMark({ size = 32 }: { size?: number }) {
   return (
     <span
       aria-hidden
-      className="inline-flex shrink-0 items-center justify-center bg-primary font-extrabold text-primary-foreground"
-      style={{ width: size, height: size, fontSize: size * 0.45, letterSpacing: "-0.02em" }}
+      className="inline-flex shrink-0 items-center justify-center bg-primary text-primary-foreground"
+      style={{ width: size, height: size }}
     >
-      sw
+      <svg
+        viewBox="0 0 64 64"
+        width={size * 0.86}
+        height={size * 0.86}
+        fill="currentColor"
+      >
+        <path
+          fillRule="evenodd"
+          d="M16 9 L28 9 C30 9 31 10.5 32 12 C33 10.5 34 9 36 9 L48 9 C52 9 56 12 56 17 C56 22 52 25 48 25 L16 25 C12 25 8 22 8 17 C8 12 12 9 16 9 Z M13 17 A4 4 0 1 0 21 17 A4 4 0 1 0 13 17 Z M43 17 A4 4 0 1 0 51 17 A4 4 0 1 0 43 17 Z"
+        />
+        <path d="M26 23 C21 31 24 41 29 47 L35 47 C40 41 43 31 38 23 Z" />
+        <path d="M29 46 L18 59 C27 52 37 52 46 59 L35 46 Z" />
+      </svg>
     </span>
   );
 }
@@ -51,7 +64,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="no-print sticky top-0 z-30 border-b border-border bg-background">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 md:px-6">
           <Link to="/" className="flex min-w-0 items-center gap-2">
-            <SwMark />
+            <SharkMark />
             <span className="truncate text-sm font-semibold">SaaS + AI Efficiency Calculator</span>
           </Link>
           <div className="ml-auto flex flex-wrap items-center gap-2">
