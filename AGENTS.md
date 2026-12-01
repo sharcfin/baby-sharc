@@ -33,6 +33,7 @@ use the editor.
 
 - v1 is browser-only: no backend, database or API keys. User inputs live in localStorage via `src/state/app-state.tsx`. Why: numbers never leave the user's device.
 - All metric math lives in `src/lib/metrics.ts` (pure, one function per metric); formula text lives only in `src/lib/definitions.ts`. Why: one auditable source.
+- Label partial trailing results in the metric engine, and aggregate-only results in the report; preserve annualized notes through derived metrics. Why: tiles and exports use the same period semantics.
 - `docs/glossary.md` and `src/test/fixtures/larkspur-board-summary.md` are generated from the code and checked by tests; update them deliberately when formulas or read templates change. Why: word-for-word match.
 - Reads and the board summary are deterministic templates in `src/lib/report.ts` and `src/lib/boardSummary.ts`; no AI calls. Why: auditable text.
 - Benchmark bands are gated by `SHOW_BENCHMARKS` (`VITE_SHOW_BENCHMARKS`), off by default. Why: republishing needs Benchmarkit permission.

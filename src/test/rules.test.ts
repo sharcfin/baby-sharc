@@ -30,10 +30,10 @@ describe("reconciliation checks", () => {
 describe("benchmark positions", () => {
   it("lower-is-better metrics flip direction", () => {
     // Synthetic band: the repo holds no licensed benchmark figures.
-    const band: Band = { p25: 0.6, median: 1.3, p75: 1.7, lowerIsBetter: true, allStages: false };
+    const band: Band = { p25: 1.0, median: 2.0, p75: 3.0, lowerIsBetter: true, allStages: false };
     expect(positionOf(0.5, band)).toBe("top");
-    expect(positionOf(1.58, band)).toBe("belowMedian");
-    expect(positionOf(2.0, band)).toBe("bottom");
+    expect(positionOf(2.5, band)).toBe("belowMedian");
+    expect(positionOf(3.5, band)).toBe("bottom");
   });
   it("placeholder figures produce no band", () => {
     expect(getBand("burnMultiple", "5to20")).toBeNull();

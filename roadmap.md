@@ -1,10 +1,12 @@
 # Roadmap
 
+- [x] BS-006: Amend decisions, remove the benchmark-derived test band, document ARR chaining, add the warning tooltip, and correct cash-flow-positive and partial-period labels with regression tests
+- [x] BS-006: Add supplied Stillwater and Copperline CSV fixtures and verify all ticket results; review expected-results.md and re-import the supplied Larkspur baseline (121 tests pass; desktop and mobile uploads verified)
+
 - [x] Rename the calculator throughout the app and exports, refresh the share thumbnail, and retain the cute shark icon and existing addresses
 
-- [ ] BS-005: Make the old repository private immediately, then publish only a fresh cleaned repository without benchmark history (owner confirmed privacy is not yet changed)
+- [ ] Benchmark history: if permission is declined, publish a fresh clean repository and archive the old one before confirming removal (waits on Benchmarkit's reply and owner action; BS-006 supersedes immediate containment request)
 - [x] BS-005: Correct branding, canonical/share URLs, disclaimer, repository link and shared efficiency thresholds; update tests and documentation
-- [ ] BS-005: Rename/create the cleaned baby-sharc repository, set description/website/topics, enable secret scanning with push protection and Dependabot, disable Wikis (waits on GitHub owner)
 - [ ] BS-005: Verify LinkedIn Post Inspector and Slack share previews (waits on publishing and external preview refresh)
 - [x] BS-005: Verify both secondary-domain and default-hosting redirects return 301 to the final primary domain
 

@@ -4,6 +4,7 @@ import { BENCHMARK_SOURCE, type Band, type Position } from "@/lib/benchmarks";
 import { DEF, type MetricId } from "@/lib/definitions";
 import type { Tile } from "@/lib/report";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const POS_COLOR: Record<Position, string> = {
@@ -59,9 +60,9 @@ export function MetricTile({ tile, id, extraNote }: { tile: Tile; id: MetricId; 
         <h3 className="text-[13px] font-medium uppercase tracking-[0.02em] text-muted-foreground">{def.label}</h3>
         <Tooltip>
           <TooltipTrigger asChild>
-            <button type="button" aria-label={`Formula for ${def.label}`} className="shrink-0 rounded text-muted-foreground hover:text-foreground">
+            <Button type="button" variant="ghost" size="icon" aria-label={`Formula for ${def.label}`} className="h-4 w-4 shrink-0 rounded p-0 text-muted-foreground hover:text-foreground">
               <Info className="h-4 w-4" />
-            </button>
+            </Button>
           </TooltipTrigger>
           <TooltipContent className="max-w-xs bg-foreground text-background">
             <p className="font-medium">Formula</p>
@@ -74,9 +75,9 @@ export function MetricTile({ tile, id, extraNote }: { tile: Tile; id: MetricId; 
         {nm ? (
           <Tooltip>
             <TooltipTrigger asChild>
-              <button type="button" className="tabular text-[28px] font-semibold leading-tight underline decoration-dotted underline-offset-4">
+               <Button type="button" variant="link" className={cn("h-auto whitespace-normal p-0 text-left text-foreground underline decoration-dotted underline-offset-4", tile.result.display ? "text-xl font-semibold leading-tight" : "tabular text-[28px] font-semibold leading-tight")}>
                 {tile.value}
-              </button>
+               </Button>
             </TooltipTrigger>
             <TooltipContent className="max-w-xs bg-foreground text-background">{tile.result.reason}</TooltipContent>
           </Tooltip>

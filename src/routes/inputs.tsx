@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { PageHeader } from "@/components/calc/AppShell";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Info } from "lucide-react";
 import { parseCsv, toCsv } from "@/lib/csv";
 import { FIELDS } from "@/lib/fields";
 import { addMonths, fmtMonthLabel } from "@/lib/format";
@@ -163,7 +165,19 @@ function Inputs() {
         ) : warnings.length === 0 ? null : (
           <ul className="mt-2 space-y-1 text-sm">
             {warnings.map((w, i) => (
-              <li key={i}><span className="font-semibold">{fmtMonthLabel(w.month)} · {CHECK_LABEL[w.kind]}:</span> {w.message}</li>
+              <li key={i}>
+                <span className="font-semibold">{fmtMonthLabel(w.month)} · {CHECK_LABEL[w.kind]}:</span> {w.message}
+                {w.kind === "arr" && w.category === "totals" ? (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button type="button" variant="ghost" size="icon" aria-label="ARR carried-forward rule" className="ml-1 inline-flex h-5 w-5 p-0 align-middle text-muted-foreground">
+                        <Info className="h-4 w-4" />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>Metrics use ARR carried forward from your first month.</TooltipContent>
+                  </Tooltip>
+                ) : null}
+              </li>
             ))}
           </ul>
         )}

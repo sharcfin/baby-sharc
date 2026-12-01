@@ -64,7 +64,7 @@ export function positionPhrase(id: MetricId, pos: Position, band: Band, stage: S
 
 export function buildReport(ds: Dataset, end: number, stage: StageId, showBenchmarks: boolean): Report {
   const rows = ds.rows;
-  const { start } = M.t12mWindow(end);
+  const { start, months } = M.t12mWindow(end);
   const bridge = M.arrBridge(rows, start, end);
   const mix = M.resourceMix(rows, end);
   const ai = M.totalAiSpend(rows, end);
@@ -72,9 +72,9 @@ export function buildReport(ds: Dataset, end: number, stage: StageId, showBenchm
   const results: Record<MetricId, MetricResult> = {
     endingArr: { value: M.endingArr(rows, end) },
     arrGrowth: M.arrGrowth(rows, end),
-    netNewArr: { value: M.netNewArr(rows, start, end) },
+    netNewArr: { value: M.netNewArr(rows, start, end), ...(months < 12 ? { note: `${months}-month` } : {}) },
     mrr: M.mrr(rows, end),
-    arrBridge: { value: bridge.end },
+    arrBridge: { value: bridge.end, ...(months < 12 ? { note: `${months}-month` } : {}) },
     logoChurn: M.logoChurn(rows, end),
     grr: M.grr(rows, end),
     nrr: M.nrr(rows, end),
@@ -94,8 +94,8 @@ export function buildReport(ds: Dataset, end: number, stage: StageId, showBenchm
     arrPerEmployee: M.arrPerEmployee(rows, end),
     gpPerEmployee: M.grossProfitPerEmployee(rows, end),
     peopleCostRatio: M.peopleCostRatio(rows, end),
-    resourceMix: mix ? { value: Math.max(...Object.values(mix.share)) } : { value: null, reason: "No spend entered." },
-    totalAiSpend: { value: ai.total },
+    resourceMix: mix ? { value: Math.max(...Object.values(mix.share)), ...(months < 12 ? { note: `${months}-month` } : {}) } : { value: null, reason: "No spend entered." },
+    totalAiSpend: { value: ai.total, ...(months < 12 ? { note: `${months}-month` } : {}) },
     aiCostRatio: M.aiCostRatio(rows, end),
     aiMarginDrag: M.aiMarginDrag(rows, end),
     gmExAi: M.grossMarginExAi(rows, end),
@@ -148,7 +148,8 @@ export function buildReport(ds: Dataset, end: number, stage: StageId, showBenchm
     const { start: s, months } = M.t12mWindow(end);
     let churned = 0;
     for (let i = s; i <= end; i++) churned += rows[i]?.churnedCustomers ?? 0;
-    return withPos(`${pct1(v("logoChurn") ?? 0)}% of customers gave notice over the last 12 months, about ${fmtInt(churned / months)} a month`, "logoChurn", "; ");
+    const period = months < 12 ? `Annualized logo churn is ${pct1(v("logoChurn") ?? 0)}% over ${months} months` : `${pct1(v("logoChurn") ?? 0)}% of customers gave notice over the last 12 months`;
+    return withPos(`${period}, about ${fmtInt(churned / months)} a month`, "logoChurn", "; ");
   };
   reads.grr = () => {
     const x = v("grr") ?? 0;

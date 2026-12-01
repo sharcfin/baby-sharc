@@ -10,6 +10,10 @@ All formulas live in `src/lib/metrics.ts`, one pure function per metric, and the
 
 ## Lineage
 
+### Ending ARR
+
+ARR is carried forward from month one's beginning ARR plus each month's New and Expansion ARR, less Contraction and Churned ARR. Beginning ARR typed into later months is checked against the bridge, not used in metrics. A typed value that does not tie is flagged on Inputs and never changes the calculated ARR series.
+
 | Metric | Inputs |
 | --- | --- |
 | ARR, net new ARR, ARR growth | Beginning ARR (month 1), New, Expansion, Contraction, Churned ARR |
@@ -29,8 +33,12 @@ All formulas live in `src/lib/metrics.ts`, one pure function per metric, and the
 - Under 13 months: ARR growth, GRR, NRR, Rule of 40, burn multiple.
 - No prior-quarter S&M: CAC, CAC payback, magic number ("Needs one prior quarter of S&M.").
 - Zero new customers: CAC. Net new ARR at or below zero: burn multiple, opex per $ of net new ARR.
-- Zero or negative burn: runway shows "Cash-flow positive".
+- Zero or negative burn: burn multiple (with the required 13 months) and runway show "Cash-flow positive", with their reason available as a tooltip.
 - Gross margin at or below zero: CAC payback, LTV. Zero logo churn: LTV.
+
+### Partial trailing periods
+
+Results calculated over fewer than 12 months carry an "{n}-month" note, including opex per $ of net new ARR, net new ARR, the ARR bridge, FCF margin, net burn, people cost ratio, resource mix, total AI spend, AI cost ratio, AI margin drag and gross margin ex-AI. Net burn counts only months with a prior cash balance. Annualized results (logo churn, LTV, LTV:CAC, revenue per employee and gross profit per employee) retain the "annualized" note. Metrics that require 13 months remain n/m instead of presenting a partial result. Quarter and latest-month metrics do not receive a trailing-period note.
 
 ## Checks
 

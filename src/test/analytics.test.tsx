@@ -6,6 +6,7 @@ import { Route as InputsRoute } from "@/routes/inputs";
 import { Route as SummaryRoute } from "@/routes/board-summary";
 import { routeTree } from "@/routeTree.gen";
 import { AppStateProvider } from "@/state/app-state";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const track = vi.fn(() => null);
 const writeText = vi.fn();
@@ -27,7 +28,7 @@ describe("Calculator analytics privacy", () => {
   it("tracks input edits without including the financial value or company name", () => {
     const Inputs = InputsRoute.options.component;
     if (!Inputs) throw new Error("Inputs route has no component");
-    render(<AppStateProvider><Inputs /></AppStateProvider>);
+    render(<TooltipProvider><AppStateProvider><Inputs /></AppStateProvider></TooltipProvider>);
     const cell = screen.getAllByRole("spinbutton")[0];
     if (!cell) throw new Error("Inputs has no numeric cells");
     fireEvent.change(cell, { target: { value: "1234567" } });

@@ -29,6 +29,11 @@ export function t12mWindow(end: number): { start: number; months: number } {
   const months = Math.min(12, end + 1);
   return { start: end - months + 1, months };
 }
+/** Labels unannualized results calculated from a shorter trailing window. */
+function trailing(value: number, end: number): MetricResult {
+  const { months } = t12mWindow(end);
+  return ok(value, months < 12 ? `${months}-month` : undefined);
+}
 function monthsNeeded(end: number, need: number): string {
   const have = end + 1;
   return `Needs ${need} months of data; ${have} entered (${need - have} more).`;
@@ -136,7 +141,8 @@ export function grossMargin(rows: MonthInput[], end: number): MetricResult {
 }
 /** Gross margin over the T12M window. */
 export function grossMarginT12m(rows: MonthInput[], end: number): MetricResult {
-  return grossMarginRange(rows, t12mWindow(end).start, end);
+  const result = grossMarginRange(rows, t12mWindow(end).start, end);
+  return result.value === null ? result : trailing(result.value, end);
 }
 const PRIOR_Q = "Needs one prior quarter of S&M.";
 function priorQuarterSm(rows: MonthInput[], end: number): number | null {
@@ -186,7 +192,7 @@ export function ltvToCac(rows: MonthInput[], end: number): MetricResult {
   if (l.value === null) return l;
   const c = cac(rows, end);
   if (c.value === null) return c;
-  return ok(l.value / c.value);
+  return ok(l.value / c.value, l.note);
 }
 
 // ---------- Efficiency and cash ----------
@@ -206,15 +212,15 @@ export function netBurn(rows: MonthInput[], end: number): MetricResult {
   let t = 0;
   for (let i = start; i <= end; i++) t += monthBurn(rows, i);
   const months = end - start + 1;
-  return months < 12 ? ok(t, `${months} months`) : ok(t);
+  return months < 12 ? ok(t, `${months}-month`) : ok(t);
 }
 /** Burn multiple = T12M net burn ÷ T12M net new ARR. */
 export function burnMultiple(rows: MonthInput[], end: number): MetricResult {
   if (end < 12) return nm(monthsNeeded(end, 13));
+  const burn = netBurn(rows, end).value ?? 0;
+  if (burn <= 0) return nm("No net burn: the company is cash-flow positive.", "Cash-flow positive");
   const nna = netNewArr(rows, end - 11, end);
   if (nna <= 0) return nm("Net new ARR is zero or negative.");
-  const burn = netBurn(rows, end).value ?? 0;
-  if (burn <= 0) return nm("No net burn: the company is cash-flow positive.");
   return ok(burn / nna);
 }
 /** Runway (months) = Ending cash ÷ Average monthly net burn over the last three months. */
@@ -232,7 +238,7 @@ export function fcfMargin(rows: MonthInput[], end: number): MetricResult {
   const { start } = t12mWindow(end);
   const rev = sum(rows, start, end, (r) => r.revenue);
   if (rev <= 0) return nm("Revenue is zero.");
-  return ok(sum(rows, start, end, (r) => r.operatingCashFlow - r.capex) / rev);
+  return trailing(sum(rows, start, end, (r) => r.operatingCashFlow - r.capex) / rev, end);
 }
 /** Rule of 40 = ARR growth + FCF margin. */
 export function ruleOf40(rows: MonthInput[], end: number): MetricResult {
@@ -248,7 +254,7 @@ export function opexPerNetNewArr(rows: MonthInput[], end: number): MetricResult 
   const { start } = t12mWindow(end);
   const nna = netNewArr(rows, start, end);
   if (nna <= 0) return nm("Net new ARR is zero or negative.");
-  return ok(sum(rows, start, end, (r) => r.salesMarketing + r.otherOpex) / nna);
+  return trailing(sum(rows, start, end, (r) => r.salesMarketing + r.otherOpex) / nna, end);
 }
 
 // ---------- Productivity, resource mix, and AI ----------
@@ -288,7 +294,7 @@ export function peopleCostRatio(rows: MonthInput[], end: number): MetricResult {
   const { start } = t12mWindow(end);
   const rev = sum(rows, start, end, (r) => r.revenue);
   if (rev <= 0) return nm("Revenue is zero.");
-  return ok(sum(rows, start, end, (r) => r.peopleSpend) / rev);
+  return trailing(sum(rows, start, end, (r) => r.peopleSpend) / rev, end);
 }
 
 export type ResourceClass = "People" | "Outsourced" | "AI" | "Systems" | "Other";
@@ -335,21 +341,21 @@ export function aiCostRatio(rows: MonthInput[], end: number): MetricResult {
   const { start } = t12mWindow(end);
   const rev = sum(rows, start, end, (r) => r.revenue);
   if (rev <= 0) return nm("Revenue is zero.");
-  return ok(totalAiSpend(rows, end).total / rev);
+  return trailing(totalAiSpend(rows, end).total / rev, end);
 }
 /** AI margin drag (points) = Product AI cost ÷ Revenue, T12M. */
 export function aiMarginDrag(rows: MonthInput[], end: number): MetricResult {
   const { start } = t12mWindow(end);
   const rev = sum(rows, start, end, (r) => r.revenue);
   if (rev <= 0) return nm("Revenue is zero.");
-  return ok(sum(rows, start, end, (r) => r.productAiCost) / rev);
+  return trailing(sum(rows, start, end, (r) => r.productAiCost) / rev, end);
 }
 /** Gross margin ex-AI = (Revenue − Cost of revenue excl. AI) ÷ Revenue, T12M. */
 export function grossMarginExAi(rows: MonthInput[], end: number): MetricResult {
   const { start } = t12mWindow(end);
   const rev = sum(rows, start, end, (r) => r.revenue);
   if (rev <= 0) return nm("Revenue is zero.");
-  return ok((rev - sum(rows, start, end, (r) => r.costOfRevenueExAi)) / rev);
+  return trailing((rev - sum(rows, start, end, (r) => r.costOfRevenueExAi)) / rev, end);
 }
 
 /** T12M contraction + churned ARR, the dollars lost from the starting base. */
