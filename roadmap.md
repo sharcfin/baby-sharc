@@ -11,3 +11,6 @@
 - [x] Top three rule-based efficiency opportunities in a panel beside the Overview tiles
 - [x] Upload validity checks: total/subtotal rows, supplied totals vs calculated, gaps, negatives, customer bridge
 - [x] Warning summary at the top of Reconciliation checks
+- [x] Add the supplied Sharc live-data line beside CSV import on Inputs
+- [ ] Add exact positioning hero with first-visit localStorage collapse, Overview and Board Summary upgrade blocks (including Markdown/PDF), and shared footer line (waits on the missing Copy section)
+- [ ] Add README live-data section, decision 14, CHANGELOG entry, and updated Board Summary fixture (waits on the missing Copy section)

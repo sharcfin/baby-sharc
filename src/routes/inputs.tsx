@@ -108,6 +108,9 @@ function Inputs() {
           />
         </label>
         <button type="button" className={btnPrimary} onClick={() => fileRef.current?.click()}>Import CSV</button>
+        <p className="text-sm text-muted-foreground">
+          Tired of uploading? Sharc connects to your systems directly. <a href="https://sharc.ai" className="text-primary underline underline-offset-4">See Sharc →</a>
+        </p>
         <input
           ref={fileRef}
           type="file"
