@@ -1,3 +1,4 @@
+import { SampleSwitcher } from "@/components/calc/SampleSwitcher";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { PageHeader } from "@/components/calc/AppShell";
@@ -143,7 +144,12 @@ function Inputs() {
           window.__lovableEvents?.track?.("project.calculator_interaction", { action: "sample_reset", own_data: false });
         }} disabled={isSample}>Reset to sample</button>
       </div>
-      {isSample ? <p className="mb-4 text-sm text-muted-foreground">You are viewing the Larkspur sample. Editing any cell copies it into your own data.</p> : null}
+      {isSample ? (
+        <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+          <SampleSwitcher />
+          <p className="text-sm text-muted-foreground">You are viewing the {dataset.companyName} sample. Editing any cell copies it into your own data.</p>
+        </div>
+      ) : null}
       {notes.length > 0 ? (
         <section aria-label="Import notes" className="mb-4 rounded-md border border-border p-3 text-sm">
           <h2 className="font-semibold">Import notes</h2>

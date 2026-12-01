@@ -1,19 +1,21 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import sample from "@/data/larkspur.json";
 import { stageForArr } from "@/lib/benchmarks";
 import { SHOW_BENCHMARKS } from "@/lib/config";
 import { endingArr } from "@/lib/metrics";
+import { DEFAULT_SAMPLE, getSample, isSampleId, type SampleId } from "@/lib/samples";
 import { buildReport, type Report } from "@/lib/report";
 import type { Dataset, MonthInput, StageId } from "@/lib/types";
 
-const SAMPLE = sample as Dataset;
 const KEY_DATA = "saic:data:v1";
 const KEY_STAGE = "saic:stage:v1";
 const KEY_THEME = "saic:theme:v1";
+const KEY_SAMPLE = "saic:sample:v1";
 
 interface AppState {
   dataset: Dataset;
   isSample: boolean;
+  sampleId: SampleId;
+  setSampleId: (id: SampleId) => void;
   endIndex: number;
   setEndIndex: (i: number) => void;
   stage: StageId;
@@ -34,6 +36,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [userData, setUserDataState] = useState<Dataset | null>(null);
   const [endChoice, setEndChoice] = useState<number | null>(null);
   const [stageChoice, setStageChoice] = useState<StageId | null>(null);
+  const [sampleId, setSampleState] = useState<SampleId>(DEFAULT_SAMPLE);
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   // Browser storage is read after hydration so server and first client render match.
@@ -44,6 +47,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         const parsed = JSON.parse(raw) as Dataset;
         if (Array.isArray(parsed.rows) && parsed.rows.length > 0) setUserDataState(parsed);
       }
+      const sm = localStorage.getItem(KEY_SAMPLE);
+      if (isSampleId(sm)) setSampleState(sm);
       const st = localStorage.getItem(KEY_STAGE);
       if (st) setStageChoice(st as StageId);
       const th = localStorage.getItem(KEY_THEME);
@@ -58,6 +63,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
+  const SAMPLE = getSample(sampleId).dataset;
   const dataset = userData ?? SAMPLE;
   const last = dataset.rows.length - 1;
   const endIndex = endChoice !== null && endChoice <= last ? endChoice : last;
@@ -84,7 +90,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       persist(next);
       return next;
     });
-  }, []);
+  }, [SAMPLE]);
   const setCompanyName = useCallback((name: string) => {
     setUserDataState((prev) => {
       const base = prev ?? { companyName: name, rows: SAMPLE.rows.map((r) => ({ ...r })) };
@@ -92,11 +98,16 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       persist(next);
       return next;
     });
-  }, []);
+  }, [SAMPLE]);
   const resetToSample = useCallback(() => {
     setUserDataState(null);
     setEndChoice(null);
     persist(null);
+  }, []);
+  const setSampleId = useCallback((id: SampleId) => {
+    setSampleState(id);
+    setEndChoice(null);
+    try { localStorage.setItem(KEY_SAMPLE, id); } catch { /* ignore */ }
   }, []);
   const setStage = useCallback((s: StageId) => {
     setStageChoice(s);
@@ -113,7 +124,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const report = useMemo(() => buildReport(dataset, endIndex, stage, SHOW_BENCHMARKS), [dataset, endIndex, stage]);
 
   const value: AppState = {
-    dataset, isSample: userData === null, endIndex, setEndIndex: setEndChoice, stage, setStage,
+    dataset, isSample: userData === null, sampleId, setSampleId, endIndex, setEndIndex: setEndChoice, stage, setStage,
     theme, toggleTheme, report, setUserData, updateRows, setCompanyName, resetToSample,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
