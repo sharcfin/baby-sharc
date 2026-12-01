@@ -38,3 +38,5 @@ use the editor.
 - Benchmark bands are gated by `SHOW_BENCHMARKS` (`VITE_SHOW_BENCHMARKS`), off by default. Why: republishing needs Benchmarkit permission.
 - Larkspur expected values in `src/test/metrics.test.ts` come from the build spec; never edit them to make code pass.
 - No em dashes in copy, comments or docs.
+
+- Keep the landing introduction independent of calculator state, with calculator controls and benchmark disclaimers restricted to other pages. Why: the homepage stays uncluttered without changing the tool.

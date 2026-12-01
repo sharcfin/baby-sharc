@@ -1,6 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, Moon, Sun } from "lucide-react";
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import { BENCHMARK_SOURCE, STAGES } from "@/lib/benchmarks";
 import { DISCLAIMER } from "@/lib/boardSummary";
 import { fmtMonthLabel, fmtMonthYearLong } from "@/lib/format";
@@ -55,6 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { dataset, endIndex, setEndIndex, stage, setStage, theme, toggleTheme } = useAppState();
   const { pathname } = useLocation();
   const isMarketing = MARKETING_PATHS.has(pathname);
+  const isLanding = pathname === "/";
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -68,7 +70,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="truncate text-sm font-semibold">SaaS + AI Efficiency Calculator</span>
           </Link>
           <div className="ml-auto flex flex-wrap items-center gap-2">
-            {isMarketing ? (
+            {isLanding ? null : isMarketing ? (
               <Link
                 to="/overview"
                 className="inline-flex items-center gap-1 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
@@ -102,14 +104,16 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </label>
               </>
             )}
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               type="button"
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border hover:bg-surface"
+              className="h-8 w-8"
             >
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
+            </Button>
           </div>
         </div>
         {!isMarketing ? (
@@ -152,7 +156,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {children}
           </main>
           <footer className="no-print border-t border-border px-4 py-4 text-xs text-muted-foreground md:px-8">
-            <p>{DISCLAIMER} Benchmarks last updated: {fmtMonthYearLong(BENCHMARK_SOURCE.lastUpdated)}.</p>
+            {!isLanding ? <p>{DISCLAIMER} Benchmarks last updated: {fmtMonthYearLong(BENCHMARK_SOURCE.lastUpdated)}.</p> : null}
             <p className="mt-1">
               Made by Sheena Weinberg, founder of{" "}
               <a className="text-primary underline-offset-2 hover:underline" href="https://sharc.ai" target="_blank" rel="noreferrer">Sharc</a>
