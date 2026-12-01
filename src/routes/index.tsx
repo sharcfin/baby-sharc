@@ -28,13 +28,13 @@ function Landing() {
       </p>
       <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
         <Button asChild size="lg" className="h-12 px-6 shadow-none">
-          <Link to="/overview">
+          <Link to="/overview" onClick={() => window.__lovableEvents?.track?.("project.calculator_entered", { destination: "overview" })}>
             Open the calculator
             <ArrowRight aria-hidden="true" />
           </Link>
         </Button>
         <Button asChild variant="ghost" size="lg" className="h-12 px-6 text-muted-foreground">
-          <Link to="/inputs">Use your own data</Link>
+          <Link to="/inputs" onClick={() => window.__lovableEvents?.track?.("project.calculator_entered", { destination: "inputs" })}>Use your own data</Link>
         </Button>
       </div>
     </section>

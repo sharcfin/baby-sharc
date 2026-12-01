@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.calculator_entered": {
+      "event_schema_version": 1,
+      "description": "A visitor follows a landing-page link into the calculator or inputs.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "enum": [
+              "overview",
+              "inputs"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "destination"
+        ],
+        "type": "object"
+      }
+    },
+    "project.calculator_interaction": {
+      "event_schema_version": 1,
+      "description": "A calculator setting, input, import, export, reset, or summary output action succeeds. Print means the dialog was requested, not that a file was saved.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "period_changed",
+              "stage_changed",
+              "input_changed",
+              "csv_imported",
+              "csv_exported",
+              "sample_reset",
+              "month_added",
+              "month_removed",
+              "summary_copied",
+              "summary_downloaded",
+              "summary_print_requested"
+            ],
+            "type": "string"
+          },
+          "own_data": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "action",
+          "own_data"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

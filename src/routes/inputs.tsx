@@ -47,8 +47,12 @@ function Inputs() {
   const rows = dataset.rows;
   const warnings = report.warnings;
 
-  const setCell = (i: number, key: NumericField, n: number) =>
+  const setCell = (i: number, key: NumericField, n: number) => {
+    const row = rows[i];
+    if (!row || row[key] === n) return;
     updateRows((rs) => rs.map((r, j) => (j === i ? { ...r, [key]: n } : r)));
+    window.__lovableEvents?.track?.("project.calculator_interaction", { action: "input_changed", own_data: true });
+  };
 
   const onImport = async (file: File) => {
     const res = parseCsv(await file.text());
@@ -58,15 +62,23 @@ function Inputs() {
     }
     setError(null);
     setUserData({ companyName: isSample ? "Your company" : dataset.companyName, rows: res.rows });
+    window.__lovableEvents?.track?.("project.calculator_interaction", { action: "csv_imported", own_data: true });
   };
-  const addMonth = () =>
+  const addMonth = () => {
+    if (rows.length === 0) return;
     updateRows((rs) => {
       const last = rs[rs.length - 1];
       if (!last) return rs;
       const blank = { ...last, month: addMonths(last.month, 1) } as MonthInput;
       return [...rs, blank];
     });
-  const removeLast = () => updateRows((rs) => (rs.length > 1 ? rs.slice(0, -1) : rs));
+    window.__lovableEvents?.track?.("project.calculator_interaction", { action: "month_added", own_data: true });
+  };
+  const removeLast = () => {
+    if (rows.length <= 1) return;
+    updateRows((rs) => rs.slice(0, -1));
+    window.__lovableEvents?.track?.("project.calculator_interaction", { action: "month_removed", own_data: true });
+  };
   const mRow = rows[Math.min(mobileIdx, rows.length - 1)];
   const mi = Math.min(mobileIdx, rows.length - 1);
 
@@ -98,9 +110,15 @@ function Inputs() {
             e.target.value = "";
           }}
         />
-        <button type="button" className={btn} onClick={() => download(`${dataset.companyName.replace(/\W+/g, "-").toLowerCase() || "inputs"}.csv`, toCsv(rows), "text/csv")}>Export CSV</button>
+        <button type="button" className={btn} onClick={() => {
+          download(`${dataset.companyName.replace(/\W+/g, "-").toLowerCase() || "inputs"}.csv`, toCsv(rows), "text/csv");
+          window.__lovableEvents?.track?.("project.calculator_interaction", { action: "csv_exported", own_data: !isSample });
+        }}>Export CSV</button>
         <a className={btn} href="/larkspur-sample.csv" download>Sample CSV</a>
-        <button type="button" className={btn} onClick={resetToSample} disabled={isSample}>Reset to sample</button>
+        <button type="button" className={btn} onClick={() => {
+          resetToSample();
+          window.__lovableEvents?.track?.("project.calculator_interaction", { action: "sample_reset", own_data: false });
+        }} disabled={isSample}>Reset to sample</button>
       </div>
       {isSample ? <p className="mb-4 text-sm text-muted-foreground">You are viewing the Larkspur sample. Editing any cell copies it into your own data.</p> : null}
       {error ? <p role="alert" className="mb-4 rounded-md border border-pos-bottom bg-pos-bottom/10 p-3 text-sm">{error}</p> : null}

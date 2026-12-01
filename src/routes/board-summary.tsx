@@ -14,7 +14,7 @@ export const Route = createFileRoute("/board-summary")({
 const btn = "inline-flex items-center justify-center rounded-md border border-border px-3 py-1.5 text-sm hover:bg-surface";
 
 function BoardSummaryPage() {
-  const { report } = useAppState();
+  const { report, isSample } = useAppState();
   const [outlook, setOutlook] = useState("");
   const date = useMemo(() => new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }), []);
   const summary = buildBoardSummary(report, date);
@@ -24,6 +24,7 @@ function BoardSummaryPage() {
     try {
       await navigator.clipboard.writeText(md);
       toast.success("Board summary copied");
+      window.__lovableEvents?.track?.("project.calculator_interaction", { action: "summary_copied", own_data: !isSample });
     } catch {
       toast.error("Copy failed. Use Download instead.");
     }
@@ -35,6 +36,7 @@ function BoardSummaryPage() {
     a.download = `${report.companyName.replace(/\W+/g, "-").toLowerCase()}-board-summary.md`;
     a.click();
     URL.revokeObjectURL(url);
+    window.__lovableEvents?.track?.("project.calculator_interaction", { action: "summary_downloaded", own_data: !isSample });
   };
 
   return (
@@ -44,7 +46,10 @@ function BoardSummaryPage() {
         <div className="mb-6 flex flex-wrap gap-2">
           <button type="button" className={btn} onClick={() => void copy()}>Copy</button>
           <button type="button" className={btn} onClick={downloadMd}>Download Markdown</button>
-          <button type="button" className={btn} onClick={() => window.print()}>Print to PDF</button>
+          <button type="button" className={btn} onClick={() => {
+            window.print();
+            window.__lovableEvents?.track?.("project.calculator_interaction", { action: "summary_print_requested", own_data: !isSample });
+          }}>Print to PDF</button>
         </div>
       </div>
       <article className="max-w-3xl rounded-lg border border-border bg-background p-6 print:border-0 print:p-0">

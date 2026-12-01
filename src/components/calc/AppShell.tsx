@@ -53,7 +53,7 @@ const selectCls =
   "h-8 rounded-md border border-border bg-background px-2 text-sm text-foreground tabular";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { dataset, endIndex, setEndIndex, stage, setStage, theme, toggleTheme } = useAppState();
+  const { dataset, isSample, endIndex, setEndIndex, stage, setStage, theme, toggleTheme } = useAppState();
   const { pathname } = useLocation();
   const isMarketing = MARKETING_PATHS.has(pathname);
   const isLanding = pathname === "/";
@@ -87,7 +87,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                     aria-label="Period end month"
                     className={selectCls}
                     value={endIndex}
-                    onChange={(e) => setEndIndex(Number(e.target.value))}
+                    onChange={(e) => {
+                      setEndIndex(Number(e.target.value));
+                      window.__lovableEvents?.track?.("project.calculator_interaction", { action: "period_changed", own_data: !isSample });
+                    }}
                   >
                     {dataset.rows.map((r, i) => (
                       <option key={r.month} value={i}>T12M to {fmtMonthLabel(r.month)}</option>
@@ -96,7 +99,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </label>
                 <label className="flex items-center gap-1 text-xs text-muted-foreground">
                   ARR stage
-                  <select aria-label="ARR stage" className={selectCls} value={stage} onChange={(e) => setStage(e.target.value as StageId)}>
+                  <select aria-label="ARR stage" className={selectCls} value={stage} onChange={(e) => {
+                    setStage(e.target.value as StageId);
+                    window.__lovableEvents?.track?.("project.calculator_interaction", { action: "stage_changed", own_data: !isSample });
+                  }}>
                     {STAGES.map((s) => (
                       <option key={s.id} value={s.id}>{s.label}</option>
                     ))}
