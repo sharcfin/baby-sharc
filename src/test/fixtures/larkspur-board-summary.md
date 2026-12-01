@@ -1,6 +1,6 @@
 # Larkspur: Board summary
 
-Period: Jan 2026 to Dec 2026 · ARR stage: $5M–$20M. Prepared December 1, 2026 with the SaaS + AI Efficiency Calculator; benchmarks: hidden.
+Period: Jan 2026 to Dec 2026 · ARR stage: $5M–$20M. Prepared December 1, 2026 with Baby Sharc | SaaS + AI Efficiency Calculator; benchmarks: hidden.
 
 ## Highlights
 
@@ -15,7 +15,7 @@ Period: Jan 2026 to Dec 2026 · ARR stage: $5M–$20M. Prepared December 1, 2026
 
 ## Retention
 
-- You keep 83.4% of starting ARR before expansion.
+- You keep 83.4% of starting ARR before expansion. Contraction and churn are the first levers to review.
 - NRR is 104.7%. Existing customers grow the base by 4.7 points before any new customer.
 - 10.7% of customers gave notice over the last 12 months, about 3 a month.
 
@@ -40,7 +40,9 @@ Period: Jan 2026 to Dec 2026 · ARR stage: $5M–$20M. Prepared December 1, 2026
 
 ## Watch items
 
-- GRR is under 85% at 83.4%.
+- GRR is below 85% at 83.4%.
+- Magic number is under 0.75 at 0.65.
+- Rule of 40 is under 40% at -11.3%.
 
 ## Management outlook
 
@@ -56,6 +58,6 @@ This free version runs on numbers you enter or upload. Sharc connects the same m
 
 _Baby Sharc is a free preview of Sharc, the AI-native operating suite for finance and executive teams. Built by Sheena Weinberg._
 
-_For educational and benchmarking purposes; not financial or investment advice._
+_Educational and benchmarking only, not financial or investment advice. Peer benchmarks pending._
 
 _Retention uses a T12M approximation; Framework metrics have no public benchmark._

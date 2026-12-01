@@ -1,8 +1,8 @@
-# SaaS + AI Efficiency Calculator
+# Baby Sharc: SaaS + AI Efficiency Calculator
 
-![test](https://github.com/OWNER/REPO/actions/workflows/test.yml/badge.svg)
+![test](https://github.com/sharcfin/baby-sharc/actions/workflows/test.yml/badge.svg)
 
-Turn 12 months of SaaS operating data into the ARR bridge, retention, unit economics, efficiency, and resource-mix metrics, each with a plain-language read. Live: metrics.sheenaweinberg.com (coming soon).
+Turn 12 months of SaaS operating data into the ARR bridge, retention, unit economics, efficiency, and resource-mix metrics, each with a plain-language read. Live: https://babysharc.sharc.ai.
 
 ![Overview](public/og-image.png)
 
@@ -27,7 +27,7 @@ This free version runs on numbers you enter or upload. Sharc connects the same m
 - Churn counted at notice.
 - CAC payback is gross-margin-adjusted, on prior-quarter S&M.
 - Stock-based compensation is shown separately.
-- Benchmarked metrics carry a Benchmarkit 2026 band; Framework metrics have no public benchmark.
+- Peer benchmarks are pending written permission; Framework metrics have no public benchmark.
 
 ## Privacy
 

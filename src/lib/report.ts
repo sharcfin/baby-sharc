@@ -7,6 +7,7 @@ import { DEF, type MetricId } from "./definitions";
 import { addMonths, fmtDollarRatio, fmtInt, fmtMoney, fmtMonthYearLong, fmtMonths, fmtNum1, fmtPct, fmtRatio } from "./format";
 import * as M from "./metrics";
 import type { Dataset, MetricResult, StageId } from "./types";
+import { crossesThreshold, THRESHOLDS } from "./thresholds";
 import { validate, type Warning } from "./validation";
 
 export interface Tile {
@@ -159,11 +160,12 @@ export function buildReport(ds: Dataset, end: number, stage: StageId, showBenchm
         out += ` Contraction and churn cost ${fmtMoney(loss)}; that is the first lever.`;
       } else out += " The base is holding; expansion is the next lever.";
     }
+    if (!t.band && crossesThreshold("grr", x)) out += " Contraction and churn are the first levers to review.";
     return out;
   };
   reads.nrr = () => {
     const x = (v("nrr") ?? 0) * 100;
-    return x > 100
+    return x >= THRESHOLDS.nrr.limit * 100
       ? `NRR is ${fmtNum1(x)}%. Existing customers grow the base by ${fmtNum1(x - 100)} points before any new customer.`
       : `NRR is ${fmtNum1(x)}%. New customers must first replace ${fmtNum1(100 - x)} points lost from the existing base.`;
   };
@@ -186,7 +188,7 @@ export function buildReport(ds: Dataset, end: number, stage: StageId, showBenchm
   };
   reads.magicNumber = () => {
     const x = v("magicNumber") ?? 0;
-    const tail = x >= 0.75 ? "Efficient enough to add go-to-market spend." : x >= 0.5 ? "Tighten conversion before adding spend." : "Fix efficiency before adding spend.";
+    const tail = x >= THRESHOLDS.magicNumber.limit ? "Efficient enough to add go-to-market spend." : x >= THRESHOLDS.magicNumber.severe ? "Tighten conversion before adding spend." : "Fix efficiency before adding spend.";
     return `Each $1 of S&M last quarter produced ${fmtDollarRatio(x)} of net new ARR. ${tail}`;
   };
   reads.ltv = () => {
@@ -195,7 +197,7 @@ export function buildReport(ds: Dataset, end: number, stage: StageId, showBenchm
   };
   reads.ltvToCac = () => {
     const x = v("ltvToCac") ?? 0;
-    return `Each $1 of acquisition cost returns ${fmtDollarRatio(x)} in lifetime gross profit. ${x >= 3 ? "Above the 3x rule of thumb." : "Below the 3x rule of thumb; payback and churn are where to look."}`;
+    return `Each $1 of acquisition cost returns ${fmtDollarRatio(x)} in lifetime gross profit. ${x >= THRESHOLDS.ltvToCac.limit ? "Above the 3x rule of thumb." : "Below the 3x rule of thumb; payback and churn are where to look."}`;
   };
 
   // Efficiency and cash
@@ -208,7 +210,7 @@ export function buildReport(ds: Dataset, end: number, stage: StageId, showBenchm
   reads.runway = () => {
     const x = v("runway") ?? 0;
     const through = fmtMonthYearLong(addMonths(rows[end]?.month ?? "2000-01", x));
-    const tail = x < 18 ? "Start the next raise or a reduced-burn plan now; raises take 6 months or more." : x <= 24 ? "Plan the next raise within two quarters." : "Room to invest.";
+    const tail = crossesThreshold("runway", x) ? "Start the next raise or a reduced-burn plan now; raises take 6 months or more." : x <= THRESHOLDS.runway.planning ? "Plan the next raise within two quarters." : "Room to invest.";
     return `${fmtNum1(x)} months of cash at the last three months' burn, through ${through}. ${tail}`;
   };
   reads.ruleOf40 = () => {
@@ -216,7 +218,7 @@ export function buildReport(ds: Dataset, end: number, stage: StageId, showBenchm
     const g = (v("arrGrowth") ?? 0) * 100;
     const f = (v("fcfMargin") ?? 0) * 100;
     let out = withPos(`Growth of ${fmtNum1(g)}% plus FCF margin of ${fmtNum1(f)}% equals ${fmtNum1(x)}%`, "ruleOf40");
-    if (x < 40) out += ` Closing the gap takes ${fmtNum1(40 - x)} points from faster growth, better margin, or both.`;
+    if (crossesThreshold("ruleOf40", v("ruleOf40"))) out += ` Closing the gap takes ${fmtNum1(THRESHOLDS.ruleOf40.limit * 100 - x)} points from faster growth, better margin, or both.`;
     return out;
   };
   reads.fcfMargin = () => {

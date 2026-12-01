@@ -4,6 +4,8 @@ import { DEF, type MetricId } from "./definitions";
 import { fmtMonthLabel } from "./format";
 import type { Report } from "./report";
 import { POSITIONING, sharcUpgradeMarkdown } from "./positioning";
+import { crossesThreshold, THRESHOLDS, type OpportunityMetric } from "./thresholds";
+import { fmtMonthYearLong } from "./format";
 
 export interface BoardSection {
   title: string;
@@ -18,7 +20,12 @@ export interface BoardSummary {
 }
 
 const RANK: Record<Position, number> = { top: 3, aboveMedian: 2, belowMedian: 1, bottom: 0 };
-export const DISCLAIMER = "For educational and benchmarking purposes; not financial or investment advice.";
+export const DISCLAIMER = "Educational and benchmarking only, not financial or investment advice.";
+export function benchmarkDisclaimer(showBenchmarks: boolean): string {
+  return showBenchmarks
+    ? `${DISCLAIMER} Benchmarks: ${BENCHMARK_SOURCE.short}, last updated ${fmtMonthYearLong(BENCHMARK_SOURCE.lastUpdated)}.`
+    : `${DISCLAIMER} Peer benchmarks pending.`;
+}
 export const METHOD_NOTE = "Retention uses a T12M approximation; Framework metrics have no public benchmark.";
 
 export function buildBoardSummary(r: Report, preparedDate: string): BoardSummary {
@@ -28,27 +35,33 @@ export function buildBoardSummary(r: Report, preparedDate: string): BoardSummary
 
   const highlights = [read("endingArr"), read("arrGrowth"), read("nrr")];
   if (benchmarked.length > 0) {
-    const sorted = [...benchmarked].sort((a, b) => RANK[r.tiles[b].position!] - RANK[r.tiles[a].position!]);
-    const best = sorted[0]!;
-    const worst = sorted[sorted.length - 1]!;
-    highlights.push(`Strongest benchmark position: ${DEF[best].label} at ${r.tiles[best].value}.`);
-    if (worst !== best) highlights.push(`Weakest benchmark position: ${DEF[worst].label} at ${r.tiles[worst].value}.`);
+    const rank = (id: MetricId) => {
+      const position = r.tiles[id].position;
+      return position === null ? -1 : RANK[position];
+    };
+    const sorted = [...benchmarked].sort((a, b) => rank(b) - rank(a));
+    const best = sorted[0];
+    const worst = sorted[sorted.length - 1];
+    if (best !== undefined) highlights.push(`Strongest benchmark position: ${DEF[best].label} at ${r.tiles[best].value}.`);
+    if (worst !== undefined && worst !== best) highlights.push(`Weakest benchmark position: ${DEF[worst].label} at ${r.tiles[worst].value}.`);
   }
 
   const watch: string[] = [];
   for (const id of benchmarked) {
     if (r.tiles[id].position === "bottom") watch.push(`${DEF[id].label} is in the bottom quartile at ${r.tiles[id].value}.`);
   }
-  const t = r.tiles;
-  if (t.runway.result.value !== null && t.runway.result.value < 18) watch.push(`Runway is under 18 months at ${t.runway.value}.`);
-  if (t.burnMultiple.result.value !== null && t.burnMultiple.result.value > 2) watch.push(`Burn multiple is over 2x at ${t.burnMultiple.value}.`);
-  if (t.grr.result.value !== null && t.grr.result.value < 0.85) watch.push(`GRR is under 85% at ${t.grr.value}.`);
-  if (t.nrr.result.value !== null && t.nrr.result.value < 1) watch.push(`NRR is under 100% at ${t.nrr.value}.`);
+  const watchMetrics: OpportunityMetric[] = ["runway", "burnMultiple", "grr", "nrr", "magicNumber", "ruleOf40"];
+  for (const id of watchMetrics) {
+    const tile = r.tiles[id];
+    if (crossesThreshold(id, tile.result.value)) {
+      watch.push(`${DEF[id].label} is ${THRESHOLDS[id].threshold} at ${tile.value}.`);
+    }
+  }
   if (r.warnings.length > 0) watch.push(`Inputs have ${r.warnings.length} reconciliation warning${r.warnings.length === 1 ? "" : "s"}; see the Inputs screen.`);
 
   return {
     title: `${r.companyName}: Board summary`,
-    subtitle: `Period: ${fmtMonthLabel(r.startMonth)} to ${fmtMonthLabel(r.endMonth)} · ARR stage: ${r.stageLabel}. Prepared ${preparedDate} with the SaaS + AI Efficiency Calculator; benchmarks: ${r.showBenchmarks ? `${BENCHMARK_SOURCE.short}` : "hidden"}.`,
+    subtitle: `Period: ${fmtMonthLabel(r.startMonth)} to ${fmtMonthLabel(r.endMonth)} · ARR stage: ${r.stageLabel}. Prepared ${preparedDate} with Baby Sharc | SaaS + AI Efficiency Calculator; benchmarks: ${r.showBenchmarks ? `${BENCHMARK_SOURCE.short}` : "hidden"}.`,
     sections: [
       { title: "Highlights", lines: highlights },
       { title: "Growth", lines: [read("arrBridge"), read("netNewArr")] },
@@ -58,7 +71,7 @@ export function buildBoardSummary(r: Report, preparedDate: string): BoardSummary
       { title: "Resource mix and AI", lines: [fw("resourceMix"), fw("aiCostRatio"), fw("aiMarginDrag")] },
     ],
     watchItems: watch.length > 0 ? watch : ["No watch items this period."],
-    footer: [POSITIONING.footer, DISCLAIMER, METHOD_NOTE],
+    footer: [POSITIONING.footer, benchmarkDisclaimer(r.showBenchmarks), METHOD_NOTE],
   };
 }
 

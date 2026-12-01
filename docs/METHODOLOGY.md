@@ -36,3 +36,25 @@ All formulas live in `src/lib/metrics.ts`, one pure function per metric, and the
 
 - ARR check: Beginning ARR + New + Expansion − Contraction − Churned must equal next month's Beginning ARR.
 - Spend check: spend by function must equal spend by resource class within 1%.
+
+
+## Top efficiency opportunities
+
+The browser applies fixed, unlicensed rules of thumb from `src/lib/thresholds.ts`. These are not Benchmarkit peer benchmarks and are not financial advice. Opportunities, metric reads, and Board Summary watch items use this same configuration. Null and non-finite values are skipped.
+
+Each breached threshold is ranked by relative gap: `abs(value - threshold) / abs(threshold)`, largest first. Only the top three appear on Overview; ties preserve rule order. The severe magic-number tier does not override gap ranking. Each card displays the threshold used.
+
+| Metric | Flag | Severe tier |
+| --- | --- | --- |
+| CAC payback | Above 24 months | None |
+| Burn multiple | Above 2.0x | None |
+| Net revenue retention | Below 100% | None |
+| Gross revenue retention | Below 85% | None |
+| Gross margin | Below 70% | None |
+| AI cost ratio | Above 15% of revenue | None |
+| LTV:CAC | Below 3x | None |
+| Magic number | Below 0.75 | Below 0.5 |
+| Rule of 40 | Below 40% | None |
+| Runway | Below 18 months | None |
+
+A value exactly at a threshold is not flagged. Runway between 18 and 24 months retains the planning read. Board watch items apply the runway, burn multiple, GRR, NRR, magic number, and Rule of 40 rules, alongside reconciliation warnings and any licensed benchmark positions. Larkspur's top three opportunities are Rule of 40, magic number, then gross revenue retention.

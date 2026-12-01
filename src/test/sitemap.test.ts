@@ -17,7 +17,9 @@ describe("Public sitemap", () => {
     const xml = sitemapXML("https://babysharc.sharc.ai", sitemapStaticPaths(router).map((path) => ({ path })));
     expect(xml).toContain("<loc>https://babysharc.sharc.ai/about</loc>");
     expect(xml).not.toContain("<lastmod>");
-    expect(xml).not.toContain("lovable.app");
+    const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+    expect(urls.length).toBe(11);
+    expect(urls.every((url) => url !== undefined && new URL(url).origin === "https://babysharc.sharc.ai")).toBe(true);
   });
 
   it("excludes an entire private subtree even if a descendant opts in", () => {

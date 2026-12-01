@@ -1,5 +1,11 @@
 # Roadmap
 
+- [ ] BS-005: Make the old repository private immediately, then publish only a fresh cleaned repository without benchmark history (owner confirmed privacy is not yet changed)
+- [x] BS-005: Correct branding, canonical/share URLs, disclaimer, repository link and shared efficiency thresholds; update tests and documentation
+- [ ] BS-005: Rename/create the cleaned baby-sharc repository, set description/website/topics, enable secret scanning with push protection and Dependabot, disable Wikis (waits on GitHub owner)
+- [ ] BS-005: Verify LinkedIn Post Inspector and Slack share previews (waits on publishing and external preview refresh)
+- [x] BS-005: Verify both secondary-domain and default-hosting redirects return 301 to the final primary domain
+
 - [x] SEO: Add a router-derived public sitemap, reference it in crawler rules, and align page search URLs with the custom domain
 - [x] Simplify homepage to the introduction only, with unframed layout and quieter spacing
 - [x] Landing page at /, calculator moved to /overview, new About page at /about

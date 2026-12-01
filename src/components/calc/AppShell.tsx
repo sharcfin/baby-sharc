@@ -4,9 +4,10 @@ import type { ReactNode } from "react";
 import iconAsset from "@/assets/baby-sharc-icon.png.asset.json";
 import lockupAsset from "@/assets/baby-sharc-lockup.png.asset.json";
 import { Button } from "@/components/ui/button";
-import { BENCHMARK_SOURCE, STAGES } from "@/lib/benchmarks";
-import { DISCLAIMER } from "@/lib/boardSummary";
-import { fmtMonthLabel, fmtMonthYearLong } from "@/lib/format";
+import { STAGES } from "@/lib/benchmarks";
+import { benchmarkDisclaimer } from "@/lib/boardSummary";
+import { fmtMonthLabel } from "@/lib/format";
+import { SHOW_BENCHMARKS } from "@/lib/config";
 import { POSITIONING } from "@/lib/positioning";
 import type { StageId } from "@/lib/types";
 import { useAppState } from "@/state/app-state";
@@ -48,13 +49,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <header className="no-print sticky top-0 z-30 border-b border-border bg-background">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 md:px-6">
-          <Link to="/" aria-label="SaaS + AI Efficiency Calculator" className="flex min-w-0 items-center gap-2">
+          <Link to="/" aria-label="Baby Sharc | SaaS + AI Efficiency Calculator" className="flex min-w-0 items-center gap-2">
             {isMarketing ? (
               <img src={lockupAsset.url} alt="baby sharc, SaaS + AI Efficiency Calculator" width={252} height={72} className="h-16 w-56 object-contain dark:hidden" />
             ) : null}
             <span className={isMarketing ? "hidden min-w-0 items-center gap-2 dark:flex" : "flex min-w-0 items-center gap-2"}>
               <SharkMark />
-              <span className="truncate text-sm font-semibold">SaaS + AI Efficiency Calculator</span>
+              <span className="truncate text-sm font-semibold">baby sharc</span>
             </span>
           </Link>
           <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -151,7 +152,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </main>
           <footer className="no-print border-t border-border px-4 py-4 text-xs text-muted-foreground md:px-8">
             <p className="mb-1">{POSITIONING.footer}</p>
-            {!isLanding ? <p>{DISCLAIMER} Benchmarks last updated: {fmtMonthYearLong(BENCHMARK_SOURCE.lastUpdated)}.</p> : null}
+            {!isLanding ? <p>{benchmarkDisclaimer(SHOW_BENCHMARKS)}</p> : null}
           </footer>
         </div>
       </div>

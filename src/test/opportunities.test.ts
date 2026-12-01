@@ -16,7 +16,14 @@ describe("opportunities", () => {
     const r = { ...base, tiles: { ...base.tiles, cacPayback: { ...base.tiles.cacPayback, result: { value: 30 } } } };
     const ops = findOpportunities(r);
     expect(ops.length).toBeLessThanOrEqual(3);
-    for (let i = 1; i < ops.length; i++) expect(ops[i - 1]!.gap).toBeGreaterThanOrEqual(ops[i]!.gap);
+    for (let i = 1; i < ops.length; i++) {
+      const previous = ops[i - 1];
+      const current = ops[i];
+      if (previous && current) expect(previous.gap).toBeGreaterThanOrEqual(current.gap);
+    }
+  });
+  it("ranks Larkspur as Rule of 40, magic number, then gross revenue retention", () => {
+    expect(findOpportunities(report).map((o) => o.id)).toEqual(["ruleOf40", "magicNumber", "grr"]);
   });
   it("fires CAC payback over 24 months but not at 24", () => {
     expect(findOpportunities(withValue("cacPayback", 30), 99).some((o) => o.id === "cacPayback")).toBe(true);

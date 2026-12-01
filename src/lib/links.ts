@@ -3,4 +3,4 @@
  *
  * GITHUB_URL is the project's own repository.
  */
-export const GITHUB_URL = "https://github.com/sharcfin/baby-sharc-adventure";
+export const GITHUB_URL = "https://github.com/sharcfin/baby-sharc";
