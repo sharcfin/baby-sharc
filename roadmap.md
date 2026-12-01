@@ -7,4 +7,4 @@
 - [ ] Replace docs/glossary.md wording with the official glossary doc if it differs (waits on the glossary file)
 - [x] Apply uploaded brand artwork across site and favicon, with a 1200x630 shared-link thumbnail and absolute page metadata
 - [x] Native cookie-free analytics for visits, calculator entry, input and settings actions, and summary outputs
-- [ ] Swap GITHUB_URL in src/lib/links.ts for the repository URL (waits on the repo being created)
+- [x] Swap GITHUB_URL in src/lib/links.ts for the repository URL
