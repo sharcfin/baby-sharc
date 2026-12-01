@@ -40,8 +40,7 @@ function Landing() {
         The balance of people, AI, and systems behind every dollar.
       </p>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-        Most SaaS dashboards measure revenue. This one also measures how revenue gets produced.
-        Twelve months of operating data in, 29 metrics out, with the formula behind each one.
+        Most SaaS dashboards measure revenue. This one also measures how revenue gets produced.&nbsp;
       </p>
       <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
         <Button asChild size="lg" className="h-12 px-6 shadow-none">
