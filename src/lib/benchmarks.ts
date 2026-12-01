@@ -13,6 +13,7 @@ export interface Band {
 export type Position = "top" | "aboveMedian" | "belowMedian" | "bottom";
 
 export const BENCHMARK_SOURCE = raw.source;
+export const BENCHMARKS_INTERACTIVE_URL = "https://www.benchmarkit.ai/2026-saas-ai-native-metrics";
 export const STAGES = raw.stages as { id: StageId; label: string }[];
 
 export function stageLabel(id: StageId): string {
@@ -30,8 +31,8 @@ export function stageForArr(arr: number): StageId {
 interface RawMetric {
   unit: string;
   lowerIsBetter?: boolean;
-  all_bands?: number[];
-  bands?: Partial<Record<StageId, number[] | null>>;
+  all_bands?: (number | null)[];
+  bands?: Partial<Record<StageId, (number | null)[] | null>>;
 }
 function scale(unit: string): number {
   if (unit === "pct") return 0.01;
@@ -41,9 +42,12 @@ function scale(unit: string): number {
 /** Band for a metric at a stage, in engine units (fractions, dollars). Falls back to total population. */
 export function getBand(key: BenchmarkKey, stage: StageId): Band | null {
   const m = raw.metrics[key] as RawMetric;
-  const staged = m.bands?.[stage];
+  const complete = (v: (number | null)[] | null | undefined): v is number[] => !!v && v.length === 3 && v.every((n) => typeof n === "number");
+  const stagedVals = m.bands?.[stage];
+  const staged = complete(stagedVals) ? stagedVals : null;
   const vals = staged ?? m.all_bands;
-  if (!vals || vals.length !== 3) return null;
+  // Placeholder figures (null) mean no band: the repo holds no licensed values until permission arrives.
+  if (!complete(vals)) return null;
   const s = scale(m.unit);
   const [a, b, c] = vals as [number, number, number];
   return { p25: a * s, median: b * s, p75: c * s, lowerIsBetter: m.lowerIsBetter === true, allStages: !staged };

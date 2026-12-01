@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Info } from "lucide-react";
-import { BENCHMARK_SOURCE, type Band, type Position } from "@/lib/benchmarks";
+import { BENCHMARK_SOURCE, BENCHMARKS_INTERACTIVE_URL, type Band, type Position } from "@/lib/benchmarks";
 import { DEF, type MetricId } from "@/lib/definitions";
 import type { Tile } from "@/lib/report";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -97,6 +97,11 @@ export function MetricTile({ tile, id, extraNote }: { tile: Tile; id: MetricId; 
             <span className="rounded border border-border px-1.5 py-0.5">Benchmarked</span>
             <a href={BENCHMARK_SOURCE.url} target="_blank" rel="noreferrer" className="text-primary hover:underline">{BENCHMARK_SOURCE.short}</a>
           </>
+        ) : def.benchmark && !tile.band ? (
+          <span>
+            Peer benchmarks coming soon.{" "}
+            <a href={BENCHMARKS_INTERACTIVE_URL} target="_blank" rel="noreferrer" className="text-primary hover:underline">See Benchmarkit's interactive benchmarks</a>
+          </span>
         ) : null}
       </div>
     </article>

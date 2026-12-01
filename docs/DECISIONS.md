@@ -16,3 +16,4 @@ Seeded December 1, 2026.
 | 10 | Board summary in v1, deterministic by design | Board narrative is the core differentiator; deterministic text is auditable | AI-generated narrative; defer to v2 |
 | 11 | Personal brand (sw blue, Inter) on metrics.sheenaweinberg.com | Builds personal credibility | Sharc brand |
 | 12 | CAC payback lever compares a 10% relative gross margin gain with a 10% S&M efficiency gain | Deterministic and auditable | Point-based margin change |
+| 13 | Benchmark ranges stay hidden and the figures stay out of the public repo until Benchmarkit grants written permission (requested Dec 1, 2026). History check: commit 1254959 contains the real figures, so publish a fresh repo from the cleaned snapshot and keep the old one private. Revisit when Benchmarkit replies; if they decline, evaluate open sources. | The report is all rights reserved | Publish now and remove if asked; open sources such as SaaS Capital |

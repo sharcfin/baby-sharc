@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import sample from "@/data/larkspur.json";
-import { getBand, positionOf } from "@/lib/benchmarks";
+import { getBand, positionOf, type Band } from "@/lib/benchmarks";
 import { parseCsv, toCsv } from "@/lib/csv";
 import { buildReport } from "@/lib/report";
 import type { Dataset, MonthInput } from "@/lib/types";
@@ -29,24 +29,24 @@ describe("reconciliation checks", () => {
 
 describe("benchmark positions", () => {
   it("lower-is-better metrics flip direction", () => {
-    const band = getBand("burnMultiple", "5to20")!;
+    // Synthetic band: the repo holds no licensed benchmark figures.
+    const band: Band = { p25: 0.6, median: 1.3, p75: 1.7, lowerIsBetter: true, allStages: false };
     expect(positionOf(0.5, band)).toBe("top");
     expect(positionOf(1.58, band)).toBe("belowMedian");
     expect(positionOf(2.0, band)).toBe("bottom");
   });
-  it("falls back to all stages where a band is not reported", () => {
-    const band = getBand("grossMargin", "20to50")!;
-    expect(band.allStages).toBe(true);
-    expect(band.median).toBeCloseTo(0.8);
+  it("placeholder figures produce no band", () => {
+    expect(getBand("burnMultiple", "5to20")).toBeNull();
+    expect(getBand("grossMargin", "20to50")).toBeNull();
   });
 });
 
 describe("reads", () => {
   it("renders spec examples with Larkspur values", () => {
-    const r = buildReport(ds, END, "5to20", true);
-    expect(r.tiles.burnMultiple.read).toBe("You burn $1.58 for each $1 of net new ARR: below the $5M–$20M median of 1.30x.");
+    const r = buildReport(ds, END, "5to20", false);
+    expect(r.tiles.burnMultiple.read).toBe("You burn $1.58 for each $1 of net new ARR.");
     expect(r.tiles.aiMarginDrag.read).toBe("Product AI cost takes 8.5 points of gross margin; ex-AI gross margin is 86.0%.");
-    expect(r.tiles.arrGrowth.read).toBe("ARR grew 58.9% year over year, top quartile for $5M–$20M companies.");
+    expect(r.tiles.arrGrowth.read).toBe("ARR grew 58.9% year over year.");
   });
   it("Framework metrics never get a position phrase", () => {
     const r = buildReport(ds, END, "5to20", true);
