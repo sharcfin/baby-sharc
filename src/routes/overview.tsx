@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "@/components/calc/AppShell";
 import { MetricTile, TileGrid } from "@/components/calc/MetricTile";
 import { pageHead } from "@/lib/head";
+import { findOpportunities } from "@/lib/opportunities";
 import type { MetricId } from "@/lib/definitions";
 import { useAppState } from "@/state/app-state";
 
@@ -19,6 +20,7 @@ const HEADLINE: MetricId[] = ["endingArr", "arrGrowth", "nrr", "cacPayback", "bu
 
 function Overview() {
   const { report, isSample, dataset } = useAppState();
+  const opps = findOpportunities(report);
   return (
     <>
       {isSample ? (
@@ -41,6 +43,26 @@ function Overview() {
           <MetricTile key={id} id={id} tile={report.tiles[id]} />
         ))}
       </TileGrid>
+      <section aria-labelledby="opps" className="mt-8">
+        <h2 id="opps" className="text-lg font-semibold">Top efficiency opportunities</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Fixed rules of thumb applied to your numbers, biggest gap first. No AI, nothing leaves your browser.</p>
+        {opps.length === 0 ? (
+          <p className="mt-3 text-sm">No metric is past its rule-of-thumb threshold for this period.</p>
+        ) : (
+          <ol className="mt-3 grid gap-3 md:grid-cols-3">
+            {opps.map((o) => (
+              <li key={o.id} className="rounded-lg border border-border p-4">
+                <h3 className="font-semibold">{o.title}</h3>
+                <p className="mt-1 text-sm tabular text-primary">{o.value}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{o.why}</p>
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-sm">
+                  {o.fixes.map((f) => <li key={f}>{f}</li>)}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
     </>
   );
 }

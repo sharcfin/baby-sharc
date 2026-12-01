@@ -44,3 +44,4 @@ use the editor.
 - Use native visitor analytics for page views and inline optional track calls for calculator actions; register closed event schemas and send only action enums and sample-status booleans. Why: avoid duplicate page views and keep company inputs out of analytics.
 
 - Serve uploaded brand imagery through asset pointers, keep the favicon as a small public raster, and set the shared brand thumbnail plus absolute self-referencing URLs through leaf pageHead metadata. Why: consistent branding without duplicate head tags or bulky repository images.
+- Overview efficiency opportunities are fixed rule-of-thumb thresholds in src/lib/opportunities.ts, not AI or benchmark bands. Why: deterministic, private, and usable before benchmark permission.

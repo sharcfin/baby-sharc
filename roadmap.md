@@ -8,3 +8,4 @@
 - [x] Apply uploaded brand artwork across site and favicon, with a 1200x630 shared-link thumbnail and absolute page metadata
 - [x] Native cookie-free analytics for visits, calculator entry, input and settings actions, and summary outputs
 - [x] Swap GITHUB_URL in src/lib/links.ts for the repository URL
+- [x] Top three rule-based efficiency opportunities on Overview
