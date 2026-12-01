@@ -6,7 +6,7 @@ import { FIELDS } from "@/lib/fields";
 import { addMonths, fmtMonthLabel } from "@/lib/format";
 import { pageHead } from "@/lib/head";
 import type { MonthInput, NumericField } from "@/lib/types";
-import { classTotal, functionTotal } from "@/lib/validation";
+import { classTotal, functionTotal, summarizeWarnings } from "@/lib/validation";
 import { useAppState } from "@/state/app-state";
 
 export const Route = createFileRoute("/inputs")({
@@ -46,9 +46,12 @@ function Inputs() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [notes, setNotes] = useState<string[]>([]);
+  const [importMismatches, setImportMismatches] = useState(0);
   const [mobileIdx, setMobileIdx] = useState(dataset.rows.length - 1);
   const rows = dataset.rows;
   const warnings = report.warnings;
+  const summary = summarizeWarnings(warnings, importMismatches);
+  const issueCount = summary.reduce((n, l) => n + l.count, 0);
 
   const setCell = (i: number, key: NumericField, n: number) => {
     const row = rows[i];
@@ -62,10 +65,12 @@ function Inputs() {
     if (!res.ok) {
       setError(res.error);
       setNotes([]);
+      setImportMismatches(0);
       return;
     }
     setError(null);
     setNotes(res.notes);
+    setImportMismatches(res.totalMismatches);
     setUserData({ companyName: isSample ? "Your company" : dataset.companyName, rows: res.rows });
     window.__lovableEvents?.track?.("project.calculator_interaction", { action: "csv_imported", own_data: true });
   };
@@ -136,9 +141,15 @@ function Inputs() {
 
       <section aria-label="Reconciliation checks" className="mb-6 rounded-lg border border-border bg-surface p-4">
         <h2 className="text-[13px] font-medium uppercase tracking-[0.02em] text-muted-foreground">Reconciliation checks</h2>
-        {warnings.length === 0 ? (
+        {summary.length > 0 ? (
+          <div role="alert" className="mt-2 rounded-md border border-pos-bottom bg-pos-bottom/10 p-3 text-sm">
+            <p className="font-semibold">{issueCount} issue{issueCount === 1 ? "" : "s"} to fix before trusting these metrics</p>
+            <ul className="mt-1 list-disc space-y-1 pl-4">{summary.map((l) => <li key={l.category}>{l.text}</li>)}</ul>
+          </div>
+        ) : null}
+        {warnings.length === 0 && importMismatches === 0 ? (
           <p className="mt-2 text-sm">ARR bridge, customer counts and both spend views reconcile every month, with no gaps or invalid values.</p>
-        ) : (
+        ) : warnings.length === 0 ? null : (
           <ul className="mt-2 space-y-1 text-sm">
             {warnings.map((w, i) => (
               <li key={i}><span className="font-semibold">{fmtMonthLabel(w.month)} · {CHECK_LABEL[w.kind]}:</span> {w.message}</li>

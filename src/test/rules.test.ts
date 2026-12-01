@@ -4,7 +4,7 @@ import { getBand, positionOf, type Band } from "@/lib/benchmarks";
 import { parseCsv, toCsv } from "@/lib/csv";
 import { buildReport } from "@/lib/report";
 import type { Dataset, MonthInput } from "@/lib/types";
-import { validate } from "@/lib/validation";
+import { summarizeWarnings, validate } from "@/lib/validation";
 
 const ds = sample as Dataset;
 const END = ds.rows.length - 1;
@@ -88,5 +88,19 @@ describe("upload validity checks", () => {
     expect(kinds).toContain(`${rows[2]!.month}:data`);
     expect(kinds).toContain(`${rows[3]!.month}:customers`);
     expect(kinds).toContain(`${rows[7]!.month}:data`);
+  });
+});
+
+describe("warning summary", () => {
+  it("groups issues into invalid, missing and totals, including upload total mismatches", () => {
+    const rows = ds.rows.map((r) => ({ ...r }));
+    rows[2]!.newArr = -1;
+    rows.splice(8, 1);
+    const s = summarizeWarnings(validate(rows), 2);
+    expect(s.map((l) => l.category)).toEqual(["invalid", "missing", "totals"]);
+    expect(s.find((l) => l.category === "totals")!.count).toBeGreaterThanOrEqual(2);
+  });
+  it("is empty for clean data", () => {
+    expect(summarizeWarnings(validate(ds.rows))).toEqual([]);
   });
 });

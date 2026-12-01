@@ -10,3 +10,4 @@
 - [x] Swap GITHUB_URL in src/lib/links.ts for the repository URL
 - [x] Top three rule-based efficiency opportunities in a panel beside the Overview tiles
 - [x] Upload validity checks: total/subtotal rows, supplied totals vs calculated, gaps, negatives, customer bridge
+- [x] Warning summary at the top of Reconciliation checks

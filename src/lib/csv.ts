@@ -8,7 +8,7 @@ export function toCsv(rows: MonthInput[]): string {
   return [header, ...lines].join("\n") + "\n";
 }
 
-export type ParseResult = { ok: true; rows: MonthInput[]; notes: string[] } | { ok: false; error: string };
+export type ParseResult = { ok: true; rows: MonthInput[]; notes: string[]; totalMismatches: number } | { ok: false; error: string };
 
 /** Month cells that mark a summary row rather than a month. */
 const TOTAL_ROW = /^(grand\s*)?(sub)?totals?$|^(ytd|sum|t12m|ttm)$/i;
@@ -69,5 +69,6 @@ export function parseCsv(text: string): ParseResult {
   for (const [label, months] of mismatches) {
     notes.push(`Your ${label} differs from the sum of its parts by more than 1% in ${months.join(", ")}. The calculator uses the sum of the parts.`);
   }
-  return { ok: true, rows, notes };
+  const totalMismatches = [...mismatches.values()].reduce((n, m) => n + m.length, 0);
+  return { ok: true, rows, notes, totalMismatches };
 }
