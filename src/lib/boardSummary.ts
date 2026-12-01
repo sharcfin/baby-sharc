@@ -3,6 +3,7 @@ import { BENCHMARK_SOURCE, type Position } from "./benchmarks";
 import { DEF, type MetricId } from "./definitions";
 import { fmtMonthLabel } from "./format";
 import type { Report } from "./report";
+import { POSITIONING, sharcUpgradeMarkdown } from "./positioning";
 
 export interface BoardSection {
   title: string;
@@ -57,7 +58,7 @@ export function buildBoardSummary(r: Report, preparedDate: string): BoardSummary
       { title: "Resource mix and AI", lines: [fw("resourceMix"), fw("aiCostRatio"), fw("aiMarginDrag")] },
     ],
     watchItems: watch.length > 0 ? watch : ["No watch items this period."],
-    footer: [DISCLAIMER, METHOD_NOTE],
+    footer: [POSITIONING.footer, DISCLAIMER, METHOD_NOTE],
   };
 }
 
@@ -70,7 +71,7 @@ export function boardSummaryMarkdown(s: BoardSummary, outlook: string): string {
   }
   out.push("## Watch items", "");
   for (const w of s.watchItems) out.push(`- ${w}`);
-  out.push("", "## Management outlook", "", outlook.trim() === "" ? "_To be written by management._" : outlook.trim(), "", "---", "");
+  out.push("", "## Management outlook", "", outlook.trim() === "" ? "_To be written by management._" : outlook.trim(), "", sharcUpgradeMarkdown(), "---", "");
   for (const f of s.footer) out.push(`_${f}_`, "");
   return out.join("\n");
 }

@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { PageHeader } from "@/components/calc/AppShell";
+import { Button } from "@/components/ui/button";
 import { parseCsv, toCsv } from "@/lib/csv";
 import { FIELDS } from "@/lib/fields";
 import { addMonths, fmtMonthLabel } from "@/lib/format";
 import { pageHead } from "@/lib/head";
+import { POSITIONING, SHARC_URL } from "@/lib/positioning";
 import type { MonthInput, NumericField } from "@/lib/types";
 import { classTotal, functionTotal, summarizeWarnings } from "@/lib/validation";
 import { useAppState } from "@/state/app-state";
@@ -109,7 +111,12 @@ function Inputs() {
         </label>
         <button type="button" className={btnPrimary} onClick={() => fileRef.current?.click()}>Import CSV</button>
         <p className="text-sm text-muted-foreground">
-          Tired of uploading? Sharc connects to your systems directly. <a href="https://sharc.ai" className="text-primary underline underline-offset-4">See Sharc →</a>
+          Tired of uploading? Sharc connects to your systems directly.{" "}
+          <Button asChild variant="link" className="h-auto p-0 font-normal underline">
+            <a href={SHARC_URL} onClick={() => {
+              window.__lovableEvents?.track?.("project.sharc_upgrade_clicked", { action: "inputs" });
+            }}>{POSITIONING.cta}</a>
+          </Button>
         </p>
         <input
           ref={fileRef}

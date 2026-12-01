@@ -45,3 +45,4 @@ use the editor.
 
 - Serve uploaded brand imagery through asset pointers, keep the favicon as a small public raster, and set the shared brand thumbnail plus absolute self-referencing URLs through leaf pageHead metadata. Why: consistent branding without duplicate head tags or bulky repository images.
 - Overview efficiency opportunities are fixed rule-of-thumb thresholds in src/lib/opportunities.ts, not AI or benchmark bands. Why: deterministic, private, and usable before benchmark permission.
+- Share positioning constants in src/lib/positioning.ts between UI and deterministic summary exports, and keep the Overview intro preference in its own versioned localStorage key. Why: copy stays consistent and resetting the intro cannot erase company inputs.

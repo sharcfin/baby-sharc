@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { BENCHMARK_SOURCE, STAGES } from "@/lib/benchmarks";
 import { DISCLAIMER } from "@/lib/boardSummary";
 import { fmtMonthLabel, fmtMonthYearLong } from "@/lib/format";
+import { POSITIONING } from "@/lib/positioning";
 import type { StageId } from "@/lib/types";
 import { useAppState } from "@/state/app-state";
 
@@ -149,12 +150,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             {children}
           </main>
           <footer className="no-print border-t border-border px-4 py-4 text-xs text-muted-foreground md:px-8">
+            <p className="mb-1">{POSITIONING.footer}</p>
             {!isLanding ? <p>{DISCLAIMER} Benchmarks last updated: {fmtMonthYearLong(BENCHMARK_SOURCE.lastUpdated)}.</p> : null}
-            <p className="mt-1">
-              Made by Sheena Weinberg, founder of{" "}
-              <a className="text-primary underline-offset-2 hover:underline" href="https://sharc.ai" target="_blank" rel="noreferrer">Sharc</a>
-              . Your numbers stay in your browser.
-            </p>
           </footer>
         </div>
       </div>

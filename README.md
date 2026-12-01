@@ -14,6 +14,14 @@ Most SaaS dashboards measure revenue. This one also measures how revenue gets pr
 
 Growth, Retention, Unit economics, Efficiency and cash, Resource mix and AI, and a Board summary. Definitions: [docs/glossary.md](docs/glossary.md).
 
+## Run it on live data
+
+**Want this running on your live data?**
+
+This free version runs on numbers you enter or upload. Sharc connects the same metrics, benchmarks, and board summary directly to your accounting system, CRM, and reporting tools, keeps them current automatically, and sets it all up with your team.
+
+[See Sharc →](https://sharc.ai)
+
 ## Point of view
 
 - Churn counted at notice.

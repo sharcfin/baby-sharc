@@ -61,6 +61,31 @@
         ],
         "type": "object"
       }
+    },
+    "project.sharc_upgrade_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor follows a Sharc product upgrade link from Overview, Board Summary, or Inputs.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "overview",
+              "board_summary",
+              "inputs"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      }
     }
   }
 }

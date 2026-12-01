@@ -46,7 +46,15 @@ Period: Jan 2026 to Dec 2026 · ARR stage: $5M–$20M. Prepared December 1, 2026
 
 _To be written by management._
 
+## Want this running on your live data?
+
+This free version runs on numbers you enter or upload. Sharc connects the same metrics, benchmarks, and board summary directly to your accounting system, CRM, and reporting tools, keeps them current automatically, and sets it all up with your team.
+
+[See Sharc →](https://sharc.ai)
+
 ---
+
+_Baby Sharc is a free preview of Sharc, the AI-native operating suite for finance and executive teams. Built by Sheena Weinberg._
 
 _For educational and benchmarking purposes; not financial or investment advice._
 

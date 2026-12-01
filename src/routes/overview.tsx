@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHeader } from "@/components/calc/AppShell";
+import { OverviewIntro, SharcUpgrade } from "@/components/calc/SharcPositioning";
 import { MetricTile, TileGrid } from "@/components/calc/MetricTile";
 import { pageHead } from "@/lib/head";
 import { findOpportunities } from "@/lib/opportunities";
@@ -23,6 +23,7 @@ function Overview() {
   const opps = findOpportunities(report);
   return (
     <>
+      <OverviewIntro />
       {isSample ? (
         <div className="mb-6 flex flex-col gap-3 rounded-lg border border-primary/40 bg-primary/5 p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm">
@@ -34,10 +35,6 @@ function Overview() {
           </Link>
         </div>
       ) : null}
-      <PageHeader
-        title="Overview"
-        intro="Most SaaS dashboards measure revenue. This one also measures how revenue gets produced: the balance of people, AI, and systems behind every dollar."
-      />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="min-w-0">
       <TileGrid>
@@ -45,6 +42,7 @@ function Overview() {
           <MetricTile key={id} id={id} tile={report.tiles[id]} />
         ))}
       </TileGrid>
+      <SharcUpgrade placement="overview" />
       </div>
       <aside aria-labelledby="opps" className="rounded-lg border border-border bg-surface p-4 lg:self-start">
         <h2 id="opps" className="text-base font-semibold">Top efficiency opportunities</h2>

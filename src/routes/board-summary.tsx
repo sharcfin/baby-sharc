@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/calc/AppShell";
+import { SharcUpgrade } from "@/components/calc/SharcPositioning";
 import { boardSummaryMarkdown, buildBoardSummary } from "@/lib/boardSummary";
 import { pageHead } from "@/lib/head";
 import { useAppState } from "@/state/app-state";
@@ -80,6 +81,7 @@ function BoardSummaryPage() {
           />
           <p className="hidden whitespace-pre-wrap text-sm print:block">{outlook || "To be written by management."}</p>
         </section>
+        <SharcUpgrade placement="board_summary" />
         <footer className="mt-6 border-t border-border pt-3 text-xs text-muted-foreground">
           {summary.footer.map((f) => <p key={f}>{f}</p>)}
         </footer>

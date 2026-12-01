@@ -12,5 +12,6 @@
 - [x] Upload validity checks: total/subtotal rows, supplied totals vs calculated, gaps, negatives, customer bridge
 - [x] Warning summary at the top of Reconciliation checks
 - [x] Add the supplied Sharc live-data line beside CSV import on Inputs
-- [ ] Add exact positioning hero with first-visit localStorage collapse, Overview and Board Summary upgrade blocks (including Markdown/PDF), and shared footer line (waits on the missing Copy section)
-- [ ] Add README live-data section, decision 14, CHANGELOG entry, and updated Board Summary fixture (waits on the missing Copy section)
+- [x] BS-003: Verify exact positioning hero, first-visit collapse, upgrade blocks, summary exports, and shared footer
+- [x] BS-003: Verify README live-data section, decision 14, CHANGELOG entry, and updated Board Summary fixture
+- [ ] Confirm sharc.ai publicly describes live accounting/CRM connections and team setup before launch (waits on the Sharc website content)

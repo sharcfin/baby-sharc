@@ -1,0 +1,69 @@
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { OverviewIntro, SharcUpgrade } from "@/components/calc/SharcPositioning";
+import { beginOverviewVisit, OVERVIEW_INTRO_KEY, saveOverviewPreference } from "@/lib/positioning";
+
+beforeEach(() => localStorage.clear());
+afterEach(() => {
+  cleanup();
+  delete window.__lovableEvents;
+});
+
+describe("Overview intro preference", () => {
+  it("expands the first visit and collapses the second", () => {
+    expect(beginOverviewVisit(localStorage)).toBe(true);
+    expect(beginOverviewVisit(localStorage)).toBe(false);
+  });
+
+  it("persists an explicit expanded preference", () => {
+    beginOverviewVisit(localStorage);
+    saveOverviewPreference(localStorage, true);
+    expect(beginOverviewVisit(localStorage)).toBe(true);
+  });
+
+  it("persists an explicit collapsed preference", () => {
+    saveOverviewPreference(localStorage, false);
+    expect(beginOverviewVisit(localStorage)).toBe(false);
+  });
+
+  it("resets independently without deleting company data", () => {
+    localStorage.setItem("saic:data:v1", "company inputs");
+    beginOverviewVisit(localStorage);
+    localStorage.removeItem(OVERVIEW_INTRO_KEY);
+    expect(beginOverviewVisit(localStorage)).toBe(true);
+    expect(localStorage.getItem("saic:data:v1")).toBe("company inputs");
+  });
+
+  it("remains usable when storage is blocked", () => {
+    const blocked = { getItem: () => { throw new Error("Denied"); }, setItem: () => { throw new Error("Denied"); } };
+    expect(beginOverviewVisit(blocked)).toBe(true);
+    expect(() => saveOverviewPreference(blocked, false)).not.toThrow();
+  });
+
+  it("saves changes made through the collapse control", () => {
+    render(<OverviewIntro />);
+    fireEvent.click(screen.getByRole("button", { name: "Less" }));
+    expect(beginOverviewVisit(localStorage)).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    expect(beginOverviewVisit(localStorage)).toBe(true);
+  });
+});
+
+describe("Upgrade analytics privacy", () => {
+  it("sends only the approved placement enum", () => {
+    const track = vi.fn();
+    window.__lovableEvents = { track };
+    render(<SharcUpgrade placement="overview" />);
+    const link = screen.getByRole("link");
+    link.addEventListener("click", (event) => event.preventDefault());
+    fireEvent.click(link);
+    expect(track.mock.calls).toEqual([["project.sharc_upgrade_clicked", { action: "overview" }]]);
+  });
+
+  it("works without optional analytics", () => {
+    render(<SharcUpgrade placement="board_summary" />);
+    const link = screen.getByRole("link");
+    link.addEventListener("click", (event) => event.preventDefault());
+    expect(() => fireEvent.click(link)).not.toThrow();
+  });
+});
