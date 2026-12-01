@@ -1,6 +1,6 @@
 # Larkspur: Board summary
 
-Period: Jan 2026 to Dec 2026 · ARR stage: $5M–$20M. Prepared December 1, 2026 with Baby Sharc | SaaS + AI Efficiency Calculator; benchmarks: hidden.
+Period: Jan 2026 to Dec 2026 · ARR stage: $5M–$20M. Prepared December 1, 2026 with Sheena's SaaS + AI Efficiency Calculator; benchmarks: hidden.
 
 ## Highlights
 
@@ -56,7 +56,7 @@ This free version runs on numbers you enter or upload. Sharc connects the same m
 
 ---
 
-_Baby Sharc is a free preview of Sharc, the AI-native operating suite for finance and executive teams. Built by Sheena Weinberg._
+_Sheena's SaaS + AI Efficiency Calculator is a free preview of Sharc, the AI-native operating suite for finance and executive teams. Built by Sheena Weinberg._
 
 _Educational and benchmarking only, not financial or investment advice. Peer benchmarks pending._
 

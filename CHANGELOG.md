@@ -4,6 +4,8 @@ Semantic versioning. Any formula change is a major version with a note on what c
 
 ## 1.0.0 (unreleased)
 
+- Renamed the tool to Sheena's SaaS + AI Efficiency Calculator across pages, navigation, metadata and summary exports; retained the supplied shark icon and existing URLs.
+
 - BS-005: Baby Sharc naming, final-domain canonical and share URLs, supplied brand share image at /og-image.png, pending-peer-benchmarks disclaimer, renamed repository link, and verified existing Sharc upgrade placements. Shared opportunity/read/watch-item thresholds include magic number below 0.75 (severe below 0.5); methodology and Larkspur tests updated. Decisions 15 and 16 added, 301 redirects verified, badge hidden. Benchmark history exposure remains an owner action, recorded in decision 13.
 
 - BS-003: Exact positioning copy on Overview with a saved, collapsible introduction; Sharc upgrade links below the tiles, beside CSV import, and in Board Summary including Markdown and PDF exports; shared preview footer and README live-data section. Optional click analytics send only placement enums. See decision 14.

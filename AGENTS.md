@@ -43,7 +43,8 @@ use the editor.
 
 - Use native visitor analytics for page views and inline optional track calls for calculator actions; register closed event schemas and send only action enums and sample-status booleans. Why: avoid duplicate page views and keep company inputs out of analytics.
 
-- Serve uploaded brand imagery through asset pointers, keep the favicon as a small public raster, serve the supplied share thumbnail at public/og-image.png for its stable public URL, and set absolute self-referencing URLs through leaf pageHead metadata. Why: consistent branding without duplicate head tags or bulky repository images.
+- Serve uploaded brand imagery through asset pointers, keep the favicon as a small public raster, serve the current branded share thumbnail at public/og-image.png for its stable public URL, and set absolute self-referencing URLs through leaf pageHead metadata. Why: consistent branding without duplicate head tags or bulky repository images.
+- Share the display name from src/lib/brand.ts across metadata and deterministic summary copy. Why: renaming the tool stays consistent without changing addresses or browser storage.
 - All opportunity, read and board watch-item thresholds come from src/lib/thresholds.ts, not AI or benchmark bands. Why: deterministic, private, and usable before benchmark permission.
 - Share positioning constants in src/lib/positioning.ts between UI and deterministic summary exports, and keep the Overview intro preference in its own versioned localStorage key. Why: copy stays consistent and resetting the intro cannot erase company inputs.
 - Derive sitemap URLs from required staticData.sitemap decisions using src/lib/sitemap.ts and the sitemap server route; omit lastmod unless a page has an authoritative content timestamp. Why: new routes make explicit public-discovery decisions without exposing browser inputs or inventing modification dates.

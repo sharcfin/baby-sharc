@@ -6,6 +6,7 @@ import type { Report } from "./report";
 import { POSITIONING, sharcUpgradeMarkdown } from "./positioning";
 import { crossesThreshold, THRESHOLDS, type OpportunityMetric } from "./thresholds";
 import { fmtMonthYearLong } from "./format";
+import { APP_NAME } from "./brand";
 
 export interface BoardSection {
   title: string;
@@ -61,7 +62,7 @@ export function buildBoardSummary(r: Report, preparedDate: string): BoardSummary
 
   return {
     title: `${r.companyName}: Board summary`,
-    subtitle: `Period: ${fmtMonthLabel(r.startMonth)} to ${fmtMonthLabel(r.endMonth)} · ARR stage: ${r.stageLabel}. Prepared ${preparedDate} with Baby Sharc | SaaS + AI Efficiency Calculator; benchmarks: ${r.showBenchmarks ? `${BENCHMARK_SOURCE.short}` : "hidden"}.`,
+    subtitle: `Period: ${fmtMonthLabel(r.startMonth)} to ${fmtMonthLabel(r.endMonth)} · ARR stage: ${r.stageLabel}. Prepared ${preparedDate} with ${APP_NAME}; benchmarks: ${r.showBenchmarks ? `${BENCHMARK_SOURCE.short}` : "hidden"}.`,
     sections: [
       { title: "Highlights", lines: highlights },
       { title: "Growth", lines: [read("arrBridge"), read("netNewArr")] },

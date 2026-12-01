@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, Moon, Sun } from "lucide-react";
 import type { ReactNode } from "react";
 import iconAsset from "@/assets/baby-sharc-icon.png.asset.json";
-import lockupAsset from "@/assets/baby-sharc-lockup.png.asset.json";
+import { APP_NAME } from "@/lib/brand";
 import { Button } from "@/components/ui/button";
 import { STAGES } from "@/lib/benchmarks";
 import { benchmarkDisclaimer } from "@/lib/boardSummary";
@@ -28,7 +28,7 @@ export const NAV = [
 /** Pages that explain the tool rather than measure a company. */
 const MARKETING_PATHS = new Set<string>(["/", "/about"]);
 
-/** Uploaded baby sharc brand mark. */
+/** Uploaded shark brand mark. */
 export function SharkMark({ size = 32 }: { size?: number }) {
   return <img src={iconAsset.url} width={size} height={size} alt="" aria-hidden="true" className="shrink-0 object-contain" />;
 }
@@ -49,13 +49,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <header className="no-print sticky top-0 z-30 border-b border-border bg-background">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 md:px-6">
-          <Link to="/" aria-label="Baby Sharc | SaaS + AI Efficiency Calculator" className="flex min-w-0 items-center gap-2">
-            {isMarketing ? (
-              <img src={lockupAsset.url} alt="baby sharc, SaaS + AI Efficiency Calculator" width={252} height={72} className="h-16 w-56 object-contain dark:hidden" />
-            ) : null}
-            <span className={isMarketing ? "hidden min-w-0 items-center gap-2 dark:flex" : "flex min-w-0 items-center gap-2"}>
-              <SharkMark />
-              <span className="truncate text-sm font-semibold">baby sharc</span>
+          <Link to="/" aria-label={APP_NAME} className="flex min-w-0 items-center gap-2">
+            <SharkMark />
+            <span className="min-w-0 max-w-64">
+              <span className="block text-sm font-semibold">Sheena's</span>
+              <span className="block text-xs leading-snug text-muted-foreground">SaaS + AI Efficiency Calculator</span>
             </span>
           </Link>
           <div className="ml-auto flex flex-wrap items-center gap-2">

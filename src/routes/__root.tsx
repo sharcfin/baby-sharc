@@ -16,6 +16,7 @@ import { AppShell } from "@/components/calc/AppShell";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { AppStateProvider } from "@/state/app-state";
+import { APP_NAME } from "@/lib/brand";
 
 function NotFoundComponent() {
   return (
@@ -84,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
             { name: "author", content: "Sheena Weinberg" },
-      { property: "og:site_name", content: "Baby Sharc" },
+      { property: "og:site_name", content: APP_NAME },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

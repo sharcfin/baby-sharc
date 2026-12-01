@@ -29,12 +29,10 @@ function Landing() {
           className="h-16 w-16 shrink-0 object-contain sm:h-24 sm:w-24"
         />
         <div className="min-w-0">
-          <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl">
-            Baby Sharc
+          <h1 className="font-semibold">
+            <span className="block text-5xl leading-[1.05] sm:text-7xl">Sheena's</span>{" "}
+            <span className="mt-3 block text-lg font-medium text-primary sm:text-2xl">SaaS + AI Efficiency Calculator</span>
           </h1>
-          <p className="mt-3 text-lg font-medium text-primary sm:text-2xl">
-            SaaS + AI Efficiency Calculator
-          </p>
         </div>
       </div>
       <p className="mt-10 max-w-2xl text-xl font-medium leading-snug sm:text-2xl">

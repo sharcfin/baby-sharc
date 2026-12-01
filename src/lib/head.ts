@@ -1,7 +1,9 @@
+import { APP_NAME } from "./brand";
+
 const SITE_URL = "https://babysharc.sharc.ai";
 const SHARE_IMAGE_URL = new URL("/og-image.png", SITE_URL).href;
 
-export const APP_NAME = "Baby Sharc | SaaS + AI Efficiency Calculator";
+export { APP_NAME } from "./brand";
 
 /** Per-route head tags: title, description, Open Graph, Twitter, canonical. */
 export function pageHead(title: string, description: string, path: string) {
@@ -17,7 +19,7 @@ export function pageHead(title: string, description: string, path: string) {
       { property: "og:image", content: SHARE_IMAGE_URL },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "baby sharc, SaaS + AI Efficiency Calculator" },
+      { property: "og:image:alt", content: APP_NAME },
       { name: "twitter:image", content: SHARE_IMAGE_URL },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: full },

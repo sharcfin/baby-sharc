@@ -1,4 +1,4 @@
-# Baby Sharc: SaaS + AI Efficiency Calculator
+# Sheena's SaaS + AI Efficiency Calculator
 
 ![test](https://github.com/sharcfin/baby-sharc/actions/workflows/test.yml/badge.svg)
 
