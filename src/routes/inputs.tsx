@@ -17,6 +17,8 @@ export const Route = createFileRoute("/inputs")({
 const btn = "inline-flex items-center justify-center rounded-md border border-border px-3 py-1.5 text-sm hover:bg-surface";
 const btnPrimary = "inline-flex items-center justify-center rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90";
 
+const CHECK_LABEL = { arr: "ARR check", spend: "Spend check", customers: "Customer check", data: "Data check" } as const;
+
 function download(name: string, text: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement("a");
@@ -43,6 +45,7 @@ function Inputs() {
   const { dataset, isSample, updateRows, setUserData, setCompanyName, resetToSample, report } = useAppState();
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notes, setNotes] = useState<string[]>([]);
   const [mobileIdx, setMobileIdx] = useState(dataset.rows.length - 1);
   const rows = dataset.rows;
   const warnings = report.warnings;
@@ -58,9 +61,11 @@ function Inputs() {
     const res = parseCsv(await file.text());
     if (!res.ok) {
       setError(res.error);
+      setNotes([]);
       return;
     }
     setError(null);
+    setNotes(res.notes);
     setUserData({ companyName: isSample ? "Your company" : dataset.companyName, rows: res.rows });
     window.__lovableEvents?.track?.("project.calculator_interaction", { action: "csv_imported", own_data: true });
   };
@@ -121,16 +126,22 @@ function Inputs() {
         }} disabled={isSample}>Reset to sample</button>
       </div>
       {isSample ? <p className="mb-4 text-sm text-muted-foreground">You are viewing the Larkspur sample. Editing any cell copies it into your own data.</p> : null}
+      {notes.length > 0 ? (
+        <section aria-label="Import notes" className="mb-4 rounded-md border border-border p-3 text-sm">
+          <h2 className="font-semibold">Import notes</h2>
+          <ul className="mt-1 list-disc space-y-1 pl-4">{notes.map((n) => <li key={n}>{n}</li>)}</ul>
+        </section>
+      ) : null}
       {error ? <p role="alert" className="mb-4 rounded-md border border-pos-bottom bg-pos-bottom/10 p-3 text-sm">{error}</p> : null}
 
       <section aria-label="Reconciliation checks" className="mb-6 rounded-lg border border-border bg-surface p-4">
         <h2 className="text-[13px] font-medium uppercase tracking-[0.02em] text-muted-foreground">Reconciliation checks</h2>
         {warnings.length === 0 ? (
-          <p className="mt-2 text-sm">ARR bridge and both spend views reconcile every month.</p>
+          <p className="mt-2 text-sm">ARR bridge, customer counts and both spend views reconcile every month, with no gaps or invalid values.</p>
         ) : (
           <ul className="mt-2 space-y-1 text-sm">
             {warnings.map((w, i) => (
-              <li key={i}><span className="font-semibold">{fmtMonthLabel(w.month)} · {w.kind === "arr" ? "ARR check" : "Spend check"}:</span> {w.message}</li>
+              <li key={i}><span className="font-semibold">{fmtMonthLabel(w.month)} · {CHECK_LABEL[w.kind]}:</span> {w.message}</li>
             ))}
           </ul>
         )}

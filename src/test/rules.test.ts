@@ -67,3 +67,26 @@ describe("CSV", () => {
     expect(parseCsv("month,new_arr\n2026/01,5").ok).toBe(false);
   });
 });
+
+describe("upload validity checks", () => {
+  const header = "month,beginning_arr,new_arr,total_spend,cost_of_revenue_ex_ai";
+  it("skips total and subtotal rows", () => {
+    const res = parseCsv(`${header}\n2026-01,100,10,,5\n2026-02,110,10,,5\nTotal,,20,,10\nSubtotal,,1,,1\n`);
+    expect(res.ok && res.rows.map((r) => r.month)).toEqual(["2026-01", "2026-02"]);
+    expect(res.ok && res.notes.some((n) => n.startsWith("Skipped 2 total"))).toBe(true);
+  });
+  it("flags a supplied total that is off by more than 1%", () => {
+    const res = parseCsv(`${header}\n2026-01,100,10,50,5\n2026-02,110,10,5,5\n`);
+    expect(res.ok && res.notes.some((n) => n.includes("total spend differs") && n.includes("2026-01") && !n.includes("2026-02"))).toBe(true);
+  });
+  it("flags missing months, negatives and a broken customer count", () => {
+    const rows = ds.rows.map((r) => ({ ...r }));
+    rows[2]!.newArr = -1;
+    rows[4]!.customersStart += 1;
+    rows.splice(8, 1);
+    const kinds = validate(rows).map((w) => `${w.month}:${w.kind}`);
+    expect(kinds).toContain(`${rows[2]!.month}:data`);
+    expect(kinds).toContain(`${rows[3]!.month}:customers`);
+    expect(kinds).toContain(`${rows[7]!.month}:data`);
+  });
+});
