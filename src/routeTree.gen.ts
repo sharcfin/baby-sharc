@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BoardSummaryRouteImport } from './routes/board-summary'
+import { Route as EfficiencyRouteImport } from './routes/efficiency'
+import { Route as GlossaryRouteImport } from './routes/glossary'
+import { Route as GrowthRouteImport } from './routes/growth'
+import { Route as InputsRouteImport } from './routes/inputs'
+import { Route as ResourceMixRouteImport } from './routes/resource-mix'
+import { Route as RetentionRouteImport } from './routes/retention'
+import { Route as UnitEconomicsRouteImport } from './routes/unit-economics'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BoardSummaryRoute = BoardSummaryRouteImport.update({
+  id: '/board-summary',
+  path: '/board-summary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EfficiencyRoute = EfficiencyRouteImport.update({
+  id: '/efficiency',
+  path: '/efficiency',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlossaryRoute = GlossaryRouteImport.update({
+  id: '/glossary',
+  path: '/glossary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrowthRoute = GrowthRouteImport.update({
+  id: '/growth',
+  path: '/growth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InputsRoute = InputsRouteImport.update({
+  id: '/inputs',
+  path: '/inputs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourceMixRoute = ResourceMixRouteImport.update({
+  id: '/resource-mix',
+  path: '/resource-mix',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RetentionRoute = RetentionRouteImport.update({
+  id: '/retention',
+  path: '/retention',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnitEconomicsRoute = UnitEconomicsRouteImport.update({
+  id: '/unit-economics',
+  path: '/unit-economics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/board-summary': typeof BoardSummaryRoute
+  '/efficiency': typeof EfficiencyRoute
+  '/glossary': typeof GlossaryRoute
+  '/growth': typeof GrowthRoute
+  '/inputs': typeof InputsRoute
+  '/resource-mix': typeof ResourceMixRoute
+  '/retention': typeof RetentionRoute
+  '/unit-economics': typeof UnitEconomicsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/board-summary': typeof BoardSummaryRoute
+  '/efficiency': typeof EfficiencyRoute
+  '/glossary': typeof GlossaryRoute
+  '/growth': typeof GrowthRoute
+  '/inputs': typeof InputsRoute
+  '/resource-mix': typeof ResourceMixRoute
+  '/retention': typeof RetentionRoute
+  '/unit-economics': typeof UnitEconomicsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/board-summary': typeof BoardSummaryRoute
+  '/efficiency': typeof EfficiencyRoute
+  '/glossary': typeof GlossaryRoute
+  '/growth': typeof GrowthRoute
+  '/inputs': typeof InputsRoute
+  '/resource-mix': typeof ResourceMixRoute
+  '/retention': typeof RetentionRoute
+  '/unit-economics': typeof UnitEconomicsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/board-summary'
+    | '/efficiency'
+    | '/glossary'
+    | '/growth'
+    | '/inputs'
+    | '/resource-mix'
+    | '/retention'
+    | '/unit-economics'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/board-summary'
+    | '/efficiency'
+    | '/glossary'
+    | '/growth'
+    | '/inputs'
+    | '/resource-mix'
+    | '/retention'
+    | '/unit-economics'
+  id:
+    | '__root__'
+    | '/'
+    | '/board-summary'
+    | '/efficiency'
+    | '/glossary'
+    | '/growth'
+    | '/inputs'
+    | '/resource-mix'
+    | '/retention'
+    | '/unit-economics'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BoardSummaryRoute: typeof BoardSummaryRoute
+  EfficiencyRoute: typeof EfficiencyRoute
+  GlossaryRoute: typeof GlossaryRoute
+  GrowthRoute: typeof GrowthRoute
+  InputsRoute: typeof InputsRoute
+  ResourceMixRoute: typeof ResourceMixRoute
+  RetentionRoute: typeof RetentionRoute
+  UnitEconomicsRoute: typeof UnitEconomicsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/board-summary': {
+      id: '/board-summary'
+      path: '/board-summary'
+      fullPath: '/board-summary'
+      preLoaderRoute: typeof BoardSummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/efficiency': {
+      id: '/efficiency'
+      path: '/efficiency'
+      fullPath: '/efficiency'
+      preLoaderRoute: typeof EfficiencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/glossary': {
+      id: '/glossary'
+      path: '/glossary'
+      fullPath: '/glossary'
+      preLoaderRoute: typeof GlossaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/growth': {
+      id: '/growth'
+      path: '/growth'
+      fullPath: '/growth'
+      preLoaderRoute: typeof GrowthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inputs': {
+      id: '/inputs'
+      path: '/inputs'
+      fullPath: '/inputs'
+      preLoaderRoute: typeof InputsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resource-mix': {
+      id: '/resource-mix'
+      path: '/resource-mix'
+      fullPath: '/resource-mix'
+      preLoaderRoute: typeof ResourceMixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/retention': {
+      id: '/retention'
+      path: '/retention'
+      fullPath: '/retention'
+      preLoaderRoute: typeof RetentionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unit-economics': {
+      id: '/unit-economics'
+      path: '/unit-economics'
+      fullPath: '/unit-economics'
+      preLoaderRoute: typeof UnitEconomicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BoardSummaryRoute: BoardSummaryRoute,
+  EfficiencyRoute: EfficiencyRoute,
+  GlossaryRoute: GlossaryRoute,
+  GrowthRoute: GrowthRoute,
+  InputsRoute: InputsRoute,
+  ResourceMixRoute: ResourceMixRoute,
+  RetentionRoute: RetentionRoute,
+  UnitEconomicsRoute: UnitEconomicsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

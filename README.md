@@ -1,29 +1,44 @@
-# Welcome to your Lovable project
+# SaaS + AI Efficiency Calculator
 
-This project was built with [Lovable](https://lovable.dev).
+![test](https://github.com/OWNER/REPO/actions/workflows/test.yml/badge.svg)
 
-## Build with Lovable
+Turn 12 months of SaaS operating data into the ARR bridge, retention, unit economics, efficiency, and resource-mix metrics, each with a plain-language read. Live: metrics.sheenaweinberg.com (coming soon).
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+![Overview](public/og-image.png)
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Why it exists
 
-## Development
+Most SaaS dashboards measure revenue. This one also measures how revenue gets produced: the balance of people, AI, and systems behind every dollar. It shows where spend goes by resource class and how much gross margin product AI takes, next to the classic SaaS metrics.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## What it measures
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Growth, Retention, Unit economics, Efficiency and cash, Resource mix and AI, and a Board summary. Definitions: [docs/glossary.md](docs/glossary.md).
+
+## Point of view
+
+- Churn counted at notice.
+- CAC payback is gross-margin-adjusted, on prior-quarter S&M.
+- Stock-based compensation is shown separately.
+- Benchmarked metrics carry a Benchmarkit 2026 band; Framework metrics have no public benchmark.
+
+## Privacy
+
+Runs entirely in the browser. Your numbers never leave your device.
 
 ## Built with
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Built with Lovable (prompt-to-code), TypeScript, React, Recharts. Product design, metric definitions, and data model by Sheena Weinberg.
+
+## Run locally
+
+```
+bun install
+bun run dev
+bun run test
+```
+
+Data format: one row per month, columns as in [public/larkspur-sample.csv](public/larkspur-sample.csv).
+
+## Sources and license
+
+Benchmarkit 2026 B2B SaaS & AI-Native Metrics (bands hidden pending permission). See [docs/BENCHMARKS.md](docs/BENCHMARKS.md). MIT license. Contact: [sheenaweinberg.com](https://sheenaweinberg.com).

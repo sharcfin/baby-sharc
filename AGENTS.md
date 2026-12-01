@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- v1 is browser-only: no backend, database or API keys. User inputs live in localStorage via `src/state/app-state.tsx`. Why: numbers never leave the user's device.
+- All metric math lives in `src/lib/metrics.ts` (pure, one function per metric); formula text lives only in `src/lib/definitions.ts`. Why: one auditable source.
+- `docs/glossary.md` and `src/test/fixtures/larkspur-board-summary.md` are generated from the code and checked by tests; update them deliberately when formulas or read templates change. Why: word-for-word match.
+- Reads and the board summary are deterministic templates in `src/lib/report.ts` and `src/lib/boardSummary.ts`; no AI calls. Why: auditable text.
+- Benchmark bands are gated by `SHOW_BENCHMARKS` (`VITE_SHOW_BENCHMARKS`), off by default. Why: republishing needs Benchmarkit permission.
+- Larkspur expected values in `src/test/metrics.test.ts` come from the build spec; never edit them to make code pass.
+- No em dashes in copy, comments or docs.

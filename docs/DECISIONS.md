@@ -1,0 +1,18 @@
+# Decisions
+
+Seeded December 1, 2026.
+
+| # | Decision | Rationale | Alternatives considered |
+| --- | --- | --- | --- |
+| 1 | Churn counted at notice | Shows risk as soon as it is known | At contract end |
+| 2 | CAC payback: gross-margin-adjusted, prior-period S&M, New + Expansion ARR | Widely recognized; matches primary benchmark basis | Net new ARR basis; unadjusted revenue |
+| 3 | Blended S&M in v1 | Most early-stage companies do not split S&M by motion | New-logo vs. expansion split (v2) |
+| 4 | Keep LTV and LTV:CAC in v1 | Widely requested; caveated with T12M churn | Drop as noisy for early stage |
+| 5 | SBC shown separately, excluded from fully loaded cost | Distorts early-stage cost comparisons | Include at grant-date value |
+| 6 | Resource mix denominator is total spend, including cost of revenue | Product AI and hosting are real resource choices | Opex only |
+| 7 | One primary benchmark dataset by ARR stage (Benchmarkit 2026); AI metrics stay Framework | Consistent bands; transparent sourcing | Blending multiple surveys |
+| 8 | Add Other as a fifth resource class | Paid media, facilities, and travel fit no other class | Fold into Systems |
+| 9 | GRR and NRR use a T12M approximation, labeled | Inputs are aggregate | Require customer-level data at launch |
+| 10 | Board summary in v1, deterministic by design | Board narrative is the core differentiator; deterministic text is auditable | AI-generated narrative; defer to v2 |
+| 11 | Personal brand (sw blue, Inter) on metrics.sheenaweinberg.com | Builds personal credibility | Sharc brand |
+| 12 | CAC payback lever compares a 10% relative gross margin gain with a 10% S&M efficiency gain | Deterministic and auditable | Point-based margin change |
