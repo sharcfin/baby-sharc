@@ -53,7 +53,7 @@ function Landing() {
         </Button>
       </div>
       <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-      The project is on GitHub for transparency. Anyone can read the code and the method. Using its contents requires approval.{" "}
+      The project is on GitHub for transparency. Anyone can read the code and the method. All rights reserved. Using its contents requires approval.{" "}
         <a
           href={GITHUB_URL}
           target="_blank"

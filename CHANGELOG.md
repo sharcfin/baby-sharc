@@ -4,6 +4,7 @@ Semantic versioning. Any formula change is a major version with a note on what c
 
 ## 1.0.0 (unreleased)
 
+- License: MIT removed; the code is all rights reserved and reuse requires written approval (README and landing page).
 - GitHub access framing: the landing page now says the repository is there for transparency and that using its contents requires approval, replacing the earlier "open for review and direct use" wording.
 
 - BS-006: Amended decision 13's permission-dependent repository policy, replaced the benchmark-derived test band with synthetic 1.0/2.0/3.0 values, documented ARR chaining with decision 17 and an Inputs warning tooltip, added consistent partial-period notes, and made zero/negative burn display "Cash-flow positive" with its existing reason. Added Stillwater and Copperline CSV fixtures with all ticket assertions, the uploaded Larkspur import baseline, and partial-period regressions. The amended ticket takes precedence over the older expected-results.md for Stillwater's carried-forward ending ARR ($2,805,000) and annualized LTV ($11,161).

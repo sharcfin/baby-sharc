@@ -49,4 +49,4 @@ Data format: one row per month, columns as in [public/larkspur-sample.csv](publi
 
 ## Sources and license
 
-Benchmarkit 2026 B2B SaaS & AI-Native Metrics (bands hidden pending permission). See [docs/BENCHMARKS.md](docs/BENCHMARKS.md). MIT license. Contact: [sheenaweinberg.com](https://sheenaweinberg.com).
+Benchmarkit 2026 B2B SaaS & AI-Native Metrics (bands hidden pending permission). See [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Copyright (c) 2026 Sheena Weinberg. All rights reserved. The code is public for transparency only; copying, modifying, or reusing it requires written approval. Contact: [sheenaweinberg.com](https://sheenaweinberg.com).
