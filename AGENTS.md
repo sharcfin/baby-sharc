@@ -42,3 +42,5 @@ use the editor.
 - Keep the landing introduction independent of calculator state, with calculator controls and benchmark disclaimers restricted to other pages. Why: the homepage stays uncluttered without changing the tool.
 
 - Use native visitor analytics for page views and inline optional track calls for calculator actions; register closed event schemas and send only action enums and sample-status booleans. Why: avoid duplicate page views and keep company inputs out of analytics.
+
+- Serve uploaded brand imagery through asset pointers, keep the favicon as a small public raster, and set the shared brand thumbnail plus absolute self-referencing URLs through leaf pageHead metadata. Why: consistent branding without duplicate head tags or bulky repository images.

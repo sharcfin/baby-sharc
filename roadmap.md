@@ -5,5 +5,5 @@
 - [ ] Get Benchmarkit written permission, then set VITE_SHOW_BENCHMARKS=true (waits on Sheena)
 - [ ] Confirm the <$5M ARR-per-employee p25 with Benchmarkit (waits on Sheena)
 - [ ] Replace docs/glossary.md wording with the official glossary doc if it differs (waits on the glossary file)
-- [ ] Add og:image tags once the custom domain is live (needs an absolute URL)
+- [x] Apply uploaded brand artwork across site and favicon, with a 1200x630 shared-link thumbnail and absolute page metadata
 - [x] Native cookie-free analytics for visits, calculator entry, input and settings actions, and summary outputs
