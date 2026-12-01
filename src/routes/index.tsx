@@ -16,9 +16,6 @@ export const Route = createFileRoute("/")({
 function Landing() {
   return (
     <section className="mx-auto w-full max-w-4xl py-12 sm:py-20 lg:py-24">
-      <p className="text-sm font-medium text-primary">
-        Free, no account, nothing leaves your device
-      </p>
       <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.15] sm:text-5xl">
         The balance of people, AI, and systems behind every dollar.
       </h1>
