@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Landing page: state that GitHub access is for transparency and that using the contents requires approval
+- [ ] License: decide whether the MIT LICENSE file is replaced by an all-rights-reserved reuse-by-approval notice (waits on Sheena; MIT currently grants reuse publicly)
+
 - [x] BS-006: Amend decisions, remove the benchmark-derived test band, document ARR chaining, add the warning tooltip, and correct cash-flow-positive and partial-period labels with regression tests
 - [x] BS-006: Add supplied Stillwater and Copperline CSV fixtures and verify all ticket results; review expected-results.md and re-import the supplied Larkspur baseline (121 tests pass; desktop and mobile uploads verified)
 

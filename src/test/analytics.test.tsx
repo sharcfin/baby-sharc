@@ -75,4 +75,19 @@ describe("Landing page GitHub link", () => {
 
     expect(track.mock.calls).toEqual([["project.external_link_clicked", { action: "github_opened" }]]);
   });
+
+  it("states that GitHub access is for transparency and reuse requires approval", async () => {
+    const router = createRouter({
+      routeTree,
+      history: createMemoryHistory({ initialEntries: ["/"] }),
+      context: { queryClient: new QueryClient() },
+    });
+    await router.load();
+    const { container } = render(<RouterProvider router={router} />);
+    const text = container.textContent ?? "";
+
+    expect(text).toContain("for transparency");
+    expect(text).toContain("Using its contents requires approval");
+    expect(text).not.toContain("open for review and direct use");
+  });
 });
