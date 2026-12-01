@@ -32,7 +32,8 @@ describe("benchmark suppression", () => {
   it("keeps the vendor name out of the glossary page copy", () => {
     const doc = readFileSync(path.resolve(__dirname, "../../docs/glossary.md"), "utf8");
     expect(doc).not.toMatch(/benchmarkit/i);
-    const section = doc.split("## Benchmark sources")[1].split("\n## ")[0];
+    const after = doc.split("## Benchmark sources")[1] ?? "";
+    const section = after.split("\n## ")[0] ?? "";
     expect(section.trim()).toBe(
       "- Peer benchmarks coming soon. Bands are built in but stay hidden until written permission to republish arrives.",
     );
