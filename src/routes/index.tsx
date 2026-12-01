@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import iconAsset from "@/assets/baby-sharc-icon.png.asset.json";
 import { pageHead } from "@/lib/head";
 import { GITHUB_URL } from "@/lib/links";
 
@@ -17,10 +18,28 @@ export const Route = createFileRoute("/")({
 function Landing() {
   return (
     <section className="mx-auto w-full max-w-4xl py-12 sm:py-20 lg:py-24">
-      <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.15] sm:text-5xl">
+      <div className="flex items-center gap-4 sm:gap-6">
+        <img
+          src={iconAsset.url}
+          width={96}
+          height={96}
+          alt=""
+          aria-hidden="true"
+          className="h-16 w-16 shrink-0 object-contain sm:h-24 sm:w-24"
+        />
+        <div className="min-w-0">
+          <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl">
+            Baby Sharc
+          </h1>
+          <p className="mt-3 text-lg font-medium text-primary sm:text-2xl">
+            SaaS + AI Efficiency Calculator
+          </p>
+        </div>
+      </div>
+      <p className="mt-10 max-w-2xl text-xl font-medium leading-snug sm:text-2xl">
         The balance of people, AI, and systems behind every dollar.
-      </h1>
-      <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+      </p>
+      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
         Most SaaS dashboards measure revenue. This one also measures how revenue gets produced.
         Twelve months of operating data in, 29 metrics out, with the formula behind each one.
       </p>
