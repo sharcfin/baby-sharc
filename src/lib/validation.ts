@@ -8,10 +8,10 @@ export interface WarningSummaryLine {
   text: string;
 }
 
-const CATEGORY_TEXT: Record<WarningCategory, [string, string]> = {
-  invalid: ["invalid value", "Values that cannot be right, such as negatives or more churn than exists."],
-  missing: ["missing or repeated month", "Gaps or duplicates in the months entered, or fewer than 13."],
-  totals: ["total that does not match its parts", "Totals, bridges or carried-forward counts that do not add up."],
+const CATEGORY_TEXT: Record<WarningCategory, { one: string; many: string; note: string }> = {
+  invalid: { one: "invalid value", many: "invalid values", note: "Values that cannot be right, such as negatives or more churn than exists." },
+  missing: { one: "missing or repeated month", many: "missing or repeated months", note: "Gaps or duplicates in the months entered, or fewer than 13." },
+  totals: { one: "total that does not match its parts", many: "totals that do not match their parts", note: "Totals, bridges or carried-forward counts that do not add up." },
 };
 
 /** Counts issues by category. extraTotals adds uploaded total columns that did not match. */
@@ -20,7 +20,10 @@ export function summarizeWarnings(ws: Warning[], extraTotals = 0): WarningSummar
   for (const w of ws) counts[w.category]++;
   return (Object.keys(counts) as WarningCategory[])
     .filter((c) => counts[c] > 0)
-    .map((c) => ({ category: c, count: counts[c], text: `${counts[c]} ${CATEGORY_TEXT[c][0]}${counts[c] === 1 ? "" : "s"}. ${CATEGORY_TEXT[c][1]}` }));
+    .map((c) => {
+      const t = CATEGORY_TEXT[c];
+      return { category: c, count: counts[c], text: `${counts[c]} ${counts[c] === 1 ? t.one : t.many}. ${t.note}` };
+    });
 }
 
 export interface Warning {
