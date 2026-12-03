@@ -1,5 +1,6 @@
 import { track } from "@/lib/analytics";
 import { SampleSwitcher } from "@/components/calc/SampleSwitcher";
+import { CsvRepair } from "@/components/calc/CsvRepair";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { PageHeader } from "@/components/calc/AppShell";
@@ -99,6 +100,7 @@ function Inputs() {
   } = useAppState();
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
+  const [rejectedCsv, setRejectedCsv] = useState<{ text: string; filename: string } | null>(null);
   const [notes, setNotes] = useState<string[]>([]);
   const [importMismatches, setImportMismatches] = useState(0);
   const [importPromptVisible, setImportPromptVisible] = useState(false);
@@ -120,15 +122,17 @@ function Inputs() {
       own_data: true,
     });
 
-  const onImport = async (file: File) => {
-    const res = parseCsv(await file.text());
+  const importText = (text: string, filename: string) => {
+    const res = parseCsv(text);
     if (!res.ok) {
       setError(res.error);
+      setRejectedCsv({ text, filename });
       setNotes([]);
       setImportMismatches(0);
       return;
     }
     setError(null);
+    setRejectedCsv(null);
     setNotes(res.notes);
     setImportMismatches(res.totalMismatches);
     const companyName = isSample ? "Your company" : dataset.companyName;
@@ -148,6 +152,14 @@ function Inputs() {
     ) {
       markSharcPromptShown("post_import");
       setImportPromptVisible(true);
+    }
+  };
+  const onImport = async (file: File) => {
+    try {
+      importText(await file.text(), file.name);
+    } catch {
+      setRejectedCsv(null);
+      setError("The file could not be read. Choose the CSV again.");
     }
   };
   const addMonth = () => {
@@ -196,9 +208,9 @@ function Inputs() {
             onChange={(e) => setCompanyName(e.target.value)}
           />
         </label>
-        <button type="button" className={btnPrimary} onClick={() => fileRef.current?.click()}>
+        <Button type="button" className={btnPrimary} onClick={() => fileRef.current?.click()}>
           Import CSV
-        </button>
+        </Button>
         <input
           ref={fileRef}
           type="file"
@@ -246,6 +258,18 @@ function Inputs() {
           Reset to sample
         </button>
       </div>
+      {rejectedCsv ? (
+        <CsvRepair
+          key={rejectedCsv.text + rejectedCsv.filename}
+          text={rejectedCsv.text}
+          filename={rejectedCsv.filename}
+          onApply={(text) => importText(text, rejectedCsv.filename)}
+          onCancel={() => {
+            setRejectedCsv(null);
+            setError(null);
+          }}
+        />
+      ) : null}
       {importPromptVisible ? (
         <ConfiguredSharcPrompt
           kind="post_import"
@@ -277,7 +301,7 @@ function Inputs() {
           </ul>
         </section>
       ) : null}
-      {error ? (
+      {error && !rejectedCsv ? (
         <p
           role="alert"
           className="mb-4 rounded-md border border-pos-bottom bg-pos-bottom/10 p-3 text-sm"

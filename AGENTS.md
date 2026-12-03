@@ -52,6 +52,7 @@ use the editor.
 - Built-in example companies live in src/lib/samples.ts (CSV copies in src/data); the chosen example is its own localStorage key and switching never touches own data. Why: visitors compare scenarios without risking their inputs.
 
 - CSV import rejects files that would yield wrong numbers (missing required columns, duplicate months, blank required cells); only optional columns default to 0, with a note. Why: a confident wrong number costs more than an error message.
+- Rejected CSV repairs stay in component memory and pass through the existing parseCsv validator before replacing company data. Why: editing cannot bypass import rules or send inputs off-device.
 - Device storage is limited to the saic: localStorage keys; add no cookies or other storage without revisiting BS-008. Why: strictly necessary storage needs no EU consent.
 - Fonts are self-hosted and no page loads third-party resources; security headers live in src/lib/security-headers.ts. Why: no visitor IP transfers and a same-origin CSP.
 - The policy text lives only in src/content/privacy-policy.md; SECURITY.md is its reporting section, checked by a test. Why: one source for published privacy claims.
