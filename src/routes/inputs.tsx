@@ -7,6 +7,7 @@ import { ConfiguredSharcPrompt } from "@/components/calc/ContactPositioning";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Info } from "lucide-react";
+import { toast } from "sonner";
 import { parseCsv, toCsv } from "@/lib/csv";
 import { FIELDS } from "@/lib/fields";
 import { addMonths, fmtMonthLabel } from "@/lib/format";
@@ -130,7 +131,12 @@ function Inputs() {
     setError(null);
     setNotes(res.notes);
     setImportMismatches(res.totalMismatches);
-    setUserData({ companyName: isSample ? "Your company" : dataset.companyName, rows: res.rows });
+    const companyName = isSample ? "Your company" : dataset.companyName;
+    setUserData({ companyName, rows: res.rows });
+    toast.success(`CSV imported successfully for ${companyName}.`, {
+      description: `${res.rows.length} month${res.rows.length === 1 ? "" : "s"} loaded.`,
+      duration: 4000,
+    });
     track("project.calculator_interaction", {
       action: "csv_imported",
       own_data: true,
