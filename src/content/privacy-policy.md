@@ -1,7 +1,7 @@
 # Data and Security Policy
 
 **Sheena's SaaS + AI Efficiency Calculator**
-Version 1.1 · Effective [DATE] · Applies to babysharc.sharc.ai and the calculator's public source code.
+Version 1.2 · Effective [DATE] · Applies to babysharc.sharc.ai and the calculator's public source code.
 
 ## Summary
 
@@ -20,29 +20,31 @@ Everything you enter is stored in your browser's local storage on your own devic
 | Financial figures you enter or import (ARR, revenue, spend, cash, headcount, customers) | Your browser's local storage | You, on that device and browser | Until you reset, clear your browser storage, or remove the browser |
 | Company name you type | Your browser's local storage | You | Same as above |
 | CSV files you import | Read in your browser and converted to figures; the file itself is never stored or sent | You | Discarded after import |
-| Settings: ARR stage, selected sample company, theme, intro preference | Your browser's local storage | You | Until you clear your browser storage |
+| Settings: ARR stage, selected sample company, theme, intro preference, Sharc prompt dismissals | Your browser's local storage | You | Until you clear your browser storage |
 | Board summary and CSV exports | Generated in your browser and saved wherever you choose | You, and anyone you share the file with | Under your control |
 
 The calculator sets no cookies. Local storage is used only to keep the data and settings you entered, which the tool needs in order to work. Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.
 
 ## What leaves your browser
 
-Three kinds of requests leave your device. None of them contain your figures, company name, or file contents.
+The calculator itself sends three kinds of requests from your device. None of them contain your figures, company name, or file contents.
 
 | What | Sent to | Contains | Why |
 | --- | --- | --- | --- |
 | Page requests | Our hosting provider, Lovable | Standard web request data: the page requested, your IP address, browser type | To deliver the site and keep it secure |
-| Anonymous usage events | Lovable's built-in analytics | The pages visited, where you came from, your country, browser, operating system and device type, time on page, page speed, errors, clicks, and calculator action names (for example, `csv_imported` or `summary_downloaded`) with whether you were viewing sample data or your own. No cookies, nothing stored on your device, no IP address kept, no persistent identifier. | To understand which features are used |
+| Anonymous usage events | Lovable's built-in analytics | The pages visited, where you came from, your country, browser, operating system and device type, time on page, page speed, errors, clicks, calculator action names (for example, `csv_imported` or `summary_downloaded`) with whether you were viewing sample data or your own, and outbound Sharc action names with their placement. No cookies, nothing stored on your device, no IP address kept, no persistent identifier. | To understand which features are used |
 | Error reports | Lovable's error reporting | The error message, technical stack trace, and page path | To find and fix bugs |
 
 If your browser sends a Global Privacy Control signal, the calculator sends no usage events. Lovable collects analytics data for us; [Lovable's privacy policy](https://lovable.dev/privacy) explains how it handles it.
 
-Fonts and all other site files are served from our own domain. Links to Sharc (sharc.ai) and GitHub take you to those sites, which have their own policies.
+If you choose to book a call or request information, you leave the calculator and enter your details on Sharc's booking page or info-request form, which process them under their own privacy policies. The calculator never shares your figures with these tools. These optional pages receive only the details you choose to enter there and fixed campaign parameters that identify the link placement; the calculator never pre-fills them with your inputs.
+
+Fonts and all other site files are served from our own domain. Links to Sharc (sharc.ai), its booking page and info-request form, and GitHub take you to those sites, which have their own policies.
 
 ## What we never do
 
 - Send your figures, company name, or files to any server.
-- Require an account, email address, or login.
+- Require an account, email address, or login to use the calculator. Booking and info requests are optional and happen on separate Sharc pages.
 - Use advertising trackers, sell data, or share it with data brokers.
 - Send your data to an AI model. Every calculation, read, and board summary is produced by fixed rules running in your browser.
 - Combine usage events with any other information to identify you.
@@ -95,6 +97,8 @@ Depending on where you live, you may have the right to access, correct, delete, 
 | --- | --- | --- |
 | [Lovable](https://lovable.dev) | Hosting, cookie-free usage analytics, error reporting | Page requests, anonymous action events, error messages |
 | [GitHub](https://github.com) | Public source code hosting | Nothing from the calculator; only visitors who open the repository |
+| [BOOKING TOOL] | Sharc walkthrough booking, used only if you choose to book | Only the details you enter on its separate booking page; nothing from the calculator |
+| [FORM TOOL] | Sharc information requests, used only if you choose to request information | Only the details you enter on its separate form; nothing from the calculator |
 
 ## Reporting a security issue
 

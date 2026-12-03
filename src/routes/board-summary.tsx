@@ -3,9 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/calc/AppShell";
-import { SharcUpgrade } from "@/components/calc/SharcPositioning";
+import { ConfiguredSharcPrompt, SharcUpgrade } from "@/components/calc/SharcPositioning";
 import { boardSummaryMarkdown, buildBoardSummary } from "@/lib/boardSummary";
 import { pageHead } from "@/lib/head";
+import {
+  dismissSharcPrompt,
+  isSharcPromptDismissed,
+  SHARC_LEAD_CAPTURE_READY,
+} from "@/lib/positioning";
 import { useAppState } from "@/state/app-state";
 
 export const Route = createFileRoute("/board-summary")({
@@ -23,8 +28,19 @@ const btn =
   "inline-flex items-center justify-center rounded-md border border-border px-3 py-1.5 text-sm hover:bg-surface";
 
 function BoardSummaryPage() {
-  const { report, isSample } = useAppState();
+  const { report, isSample, hasShownSharcPrompt, markSharcPromptShown } = useAppState();
   const [outlook, setOutlook] = useState("");
+  const [summaryPromptVisible, setSummaryPromptVisible] = useState(false);
+  const showSummaryPrompt = () => {
+    if (
+      SHARC_LEAD_CAPTURE_READY &&
+      !hasShownSharcPrompt("post_summary") &&
+      !isSharcPromptDismissed("post_summary", window.localStorage)
+    ) {
+      markSharcPromptShown("post_summary");
+      setSummaryPromptVisible(true);
+    }
+  };
   const date = useMemo(
     () =>
       new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
@@ -41,6 +57,7 @@ function BoardSummaryPage() {
         action: "summary_copied",
         own_data: !isSample,
       });
+      showSummaryPrompt();
     } catch {
       toast.error("Copy failed. Use Download instead.");
     }
@@ -56,6 +73,7 @@ function BoardSummaryPage() {
       action: "summary_downloaded",
       own_data: !isSample,
     });
+    showSummaryPrompt();
   };
 
   return (
@@ -86,6 +104,15 @@ function BoardSummaryPage() {
             Print to PDF
           </button>
         </div>
+        {summaryPromptVisible ? (
+          <ConfiguredSharcPrompt
+            kind="post_summary"
+            onDismiss={() => {
+              dismissSharcPrompt("post_summary", window.localStorage);
+              setSummaryPromptVisible(false);
+            }}
+          />
+        ) : null}
       </div>
       <article className="max-w-3xl rounded-lg border border-border bg-background p-6 print:border-0 print:p-0">
         <h1 className="text-2xl font-semibold text-primary">{summary.title}</h1>
@@ -123,7 +150,12 @@ function BoardSummaryPage() {
             {outlook || "To be written by management."}
           </p>
         </section>
-        <SharcUpgrade placement="board_summary" />
+        <div className="no-print">
+          <SharcUpgrade placement="board_summary" />
+        </div>
+        <div className="hidden print:block">
+          <SharcUpgrade placement="board_export" plain />
+        </div>
         <footer className="mt-6 border-t border-border pt-3 text-xs text-muted-foreground">
           {summary.footer.map((f) => (
             <p key={f}>{f}</p>

@@ -4,6 +4,8 @@ Semantic versioning. Any formula change is a major version with a note on what c
 
 ## 1.0.0 (unreleased)
 
+- BS-009: Off-app Sharc booking and info-request actions use fixed UTM campaign parameters and placement-only analytics, with dismissible prompts after successful own-data imports and Board Summary copy or download. No contact details, company names, figures, or other user input enter the URLs. The privacy policy describes the optional off-app handoff. Decision 25 records the approach because BS-008 already used decision 24. The live booking and info-form URLs, provider names, and lead response plan remain owner prerequisites.
+
 - Data and Security Policy v1.1 at /privacy, rendered from src/content/privacy-policy.md; SECURITY.md carries its reporting section word for word.
 
 - BS-008: Inter is self-hosted and no page requests Google domains; app analytics events are skipped when the browser sends Global Privacy Control; security headers and a report-only content security policy on every response; unused sidebar component removed; error-report privacy test; new /privacy page (version 1.0, draft) linked from every footer and the README; SECURITY.md added. Decisions 22 to 24.

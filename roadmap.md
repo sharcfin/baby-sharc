@@ -1,5 +1,6 @@
 # Roadmap
 
+- [ ] BS-009: Add off-app Sharc booking and info links, UTM attribution, contextual prompts, analytics, policy and decision log (waiting on the live booking and info-form URLs; provider names, lead owner and full-time-role response plan remain owner decisions)
 - [x] Landing page: state that GitHub access is for transparency and that using the contents requires approval
 - [x] Show the selected or uploaded company name on every calculator screen, including Overview
 - [x] License: MIT replaced by source-available, all rights reserved, reuse by written approval (decision 18)

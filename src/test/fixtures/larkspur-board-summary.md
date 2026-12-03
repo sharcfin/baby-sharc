@@ -52,7 +52,7 @@ _To be written by management._
 
 This free version runs on numbers you enter or upload. Sharc connects the same metrics, benchmarks, and board summary directly to your accounting system, CRM, and reporting tools, keeps them current automatically, and sets it all up with your team.
 
-[See Sharc →](https://sharc.ai)
+[See Sharc →](https://sharc.ai/?utm_source=calculator&utm_medium=app&utm_campaign=v1&utm_content=board_export)
 
 ---
 

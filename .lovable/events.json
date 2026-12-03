@@ -62,9 +62,67 @@
         "type": "object"
       }
     },
-    "project.sharc_upgrade_clicked": {
+    "project.sharc_book_clicked": {
       "event_schema_version": 1,
-      "description": "A visitor follows a Sharc product upgrade link from Overview, Board Summary, or Inputs.",
+      "description": "A visitor opens Sharc's external booking page from an approved calculator placement.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "placement": {
+            "enum": [
+              "overview",
+              "board_summary",
+              "board_export",
+              "inputs",
+              "post_import",
+              "post_summary",
+              "footer"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "placement"
+        ],
+        "type": "object"
+      }
+    },
+    "project.sharc_info_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor opens Sharc's external information-request form from an approved calculator placement.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "placement": {
+            "enum": [
+              "overview",
+              "board_summary",
+              "board_export",
+              "inputs",
+              "post_import",
+              "post_summary",
+              "footer"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "placement"
+        ],
+        "type": "object"
+      }
+    },
+    "project.sharc_upgrade_clicked": {
+      "event_schema_version": 2,
+      "description": "A visitor follows a Sharc product link from an approved calculator placement.",
       "privacy": {
         "contains_pii": false,
         "purpose": "product_analytics"
@@ -76,7 +134,11 @@
             "enum": [
               "overview",
               "board_summary",
-              "inputs"
+              "board_export",
+              "inputs",
+              "post_import",
+              "post_summary",
+              "footer"
             ],
             "type": "string"
           }

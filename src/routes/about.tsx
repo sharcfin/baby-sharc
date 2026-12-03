@@ -90,16 +90,8 @@ function About() {
 
       <Section title="Who made it">
         <p>
-          Sheena Weinberg, founder of{" "}
-          <a
-            className="text-primary underline-offset-2 hover:underline"
-            href="https://sharc.ai"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Sharc
-          </a>
-          . For educational and benchmarking purposes; not financial or investment advice.
+          Sheena Weinberg, founder of Sharc. For educational and benchmarking purposes; not
+          financial or investment advice.
         </p>
         <p className="mt-3 flex flex-wrap gap-2">
           <Link

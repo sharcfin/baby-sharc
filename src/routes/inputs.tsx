@@ -3,6 +3,7 @@ import { SampleSwitcher } from "@/components/calc/SampleSwitcher";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { PageHeader } from "@/components/calc/AppShell";
+import { ConfiguredSharcPrompt } from "@/components/calc/SharcPositioning";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Info } from "lucide-react";
@@ -10,7 +11,14 @@ import { parseCsv, toCsv } from "@/lib/csv";
 import { FIELDS } from "@/lib/fields";
 import { addMonths, fmtMonthLabel } from "@/lib/format";
 import { pageHead } from "@/lib/head";
-import { POSITIONING, SHARC_URL } from "@/lib/positioning";
+import {
+  dismissSharcPrompt,
+  isSharcPromptDismissed,
+  POSITIONING,
+  SHARC_LEAD_CAPTURE_READY,
+  SHARC_URL,
+  sharcUrl,
+} from "@/lib/positioning";
 import type { MonthInput, NumericField } from "@/lib/types";
 import { classTotal, functionTotal, summarizeWarnings } from "@/lib/validation";
 import { useAppState } from "@/state/app-state";
@@ -80,12 +88,22 @@ function NumberCell({
 }
 
 function Inputs() {
-  const { dataset, isSample, updateRows, setUserData, setCompanyName, resetToSample, report } =
-    useAppState();
+  const {
+    dataset,
+    isSample,
+    updateRows,
+    setUserData,
+    setCompanyName,
+    resetToSample,
+    report,
+    hasShownSharcPrompt,
+    markSharcPromptShown,
+  } = useAppState();
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [notes, setNotes] = useState<string[]>([]);
   const [importMismatches, setImportMismatches] = useState(0);
+  const [importPromptVisible, setImportPromptVisible] = useState(false);
   const [mobileIdx, setMobileIdx] = useState(dataset.rows.length - 1);
   const rows = dataset.rows;
   const warnings = report.warnings;
@@ -120,6 +138,14 @@ function Inputs() {
       action: "csv_imported",
       own_data: true,
     });
+    if (
+      SHARC_LEAD_CAPTURE_READY &&
+      !hasShownSharcPrompt("post_import") &&
+      !isSharcPromptDismissed("post_import", window.localStorage)
+    ) {
+      markSharcPromptShown("post_import");
+      setImportPromptVisible(true);
+    }
   };
   const addMonth = () => {
     const lastRow = rows[rows.length - 1];
@@ -174,7 +200,9 @@ function Inputs() {
           Tired of uploading? Sharc connects to your systems directly.{" "}
           <Button asChild variant="link" className="h-auto p-0 font-normal underline">
             <a
-              href={SHARC_URL}
+              href={sharcUrl(SHARC_URL, "inputs")}
+              target="_blank"
+              rel="noreferrer noopener"
               onClick={() => {
                 track("project.sharc_upgrade_clicked", {
                   action: "inputs",
@@ -232,6 +260,15 @@ function Inputs() {
           Reset to sample
         </button>
       </div>
+      {importPromptVisible ? (
+        <ConfiguredSharcPrompt
+          kind="post_import"
+          onDismiss={() => {
+            dismissSharcPrompt("post_import", window.localStorage);
+            setImportPromptVisible(false);
+          }}
+        />
+      ) : null}
       {isSample ? (
         <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
           <SampleSwitcher />

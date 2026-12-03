@@ -15,9 +15,9 @@ describe("published policy", () => {
       .trim();
     expect(read("SECURITY.md")).toBe(`# Security Policy\n\n${section}\n`);
   });
-  it("is version 1.1 and has no em dashes", () => {
+  it("is version 1.2 and has no em dashes", () => {
     const policy = read("src/content/privacy-policy.md");
-    expect(policy).toContain("Version 1.1");
+    expect(policy).toContain("Version 1.2");
     expect(policy).not.toContain("\u2014");
   });
 });
