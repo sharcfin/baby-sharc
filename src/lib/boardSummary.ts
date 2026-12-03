@@ -3,7 +3,7 @@ import { BENCHMARK_SOURCE, type Position } from "./benchmarks";
 import { DEF, type MetricId } from "./definitions";
 import { fmtMonthLabel } from "./format";
 import type { Report } from "./report";
-import { POSITIONING, sharcUpgradeMarkdown } from "./positioning";
+import { POSITIONING, bookingCtaMarkdown } from "./positioning";
 import { crossesThreshold, THRESHOLDS, type OpportunityMetric } from "./thresholds";
 import { fmtMonthYearLong } from "./format";
 import { APP_NAME } from "./brand";
@@ -120,7 +120,7 @@ export function boardSummaryMarkdown(s: BoardSummary, outlook: string): string {
     "",
     outlook.trim() === "" ? "_To be written by management._" : outlook.trim(),
     "",
-    sharcUpgradeMarkdown(),
+    bookingCtaMarkdown(),
     "---",
     "",
   );

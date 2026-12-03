@@ -1,13 +1,13 @@
 import { APP_NAME } from "./brand";
 
 /** Shared BS-003 and BS-009 copy for the app and deterministic exports. */
-export const SHARC_URL = "https://sharc.ai";
+export const CONTACT_URL = "https://sharc.ai";
 
 // Supplied by the owner after the external Sharc booking page and info form are live.
-export const SHARC_BOOKING_URL: string | null =
+export const CONTACT_BOOKING_URL: string | null =
   "https://cal.reevo.ai/schedule/sheena-sharc-ai/15-minute-intro-call";
-export const SHARC_INFO_URL: string | null = "https://forms.reevo.ai/sharc-ai/contact-me";
-export const SHARC_LEAD_CAPTURE_READY = Boolean(SHARC_BOOKING_URL && SHARC_INFO_URL);
+export const CONTACT_INFO_URL: string | null = "https://forms.reevo.ai/sharc-ai/contact-me";
+export const CONTACT_LEAD_CAPTURE_READY = Boolean(CONTACT_BOOKING_URL && CONTACT_INFO_URL);
 
 export const POSITIONING = {
   headline: "See how your SaaS business really runs.",
@@ -24,7 +24,7 @@ export const POSITIONING = {
   usOnly: "Intended for users in the United States.",
 } as const;
 
-export const SHARC_PLACEMENTS = [
+export const CONTACT_PLACEMENTS = [
   "overview",
   "board_summary",
   "board_export",
@@ -33,10 +33,10 @@ export const SHARC_PLACEMENTS = [
   "post_summary",
   "footer",
 ] as const;
-export type SharcPlacement = (typeof SHARC_PLACEMENTS)[number];
+export type ContactPlacement = (typeof CONTACT_PLACEMENTS)[number];
 
 /** Fixed campaign parameters only. Never pass company names, figures, or other user input here. */
-export function sharcUrl(base: string, placement: SharcPlacement): string {
+export function contactUrl(base: string, placement: ContactPlacement): string {
   const url = new URL(base);
   if (url.protocol !== "https:") throw new Error("Sharc links must use HTTPS");
   url.searchParams.set("utm_source", "calculator");
@@ -70,18 +70,18 @@ export function saveOverviewPreference(storage: PreferenceStorage, expanded: boo
   }
 }
 
-export type SharcPromptKind = "post_import" | "post_summary";
-export const SHARC_PROMPT_COPY: Record<SharcPromptKind, string> = {
+export type ContactPromptKind = "post_import" | "post_summary";
+export const CONTACT_PROMPT_COPY: Record<ContactPromptKind, string> = {
   post_import: "Want a second read on what these numbers say? Book time with Sheena.",
   post_summary: "Want to talk through this board summary? Book time with Sheena.",
 };
-const PROMPT_KEYS: Record<SharcPromptKind, string> = {
+const PROMPT_KEYS: Record<ContactPromptKind, string> = {
   post_import: "saic:sharc-prompt:post-import:v1",
   post_summary: "saic:sharc-prompt:post-summary:v1",
 };
 
 export function isSharcPromptDismissed(
-  kind: SharcPromptKind,
+  kind: ContactPromptKind,
   storage: Pick<Storage, "getItem">,
 ): boolean {
   try {
@@ -91,7 +91,7 @@ export function isSharcPromptDismissed(
   }
 }
 
-export function dismissSharcPrompt(kind: SharcPromptKind, storage: PreferenceStorage): void {
+export function dismissSharcPrompt(kind: ContactPromptKind, storage: PreferenceStorage): void {
   try {
     storage.setItem(PROMPT_KEYS[kind], "dismissed");
   } catch {
@@ -99,15 +99,15 @@ export function dismissSharcPrompt(kind: SharcPromptKind, storage: PreferenceSto
   }
 }
 
-export function sharcUpgradeMarkdown(
-  bookingUrl: string | null = SHARC_BOOKING_URL,
-  infoUrl: string | null = SHARC_INFO_URL,
+export function bookingCtaMarkdown(
+  bookingUrl: string | null = CONTACT_BOOKING_URL,
+  infoUrl: string | null = CONTACT_INFO_URL,
 ): string {
   const links: string[] = [];
   if (bookingUrl && infoUrl) {
     links.push(
-      `[${POSITIONING.bookCta}](${sharcUrl(bookingUrl, "board_export")})`,
-      `[${POSITIONING.infoCta}](${sharcUrl(infoUrl, "board_export")})`,
+      `[${POSITIONING.bookCta}](${contactUrl(bookingUrl, "board_export")})`,
+      `[${POSITIONING.infoCta}](${contactUrl(infoUrl, "board_export")})`,
     );
   }
   return `## ${POSITIONING.upgradeTitle}\n\n${POSITIONING.upgradeBody}\n\n${links.join("\n\n")}\n`;

@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { CompanyName, PageHeader } from "@/components/calc/AppShell";
 import { SampleSwitcher } from "@/components/calc/SampleSwitcher";
-import { OverviewIntro } from "@/components/calc/SharcPositioning";
+import { OverviewIntro } from "@/components/calc/ContactPositioning";
 import { getSample } from "@/lib/samples";
 import { AppStateProvider, useAppState } from "@/state/app-state";
 

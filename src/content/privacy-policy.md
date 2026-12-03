@@ -1,15 +1,15 @@
 # Data and Security Policy
 
 **Sheena's SaaS + AI Efficiency Calculator**
-Version 1.5 · Effective December 3, 2026 · Applies to www.saascalc.sheenaweinberg.com and the calculator's public source code.
+Version 1.6 · Effective December 3, 2026 · Applies to www.saascalc.sheenaweinberg.com and the calculator's public source code.
 
 ## Summary
 
-Your numbers never leave your browser. The calculator runs entirely on your device: there is no account, no server-side database, and no upload of the figures you enter or import. We collect a small number of anonymous usage events, such as "a CSV was imported" or "the board summary was downloaded," that never include your figures, company name, or file contents. You can erase everything the calculator stores at any time.
+Your numbers never leave your browser. The calculator runs entirely on your device: there is no account, no server-side database, and no upload of the figures you enter or import. We collect anonymous usage and performance data, such as pages viewed, referrer, country, and device type, with no cookies or persistent identifiers. It never includes your figures, company name, or file contents. You can erase everything the calculator stores at any time.
 
 ## Who is responsible
 
-The calculator is operated by Sheena Weinberg ("we"), an individual based in Austin, Texas. For privacy questions or requests, email security@sharc.ai.
+The calculator is built by Sheena Weinberg and operated by Sharc AI, Inc. ("we"), Austin, Texas, USA. For privacy questions or requests, email security@sharc.ai.
 
 The calculator is intended for users in the United States. It is not offered as a product or service to people outside the United States, and we do not target them. If you use it from another country, this policy still describes what we do with your data.
 
@@ -25,7 +25,7 @@ Everything you enter is stored in your browser's local storage on your own devic
 | Settings: ARR stage, selected sample company, theme, intro preference, Sharc prompt dismissals | Your browser's local storage | You | Until you clear your browser storage |
 | Board summary and CSV exports | Generated in your browser and saved wherever you choose | You, and anyone you share the file with | Under your control |
 
-The calculator sets no cookies. Local storage is used only to keep the data and settings you entered, which the tool needs in order to work. Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.
+The calculator itself sets no cookies. Our hosting provider sets one strictly necessary cookie to deliver the site securely. Local storage is used only to keep the data and settings you entered, which the tool needs in order to work. The hosting cookie makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.
 
 ## What leaves your browser
 
@@ -62,7 +62,7 @@ For visitors in the European Economic Area, the United Kingdom, and Switzerland:
 ## Retention
 
 - Hosting request logs: up to 90 days, under our hosting provider's standard log retention.
-- Usage events and error reports: kept only as long as needed to understand feature use and to diagnose and fix errors, under our hosting provider's retention schedule, and deleted or de-identified after that. Detailed analytics data is kept for 90 days and daily summaries for a year.
+- Usage events and error reports: kept only as long as needed to understand feature use and to diagnose and fix errors, under our hosting provider's retention schedule, and deleted or de-identified after that. Detailed analytics: 90 days; daily summaries: one year.
 - Your figures and settings: stored only in your browser; we never receive them. They stay until you reset the calculator or clear your browser storage.
 
 ## International transfers
@@ -113,4 +113,4 @@ We will update this policy whenever the calculator's data handling changes, reco
 
 Questions about this policy or your data: **security@sharc.ai**.
 
-*This policy describes the free calculator only. It is a personal project of Sheena Weinberg and is not a Sharc product.*
+*This policy describes the free calculator only. Sharc AI, Inc.'s other products and services are covered by their own agreements.*

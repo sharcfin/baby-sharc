@@ -16,7 +16,7 @@ Growth, Retention, Unit economics, Efficiency and cash, Resource mix and AI, and
 
 ## Talk it through
 
-Built by Sheena Weinberg, founder of Sharc. This is a personal project, not a Sharc product. [Book time with Sheena](https://cal.reevo.ai/schedule/sheena-sharc-ai/15-minute-intro-call) to talk about SaaS finance, AI operations, or a role.
+Built by Sheena Weinberg and operated by Sharc AI, Inc. [Book time with Sheena](https://cal.reevo.ai/schedule/sheena-sharc-ai/15-minute-intro-call) to talk about SaaS finance, AI operations, or a role.
 
 ## Point of view
 

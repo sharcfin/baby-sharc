@@ -3,7 +3,8 @@ import type { StageId } from "./types";
 
 export type BenchmarkKey = keyof typeof raw.metrics;
 export interface Band {
-  p25: number;
+  /** Null when the source does not give a reliable lower quartile. */
+  p25: number | null;
   median: number;
   p75: number;
   lowerIsBetter: boolean;
@@ -41,17 +42,18 @@ function scale(unit: string): number {
 /** Band for a metric at a stage, in engine units (fractions, dollars). Falls back to total population. */
 export function getBand(key: BenchmarkKey, stage: StageId): Band | null {
   const m = raw.metrics[key] as RawMetric;
-  const complete = (v: (number | null)[] | null | undefined): v is number[] =>
-    !!v && v.length === 3 && v.every((n) => typeof n === "number");
+  // p25 may be null (unreadable in the source); median and p75 are required.
+  const complete = (v: (number | null)[] | null | undefined): v is (number | null)[] =>
+    !!v && v.length === 3 && typeof v[1] === "number" && typeof v[2] === "number";
   const stagedVals = m.bands?.[stage];
   const staged = complete(stagedVals) ? stagedVals : null;
   const vals = staged ?? m.all_bands;
   // Placeholder figures (null) mean no band: the repo holds no licensed values until permission arrives.
   if (!complete(vals)) return null;
   const s = scale(m.unit);
-  const [a, b, c] = vals as [number, number, number];
+  const [a, b, c] = vals as [number | null, number, number];
   return {
-    p25: a * s,
+    p25: a === null ? null : a * s,
     median: b * s,
     p75: c * s,
     lowerIsBetter: m.lowerIsBetter === true,
@@ -61,16 +63,17 @@ export function getBand(key: BenchmarkKey, stage: StageId): Band | null {
 /**
  * Where a value falls in a band. Bands are numeric quartiles (p25 < median < p75).
  * For lower-is-better metrics the direction flips: below p25 is the top quartile.
+ * Without a p25, the quartile beyond the median on that side cannot be named, so it stays a median position.
  */
 export function positionOf(value: number, band: Band): Position {
   if (band.lowerIsBetter) {
-    if (value < band.p25) return "top";
+    if (band.p25 !== null && value < band.p25) return "top";
     if (value <= band.median) return "aboveMedian";
     if (value <= band.p75) return "belowMedian";
     return "bottom";
   }
   if (value > band.p75) return "top";
   if (value >= band.median) return "aboveMedian";
-  if (value >= band.p25) return "belowMedian";
+  if (band.p25 === null || value >= band.p25) return "belowMedian";
   return "bottom";
 }

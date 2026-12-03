@@ -3,12 +3,12 @@ import path from "node:path";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { SharcLeadActions, SharcUpgrade } from "@/components/calc/SharcPositioning";
+import { ContactLeadActions, BookingCta } from "@/components/calc/ContactPositioning";
 import {
   dismissSharcPrompt,
   isSharcPromptDismissed,
-  sharcUpgradeMarkdown,
-  sharcUrl,
+  bookingCtaMarkdown,
+  contactUrl,
 } from "@/lib/positioning";
 import { Route as InputsRoute } from "@/routes/inputs";
 import { Route as SummaryRoute } from "@/routes/board-summary";
@@ -23,9 +23,9 @@ vi.mock("@/lib/positioning", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/positioning")>();
   return {
     ...actual,
-    SHARC_BOOKING_URL: urls.booking,
-    SHARC_INFO_URL: urls.info,
-    SHARC_LEAD_CAPTURE_READY: true,
+    CONTACT_BOOKING_URL: urls.booking,
+    CONTACT_INFO_URL: urls.info,
+    CONTACT_LEAD_CAPTURE_READY: true,
   };
 });
 
@@ -84,7 +84,7 @@ function importOwnCsv() {
 
 describe("BS-009 Sharc lead capture", () => {
   it("adds only fixed campaign parameters and preserves existing destination parameters", () => {
-    const linked = new URL(sharcUrl(`${urls.booking}?existing=kept`, "overview"));
+    const linked = new URL(contactUrl(`${urls.booking}?existing=kept`, "overview"));
     expect(linked.searchParams.get("existing")).toBe("kept");
     expect(linked.searchParams.get("utm_source")).toBe("calculator");
     expect(linked.searchParams.get("utm_medium")).toBe("app");
@@ -95,14 +95,14 @@ describe("BS-009 Sharc lead capture", () => {
 
   it("opens both actions in a new tab and sends placement-only events", () => {
     render(
-      <SharcLeadActions placement="post_import" bookingUrl={urls.booking} infoUrl={urls.info} />,
+      <ContactLeadActions placement="post_import" bookingUrl={urls.booking} infoUrl={urls.info} />,
     );
     const book = screen.getByRole("link", { name: "Book time with Sheena" });
     const info = screen.getByRole("link", { name: "Send Sheena a note" });
     expect(book).toHaveAttribute("target", "_blank");
     expect(info).toHaveAttribute("target", "_blank");
-    expect(book).toHaveAttribute("href", sharcUrl(urls.booking, "post_import"));
-    expect(info).toHaveAttribute("href", sharcUrl(urls.info, "post_import"));
+    expect(book).toHaveAttribute("href", contactUrl(urls.booking, "post_import"));
+    expect(info).toHaveAttribute("href", contactUrl(urls.info, "post_import"));
     preventNavigation(book);
     preventNavigation(info);
     fireEvent.click(book);
@@ -114,15 +114,15 @@ describe("BS-009 Sharc lead capture", () => {
   });
 
   it("puts both actions and no Sharc link in upgrade blocks and Markdown exports", () => {
-    render(<SharcUpgrade placement="overview" />);
+    render(<BookingCta placement="overview" />);
     expect(screen.getByRole("link", { name: "Book time with Sheena" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Send Sheena a note" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "See Sharc →" })).toBeNull();
-    const markdown = sharcUpgradeMarkdown(urls.booking, urls.info);
+    const markdown = bookingCtaMarkdown(urls.booking, urls.info);
     expect(markdown).toContain(
-      `[Book time with Sheena](${sharcUrl(urls.booking, "board_export")})`,
+      `[Book time with Sheena](${contactUrl(urls.booking, "board_export")})`,
     );
-    expect(markdown).toContain(`[Send Sheena a note](${sharcUrl(urls.info, "board_export")})`);
+    expect(markdown).toContain(`[Send Sheena a note](${contactUrl(urls.info, "board_export")})`);
     expect(markdown).not.toContain("sharc.ai");
   });
 
@@ -136,8 +136,7 @@ describe("BS-009 Sharc lead capture", () => {
   it("shows the post-import prompt once per visit and stays dismissed on later imports", async () => {
     renderInputs();
     importOwnCsv();
-    const copy =
-      "Want a second read on what these numbers say? Book time with Sheena.";
+    const copy = "Want a second read on what these numbers say? Book time with Sheena.";
     expect(await screen.findByText(copy)).toBeInTheDocument();
 
     importOwnCsv();
@@ -234,7 +233,9 @@ describe("BS-009 Sharc lead capture", () => {
 
   it("sends neither lead event when Global Privacy Control is on", () => {
     Object.defineProperty(navigator, "globalPrivacyControl", { value: true, configurable: true });
-    render(<SharcLeadActions placement="overview" bookingUrl={urls.booking} infoUrl={urls.info} />);
+    render(
+      <ContactLeadActions placement="overview" bookingUrl={urls.booking} infoUrl={urls.info} />,
+    );
     const book = screen.getByRole("link", { name: "Book time with Sheena" });
     const info = screen.getByRole("link", { name: "Send Sheena a note" });
     preventNavigation(book);

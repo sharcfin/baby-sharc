@@ -13,7 +13,7 @@ import { SHOW_BENCHMARKS } from "@/lib/config";
 import { endingArr } from "@/lib/metrics";
 import { DEFAULT_SAMPLE, getSample, isSampleId, type SampleId } from "@/lib/samples";
 import { buildReport, type Report } from "@/lib/report";
-import type { SharcPromptKind } from "@/lib/positioning";
+import type { ContactPromptKind } from "@/lib/positioning";
 import type { Dataset, MonthInput, StageId } from "@/lib/types";
 
 const KEY_DATA = "saic:data:v1";
@@ -38,8 +38,8 @@ interface AppState {
   updateRows: (fn: (rows: MonthInput[]) => MonthInput[]) => void;
   setCompanyName: (name: string) => void;
   resetToSample: () => void;
-  hasShownSharcPrompt: (kind: SharcPromptKind) => boolean;
-  markSharcPromptShown: (kind: SharcPromptKind) => void;
+  hasShownSharcPrompt: (kind: ContactPromptKind) => boolean;
+  markSharcPromptShown: (kind: ContactPromptKind) => void;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -50,7 +50,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [stageChoice, setStageChoice] = useState<StageId | null>(null);
   const [sampleId, setSampleState] = useState<SampleId>(DEFAULT_SAMPLE);
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const shownSharcPrompts = useRef<Set<SharcPromptKind>>(new Set());
+  const shownSharcPrompts = useRef<Set<ContactPromptKind>>(new Set());
 
   // Browser storage is read after hydration so server and first client render match.
   useEffect(() => {
@@ -156,11 +156,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const hasShownSharcPrompt = useCallback(
-    (kind: SharcPromptKind) => shownSharcPrompts.current.has(kind),
+    (kind: ContactPromptKind) => shownSharcPrompts.current.has(kind),
     [],
   );
   const markSharcPromptShown = useCallback(
-    (kind: SharcPromptKind) => shownSharcPrompts.current.add(kind),
+    (kind: ContactPromptKind) => shownSharcPrompts.current.add(kind),
     [],
   );
 

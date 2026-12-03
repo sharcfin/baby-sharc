@@ -56,4 +56,5 @@ use the editor.
 - Fonts are self-hosted and no page loads third-party resources; security headers live in src/lib/security-headers.ts. Why: no visitor IP transfers and a same-origin CSP.
 - The policy text lives only in src/content/privacy-policy.md; SECURITY.md is its reporting section, checked by a test. Why: one source for published privacy claims.
 
-- The calculator is Sheena Weinberg's personal project: Sharc appears only as a credit, calls to action book time with Sheena, and no link points to sharc.ai. Why: owner decision on December 3, 2026.
+- The calculator is owned and operated by Sharc AI, Inc. and presented under Sheena Weinberg's name: calls to action book time with Sheena, and no Sharc sales path or sharc.ai link appears in the app. Why: owner decision on December 3, 2026 (company ownership for IP and liability, personal presentation).
+- Benchmark bands may lack a p25 (null in src/data/benchmarks.json); median comparisons in reads use literal direction words per metric. Why: never state a figure the source does not show, or a sentence that contradicts its numbers.

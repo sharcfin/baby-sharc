@@ -84,16 +84,33 @@ function fmtMedian(id: MetricId, v: number): string {
 
 const pct1 = (f: number) => fmtNum1(f * 100);
 
-export function positionPhrase(id: MetricId, pos: Position, band: Band, stage: StageId): string {
+/** Words for a value above or below the median, by metric direction. */
+function compareWords(id: MetricId, band: Band): [string, string] {
+  if (!band.lowerIsBetter) return ["above", "below"];
+  if (id === "cacPayback") return ["longer than", "shorter than"];
+  return ["higher than", "lower than"];
+}
+
+export function positionPhrase(
+  id: MetricId,
+  pos: Position,
+  band: Band,
+  stage: StageId,
+  value: number,
+): string {
   const s = band.allStages ? null : stageLabel(stage);
   const m = fmtMedian(id, band.median);
+  const median = s ? `the ${s} median of ${m}` : `the all-stage median of ${m}`;
   switch (pos) {
     case "top":
       return s ? `top quartile for ${s} companies` : "top quartile across all stages";
     case "aboveMedian":
-      return s ? `above the ${s} median of ${m}` : `above the all-stage median of ${m}`;
-    case "belowMedian":
-      return s ? `below the ${s} median of ${m}` : `below the all-stage median of ${m}`;
+    case "belowMedian": {
+      // Compare the value with the median literally so the sentence never contradicts its numbers.
+      if (value === band.median) return `in line with ${median}`;
+      const [over, under] = compareWords(id, band);
+      return `${value > band.median ? over : under} ${median}`;
+    }
     case "bottom":
       return s ? `bottom quartile for ${s} companies` : "bottom quartile across all stages";
   }
@@ -163,7 +180,9 @@ export function buildReport(
 
   const pos = (id: MetricId): string | null => {
     const t = tiles[id];
-    return t.position && t.band ? positionPhrase(id, t.position, t.band, stage) : null;
+    return t.position && t.band
+      ? positionPhrase(id, t.position, t.band, stage, t.result.value as number)
+      : null;
   };
   /** "{base}, {position}." or "{base}." when no benchmark is shown. */
   const withPos = (base: string, id: MetricId, sep = ", ") => {

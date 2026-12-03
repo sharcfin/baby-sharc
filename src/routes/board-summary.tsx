@@ -3,13 +3,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/calc/AppShell";
-import { ConfiguredSharcPrompt, SharcUpgrade } from "@/components/calc/SharcPositioning";
+import { ConfiguredSharcPrompt, BookingCta } from "@/components/calc/ContactPositioning";
 import { boardSummaryMarkdown, buildBoardSummary } from "@/lib/boardSummary";
 import { pageHead } from "@/lib/head";
 import {
   dismissSharcPrompt,
   isSharcPromptDismissed,
-  SHARC_LEAD_CAPTURE_READY,
+  CONTACT_LEAD_CAPTURE_READY,
 } from "@/lib/positioning";
 import { useAppState } from "@/state/app-state";
 
@@ -33,7 +33,7 @@ function BoardSummaryPage() {
   const [summaryPromptVisible, setSummaryPromptVisible] = useState(false);
   const showSummaryPrompt = () => {
     if (
-      SHARC_LEAD_CAPTURE_READY &&
+      CONTACT_LEAD_CAPTURE_READY &&
       !hasShownSharcPrompt("post_summary") &&
       !isSharcPromptDismissed("post_summary", window.localStorage)
     ) {
@@ -151,10 +151,10 @@ function BoardSummaryPage() {
           </p>
         </section>
         <div className="no-print">
-          <SharcUpgrade placement="board_summary" />
+          <BookingCta placement="board_summary" />
         </div>
         <div className="hidden print:block">
-          <SharcUpgrade placement="board_export" plain />
+          <BookingCta placement="board_export" plain />
         </div>
         <footer className="mt-6 border-t border-border pt-3 text-xs text-muted-foreground">
           {summary.footer.map((f) => (

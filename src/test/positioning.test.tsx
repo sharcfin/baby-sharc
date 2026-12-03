@@ -1,13 +1,13 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { OverviewIntro, SharcUpgrade } from "@/components/calc/SharcPositioning";
+import { OverviewIntro, BookingCta } from "@/components/calc/ContactPositioning";
 import {
   beginOverviewVisit,
   OVERVIEW_INTRO_KEY,
   saveOverviewPreference,
-  SHARC_BOOKING_URL,
-  SHARC_INFO_URL,
-  sharcUrl,
+  CONTACT_BOOKING_URL,
+  CONTACT_INFO_URL,
+  contactUrl,
 } from "@/lib/positioning";
 import { AppStateProvider } from "@/state/app-state";
 
@@ -70,11 +70,11 @@ describe("Overview intro preference", () => {
 
 describe("Booking destination", () => {
   it("uses the supplied Reevo page with fixed placement attribution", () => {
-    expect(SHARC_BOOKING_URL).toBe(
+    expect(CONTACT_BOOKING_URL).toBe(
       "https://cal.reevo.ai/schedule/sheena-sharc-ai/15-minute-intro-call",
     );
-    if (!SHARC_BOOKING_URL) throw new Error("Booking URL is not configured");
-    const linked = new URL(sharcUrl(SHARC_BOOKING_URL, "overview"));
+    if (!CONTACT_BOOKING_URL) throw new Error("Booking URL is not configured");
+    const linked = new URL(contactUrl(CONTACT_BOOKING_URL, "overview"));
     expect(linked.searchParams.get("utm_content")).toBe("overview");
     expect(linked.searchParams.get("utm_source")).toBe("calculator");
   });
@@ -82,9 +82,9 @@ describe("Booking destination", () => {
 
 describe("Info request destination", () => {
   it("uses the supplied Reevo form with fixed placement attribution", () => {
-    expect(SHARC_INFO_URL).toBe("https://forms.reevo.ai/sharc-ai/contact-me");
-    if (!SHARC_INFO_URL) throw new Error("Info URL is not configured");
-    const linked = new URL(sharcUrl(SHARC_INFO_URL, "board_summary"));
+    expect(CONTACT_INFO_URL).toBe("https://forms.reevo.ai/sharc-ai/contact-me");
+    if (!CONTACT_INFO_URL) throw new Error("Info URL is not configured");
+    const linked = new URL(contactUrl(CONTACT_INFO_URL, "board_summary"));
     expect(linked.searchParams.get("utm_content")).toBe("board_summary");
     expect(linked.searchParams.get("utm_medium")).toBe("app");
   });
@@ -94,7 +94,7 @@ describe("Upgrade analytics privacy", () => {
   it("sends only the approved placement enum", () => {
     const track = vi.fn();
     window.__lovableEvents = { track };
-    render(<SharcUpgrade placement="overview" />);
+    render(<BookingCta placement="overview" />);
     const link = screen.getByRole("link", { name: "Book time with Sheena" });
     link.addEventListener("click", (event) => event.preventDefault());
     fireEvent.click(link);
@@ -102,7 +102,7 @@ describe("Upgrade analytics privacy", () => {
   });
 
   it("works without optional analytics", () => {
-    render(<SharcUpgrade placement="board_summary" />);
+    render(<BookingCta placement="board_summary" />);
     const link = screen.getByRole("link", { name: "Book time with Sheena" });
     link.addEventListener("click", (event) => event.preventDefault());
     expect(() => fireEvent.click(link)).not.toThrow();

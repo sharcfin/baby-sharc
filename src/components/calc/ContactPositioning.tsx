@@ -6,13 +6,13 @@ import {
   beginOverviewVisit,
   POSITIONING,
   saveOverviewPreference,
-  SHARC_BOOKING_URL,
-  SHARC_INFO_URL,
-  SHARC_PROMPT_COPY,
-  SHARC_URL,
-  sharcUrl,
-  type SharcPlacement,
-  type SharcPromptKind,
+  CONTACT_BOOKING_URL,
+  CONTACT_INFO_URL,
+  CONTACT_PROMPT_COPY,
+  CONTACT_URL,
+  contactUrl,
+  type ContactPlacement,
+  type ContactPromptKind,
 } from "@/lib/positioning";
 
 export function OverviewIntro() {
@@ -55,16 +55,16 @@ export function OverviewIntro() {
   );
 }
 
-export function SharcProductLink({
+export function ContactProductLink({
   placement,
   className = "",
 }: {
-  placement: SharcPlacement;
+  placement: ContactPlacement;
   className?: string;
 }) {
   return (
     <a
-      href={sharcUrl(SHARC_URL, placement)}
+      href={contactUrl(CONTACT_URL, placement)}
       target="_blank"
       rel="noreferrer noopener"
       className={`text-sm text-primary underline-offset-4 hover:underline ${className}`}
@@ -75,20 +75,20 @@ export function SharcProductLink({
   );
 }
 
-export function SharcLeadActions({
+export function ContactLeadActions({
   placement,
   bookingUrl,
   infoUrl,
   plain = false,
 }: {
-  placement: SharcPlacement;
+  placement: ContactPlacement;
   bookingUrl: string;
   infoUrl: string;
   plain?: boolean;
 }) {
   const book = (
     <a
-      href={sharcUrl(bookingUrl, placement)}
+      href={contactUrl(bookingUrl, placement)}
       target="_blank"
       rel="noreferrer noopener"
       onClick={() => track("project.sharc_book_clicked", { placement })}
@@ -98,7 +98,7 @@ export function SharcLeadActions({
   );
   const info = (
     <a
-      href={sharcUrl(infoUrl, placement)}
+      href={contactUrl(infoUrl, placement)}
       target="_blank"
       rel="noreferrer noopener"
       onClick={() => track("project.sharc_info_clicked", { placement })}
@@ -132,25 +132,25 @@ function ConfiguredLeadActions({
   placement,
   plain = false,
 }: {
-  placement: SharcPlacement;
+  placement: ContactPlacement;
   plain?: boolean;
 }) {
-  if (!SHARC_BOOKING_URL || !SHARC_INFO_URL) return null;
+  if (!CONTACT_BOOKING_URL || !CONTACT_INFO_URL) return null;
   return (
-    <SharcLeadActions
+    <ContactLeadActions
       placement={placement}
-      bookingUrl={SHARC_BOOKING_URL}
-      infoUrl={SHARC_INFO_URL}
+      bookingUrl={CONTACT_BOOKING_URL}
+      infoUrl={CONTACT_INFO_URL}
       plain={plain}
     />
   );
 }
 
-export function SharcUpgrade({
+export function BookingCta({
   placement,
   plain = false,
 }: {
-  placement: SharcPlacement;
+  placement: ContactPlacement;
   plain?: boolean;
 }) {
   return (
@@ -165,13 +165,13 @@ export function SharcUpgrade({
   );
 }
 
-export function SharcPrompt({
+export function ContactPrompt({
   kind,
   bookingUrl,
   infoUrl,
   onDismiss,
 }: {
-  kind: SharcPromptKind;
+  kind: ContactPromptKind;
   bookingUrl: string;
   infoUrl: string;
   onDismiss: () => void;
@@ -182,12 +182,12 @@ export function SharcPrompt({
       className="no-print mb-6 rounded-lg border border-border bg-surface p-4"
     >
       <div className="flex items-start justify-between gap-4">
-        <p className="text-sm font-medium">{SHARC_PROMPT_COPY[kind]}</p>
+        <p className="text-sm font-medium">{CONTACT_PROMPT_COPY[kind]}</p>
         <Button type="button" variant="ghost" size="sm" onClick={onDismiss}>
           Dismiss
         </Button>
       </div>
-      <SharcLeadActions placement={kind} bookingUrl={bookingUrl} infoUrl={infoUrl} />
+      <ContactLeadActions placement={kind} bookingUrl={bookingUrl} infoUrl={infoUrl} />
     </section>
   );
 }
@@ -196,15 +196,15 @@ export function ConfiguredSharcPrompt({
   kind,
   onDismiss,
 }: {
-  kind: SharcPromptKind;
+  kind: ContactPromptKind;
   onDismiss: () => void;
 }) {
-  if (!SHARC_BOOKING_URL || !SHARC_INFO_URL) return null;
+  if (!CONTACT_BOOKING_URL || !CONTACT_INFO_URL) return null;
   return (
-    <SharcPrompt
+    <ContactPrompt
       kind={kind}
-      bookingUrl={SHARC_BOOKING_URL}
-      infoUrl={SHARC_INFO_URL}
+      bookingUrl={CONTACT_BOOKING_URL}
+      infoUrl={CONTACT_INFO_URL}
       onDismiss={onDismiss}
     />
   );

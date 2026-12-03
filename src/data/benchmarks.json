@@ -129,7 +129,7 @@
       "page": "69",
       "bands": {
         "lt5": [
-          70,
+          null,
           100,
           175
         ],
@@ -259,5 +259,5 @@
       ]
     }
   },
-  "licenseNote": "Report is (c) 2026 Benchmarkit, all rights reserved. Written permission requested Dec 1, 2026; figures stay out of this repo until it is granted."
+  "licenseNote": "Report is (c) 2026 Benchmarkit, all rights reserved. Used with written permission granted December 3, 2026."
 }

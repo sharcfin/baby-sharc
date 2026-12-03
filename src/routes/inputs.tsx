@@ -3,7 +3,7 @@ import { SampleSwitcher } from "@/components/calc/SampleSwitcher";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { PageHeader } from "@/components/calc/AppShell";
-import { ConfiguredSharcPrompt } from "@/components/calc/SharcPositioning";
+import { ConfiguredSharcPrompt } from "@/components/calc/ContactPositioning";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Info } from "lucide-react";
@@ -14,7 +14,7 @@ import { pageHead } from "@/lib/head";
 import {
   dismissSharcPrompt,
   isSharcPromptDismissed,
-  SHARC_LEAD_CAPTURE_READY,
+  CONTACT_LEAD_CAPTURE_READY,
 } from "@/lib/positioning";
 import type { MonthInput, NumericField } from "@/lib/types";
 import { classTotal, functionTotal, summarizeWarnings } from "@/lib/validation";
@@ -136,7 +136,7 @@ function Inputs() {
       own_data: true,
     });
     if (
-      SHARC_LEAD_CAPTURE_READY &&
+      CONTACT_LEAD_CAPTURE_READY &&
       !hasShownSharcPrompt("post_import") &&
       !isSharcPromptDismissed("post_import", window.localStorage)
     ) {

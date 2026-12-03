@@ -15,8 +15,8 @@ const POS_COLOR: Record<Position, string> = {
 };
 const POS_LABEL: Record<Position, string> = {
   top: "Top quartile",
-  aboveMedian: "Above median",
-  belowMedian: "Below median",
+  aboveMedian: "Better than median",
+  belowMedian: "Worse than median",
   bottom: "Bottom quartile",
 };
 
@@ -30,7 +30,9 @@ export function BenchmarkBand({
   position: Position;
 }) {
   // Scale: stretch a bit past p25..p75 so the dot can sit outside the band.
-  const lo = Math.min(band.p25, value);
+  // Without a p25 the shaded range runs from the median to p75.
+  const low = band.p25 ?? band.median;
+  const lo = Math.min(low, value);
   const hi = Math.max(band.p75, value);
   const pad = (hi - lo) * 0.1 || 1;
   const min = lo - pad;
@@ -39,8 +41,8 @@ export function BenchmarkBand({
     const p = ((v - min) / (max - min)) * 100;
     return band.lowerIsBetter ? 100 - p : p;
   };
-  const left = Math.min(x(band.p25), x(band.p75));
-  const right = Math.max(x(band.p25), x(band.p75));
+  const left = Math.min(x(low), x(band.p75));
+  const right = Math.max(x(low), x(band.p75));
   return (
     <div className="mt-3">
       <div className="relative h-4" aria-hidden>
@@ -48,13 +50,15 @@ export function BenchmarkBand({
           className="absolute top-1.5 h-1 rounded-full bg-pos-above/60"
           style={{ left: `${left}%`, width: `${right - left}%` }}
         />
-        {[band.p25, band.median, band.p75].map((t, i) => (
-          <div
-            key={i}
-            className="absolute top-0.5 h-3 w-px bg-muted-foreground"
-            style={{ left: `${x(t)}%` }}
-          />
-        ))}
+        {[band.p25, band.median, band.p75].map((t, i) =>
+          t === null ? null : (
+            <div
+              key={i}
+              className="absolute top-0.5 h-3 w-px bg-muted-foreground"
+              style={{ left: `${x(t)}%` }}
+            />
+          ),
+        )}
         <div
           className={cn(
             "absolute top-0 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-background",

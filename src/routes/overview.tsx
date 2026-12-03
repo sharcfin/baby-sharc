@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { OverviewIntro, SharcUpgrade } from "@/components/calc/SharcPositioning";
+import { OverviewIntro, BookingCta } from "@/components/calc/ContactPositioning";
 import { MetricTile, TileGrid } from "@/components/calc/MetricTile";
 import { SampleSwitcher } from "@/components/calc/SampleSwitcher";
 import { pageHead } from "@/lib/head";
@@ -59,7 +59,7 @@ function Overview() {
               <MetricTile key={id} id={id} tile={report.tiles[id]} />
             ))}
           </TileGrid>
-          <SharcUpgrade placement="overview" />
+          <BookingCta placement="overview" />
         </div>
         <aside
           aria-labelledby="opps"
