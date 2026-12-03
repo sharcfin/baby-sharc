@@ -149,6 +149,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </label>
               </>
             )}
+            {isMarketing ? (
+              <Link
+                to="/how-i-built-it"
+                className="text-sm text-muted-foreground hover:text-foreground"
+              >
+                How I built this
+              </Link>
+            ) : null}
             <Button
               variant="ghost"
               size="icon"

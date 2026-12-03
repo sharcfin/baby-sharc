@@ -1,6 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { BUILD_STORY } from "@/lib/build-story";
@@ -52,8 +52,11 @@ describe("Build story page", () => {
     }
   });
 
-  it("is reachable from the footer on every screen", async () => {
+  it("is reachable from the header and the footer on every screen", async () => {
     await renderStoryPage();
-    expect(screen.getByRole("link", { name: "How I built this" })).toBeTruthy();
+    const header = screen.getByRole("banner");
+    const footer = screen.getByRole("contentinfo");
+    expect(within(header).getByRole("link", { name: "How I built this" })).toBeTruthy();
+    expect(within(footer).getByRole("link", { name: "How I built this" })).toBeTruthy();
   });
 });

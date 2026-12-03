@@ -90,6 +90,16 @@ function Landing() {
           <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
         </a>
       </p>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        The prompts and decisions behind it are written up too:{" "}
+        <Link
+          to="/how-i-built-it"
+          className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-primary"
+        >
+          how I built this
+        </Link>
+        .
+      </p>
     </section>
   );
 }
