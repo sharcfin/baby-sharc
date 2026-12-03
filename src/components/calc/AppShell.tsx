@@ -211,6 +211,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </main>
           <footer className="no-print border-t border-border px-4 py-4 text-xs text-muted-foreground md:px-8">
             <p className="mb-1">{POSITIONING.footer}</p>
+            <p className="mb-1">{POSITIONING.usOnly}</p>
             {!isLanding ? <p>{benchmarkDisclaimer(SHOW_BENCHMARKS)}</p> : null}
             <p className="mt-1">
               <Link

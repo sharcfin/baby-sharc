@@ -21,6 +21,7 @@ export const POSITIONING = {
   infoCta: "Send Sheena a note",
   cta: "See Sharc →",
   footer: "Built by Sheena Weinberg, founder of Sharc.",
+  usOnly: "Intended for users in the United States.",
 } as const;
 
 export const SHARC_PLACEMENTS = [

@@ -40,3 +40,4 @@
 - [ ] BS-008: Dependabot; security@sharc.ai alias test; attorney review and EU representative question (owner actions)
 - [ ] BS-008: Switch the content security policy from report-only to enforced once the live site shows no violations
 - [x] Personal project switch: operator, copy, booking calls to action, domain, policy 1.3
+- [x] US-only statement: policy v1.4 and the site footer say the tool is intended for users in the United States; EU privacy sections kept (decision 26)

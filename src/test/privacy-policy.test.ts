@@ -15,9 +15,14 @@ describe("published policy", () => {
       .trim();
     expect(read("SECURITY.md")).toBe(`# Security Policy\n\n${section}\n`);
   });
-  it("is version 1.3 and has no em dashes", () => {
+  it("is version 1.4 and has no em dashes", () => {
     const policy = read("src/content/privacy-policy.md");
-    expect(policy).toContain("Version 1.3");
+    expect(policy).toContain("Version 1.4");
     expect(policy).not.toContain("\u2014");
+  });
+  it("says the calculator is meant for users in the United States", () => {
+    const policy = read("src/content/privacy-policy.md");
+    expect(policy).toContain("intended for users in the United States");
+    expect(policy).toContain("we do not target them");
   });
 });

@@ -1,7 +1,7 @@
 # Data and Security Policy
 
 **Sheena's SaaS + AI Efficiency Calculator**
-Version 1.3 · Effective [DATE] · Applies to www.saascalc.sheenaweinberg.com and the calculator's public source code.
+Version 1.4 · Effective [DATE] · Applies to www.saascalc.sheenaweinberg.com and the calculator's public source code.
 
 ## Summary
 
@@ -10,6 +10,8 @@ Your numbers never leave your browser. The calculator runs entirely on your devi
 ## Who is responsible
 
 The calculator is operated by Sheena Weinberg ("we"), an individual based in Austin, Texas. For privacy questions or requests, email security@sharc.ai.
+
+The calculator is intended for users in the United States. It is not offered as a product or service to people outside the United States, and we do not target them. If you use it from another country, this policy still describes what we do with your data.
 
 ## What the calculator handles
 
