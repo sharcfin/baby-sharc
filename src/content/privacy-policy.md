@@ -1,7 +1,7 @@
 # Data and Security Policy
 
 **Sheena's SaaS + AI Efficiency Calculator**
-Version 1.4 · Effective [DATE] · Applies to www.saascalc.sheenaweinberg.com and the calculator's public source code.
+Version 1.5 · Effective December 3, 2026 · Applies to www.saascalc.sheenaweinberg.com and the calculator's public source code.
 
 ## Summary
 
@@ -61,13 +61,13 @@ For visitors in the European Economic Area, the United Kingdom, and Switzerland:
 
 ## Retention
 
-- Hosting request logs: [RETENTION PERIOD FROM LOVABLE]
-- Usage events: detailed data for 90 days; daily summaries for one year.
-- Error reports: [RETENTION PERIOD FROM LOVABLE]
+- Hosting request logs: up to 90 days, under our hosting provider's standard log retention.
+- Usage events and error reports: kept only as long as needed to understand feature use and to diagnose and fix errors, under our hosting provider's retention schedule, and deleted or de-identified after that. Detailed analytics data is kept for 90 days and daily summaries for a year.
+- Your figures and settings: stored only in your browser; we never receive them. They stay until you reset the calculator or clear your browser storage.
 
 ## International transfers
 
-Our hosting provider, Lovable, and its subprocessors may process request data in the United States. These transfers are protected by [SAFEGUARD FROM LOVABLE'S DPA]. A list of Lovable's subprocessors is available at [trust.lovable.dev/subprocessors](https://trust.lovable.dev/subprocessors).
+Our hosting provider, Lovable, and its subprocessors may process request data in the United States. These transfers are protected by the European Commission's Standard Contractual Clauses and the UK Addendum, as set out in Lovable's Data Processing Agreement. A list of Lovable's subprocessors is available at [trust.lovable.dev/subprocessors](https://trust.lovable.dev/subprocessors).
 
 ## Your rights
 
