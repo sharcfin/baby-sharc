@@ -25,5 +25,6 @@ Seeded December 1, 2026.
 | 18 | The code is source-available, all rights reserved; reuse requires written approval. It replaces the MIT license. | Protects Sharc's methods while keeping the code visible for transparency. | MIT open source |
 | 19 | The product is renamed "Sheena's SaaS + AI Efficiency Calculator," keeping the shark artwork and the babysharc.sharc.ai domain. It amends decision 12. | Reduces trademark exposure to the "Baby Shark" mark while keeping the visual identity. | "Baby Sharc" |
 | 20 | CSV import rejects any file that would produce wrong numbers (missing required columns, duplicate months, blank required cells) and accepts common export formats. | A confident wrong number costs more than an error message. | Default missing or blank values to 0 |
+| 21 | Benchmarkit granted written permission on December 3, 2026; bands show by default and the figures are restored. Resolves decision 13: no repository history action is needed. | Licensed peer context makes the bands useful | Keep bands hidden |
 
 BS-005 redirect verification (December 1, 2026): HTTP HEAD requests to the personal-domain alias and the default hosting address both returned 301 to https://babysharc.sharc.ai/. Lovable controls the redirect status code; the project cannot configure it.

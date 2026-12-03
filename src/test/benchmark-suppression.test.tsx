@@ -12,11 +12,8 @@ const ds = sample as Dataset;
 
 afterEach(cleanup);
 
-/**
- * Peer benchmark figures are unlicensed, so every app-facing surface shows only
- * the pending line. The vendor name and its links stay out of rendered copy.
- */
-describe("benchmark suppression", () => {
+/** Benchmarks show with attribution when on, and only the pending line when hidden. */
+describe("benchmark display", () => {
   const report = buildReport(ds, ds.rows.length - 1, "5to20", false);
 
   it("shows only the pending line on a benchmarked tile, with no link", () => {
@@ -29,19 +26,20 @@ describe("benchmark suppression", () => {
     expect(container.querySelector("a")).toBeNull();
   });
 
-  it("keeps the vendor name out of the glossary page copy", () => {
+  it("names the licensed source in the glossary", () => {
     const doc = readFileSync(path.resolve(__dirname, "../../docs/glossary.md"), "utf8");
-    expect(doc).not.toMatch(/benchmarkit/i);
-    const after = doc.split("## Benchmark sources")[1] ?? "";
-    const section = after.split("\n## ")[0] ?? "";
-    expect(section.trim()).toBe(
-      "- Peer benchmarks coming soon. Bands are built in but stay hidden until written permission to republish arrives.",
-    );
+    expect(doc).toContain("Benchmarkit 2026 B2B SaaS & AI-Native Metrics, republished with written permission.");
   });
 
-  it("keeps the vendor name out of the About page copy", () => {
-    const src = readFileSync(path.resolve(__dirname, "../routes/about.tsx"), "utf8");
-    expect(src).not.toMatch(/benchmarkit/i);
+  it("shows the band and source link when benchmarks are on", () => {
+    const on = buildReport(ds, ds.rows.length - 1, "5to20", true);
+    const { container } = render(
+      <TooltipProvider>
+        <MetricTile tile={on.tiles.nrr} id="nrr" />
+      </TooltipProvider>,
+    );
+    expect(screen.getByText("Benchmarkit 2026")).toBeTruthy();
+    expect(container.querySelector("a[href*='benchmarkit']")).not.toBeNull();
   });
 
   it("keeps the pending line in the board summary disclaimer", () => {

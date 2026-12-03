@@ -219,4 +219,4 @@ Gross margin before product AI cost, comparable with classic SaaS.
 
 ## Benchmark sources
 
-- Peer benchmarks coming soon. Bands are built in but stay hidden until written permission to republish arrives.
+- Benchmarkit 2026 B2B SaaS & AI-Native Metrics, republished with written permission. Bands are matched to the ARR stage; "All stages" marks a total-population figure.

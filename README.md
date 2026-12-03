@@ -27,7 +27,7 @@ This free version runs on numbers you enter or upload. Sharc connects the same m
 - Churn counted at notice.
 - CAC payback is gross-margin-adjusted, on prior-quarter S&M.
 - Stock-based compensation is shown separately.
-- Peer benchmarks are pending written permission; Framework metrics have no public benchmark.
+- Peer benchmarks come from Benchmarkit 2026, used with written permission; Framework metrics have no public benchmark.
 
 ## Privacy
 
@@ -49,4 +49,4 @@ Data format: one row per month, columns as in [public/larkspur-sample.csv](publi
 
 ## Sources and license
 
-Benchmarkit 2026 B2B SaaS & AI-Native Metrics (bands hidden pending permission). See [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Copyright (c) 2026 Sheena Weinberg. All rights reserved. The code is public for transparency only; copying, modifying, or reusing it requires written approval. Contact: [sheenaweinberg.com](https://sheenaweinberg.com).
+Benchmarkit 2026 B2B SaaS & AI-Native Metrics (used with written permission). See [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Copyright (c) 2026 Sheena Weinberg. All rights reserved. The code is public for transparency only; copying, modifying, or reusing it requires written approval. Contact: [sheenaweinberg.com](https://sheenaweinberg.com).

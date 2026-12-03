@@ -10,7 +10,7 @@
 
 - [x] Rename the calculator throughout the app and exports, refresh the share thumbnail, and retain the cute shark icon and existing addresses
 
-- [ ] Benchmark history: if permission is declined, publish a fresh clean repository and archive the old one before confirming removal (waits on Benchmarkit's reply and owner action; BS-006 supersedes immediate containment request)
+- [x] Benchmark history: permission granted, no repository action needed
 - [x] BS-005: Correct branding, canonical/share URLs, disclaimer, repository link and shared efficiency thresholds; update tests and documentation
 - [ ] BS-005: Verify LinkedIn Post Inspector and Slack share previews (waits on publishing and external preview refresh)
 - [x] BS-005: Verify both secondary-domain and default-hosting redirects return 301 to the final primary domain
@@ -18,7 +18,7 @@
 - [x] SEO: Add a router-derived public sitemap, reference it in crawler rules, and align page search URLs with the custom domain
 - [x] Simplify homepage to the introduction only, with unframed layout and quieter spacing
 - [x] Landing page at /, calculator moved to /overview, new About page at /about
-- [ ] Get Benchmarkit written permission, then set VITE_SHOW_BENCHMARKS=true (waits on Sheena)
+- [x] Benchmarkit permission granted; bands restored and shown by default (decision 21)
 - [ ] Confirm the <$5M ARR-per-employee p25 with Benchmarkit (waits on Sheena)
 - [ ] Replace docs/glossary.md wording with the official glossary doc if it differs (waits on the glossary file)
 - [x] Apply uploaded brand artwork across site and favicon, with a 1200x630 shared-link thumbnail and absolute page metadata

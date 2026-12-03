@@ -4,6 +4,8 @@ Semantic versioning. Any formula change is a major version with a note on what c
 
 ## 1.0.0 (unreleased)
 
+- Peer benchmarks on: Benchmarkit granted written permission, so the licensed bands are restored and shown by default with source attribution (decision 21).
+
 - Source-available. All rights reserved; reuse requires written approval.
 - BS-007: CSV import normalizes headers (case, spaces, hyphens, byte-order mark), requires the core columns, rejects duplicate months and blank required cells with the row, column and value named, reports blank optional cells set to 0, and accepts quoted numbers, thousands separators, $, accounting negatives, semicolon files and the month formats YYYY-MM, YYYY-MM-DD, Jan 2026, January 2026 and 1/2026. Adding a month that already exists is blocked. Ten CSV fixtures cover each case (decision 20). Decisions 18 and 19 record the license and rename. Per-employee formulas now say "average of monthly ending FTE over the window" (wording only; math unchanged). The input_changed event fires once per edited cell on blur. Privacy wording reads "Your numbers never leave your browser."
 

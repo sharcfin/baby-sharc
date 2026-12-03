@@ -67,8 +67,7 @@ function About() {
 
       <Section title="Benchmarks">
         <p>
-          Peer benchmarks coming soon. The bands are built in but stay hidden until written
-          permission to republish them arrives. Metrics that belong to the resource-mix framework
+          Peer bands come from Benchmarkit 2026 B2B SaaS &amp; AI-Native Metrics, republished with written permission, matched to your ARR stage. Metrics that belong to the resource-mix framework
           have no public benchmark, so they carry no band at all.
         </p>
       </Section>

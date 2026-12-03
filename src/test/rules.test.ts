@@ -35,9 +35,9 @@ describe("benchmark positions", () => {
     expect(positionOf(2.5, band)).toBe("belowMedian");
     expect(positionOf(3.5, band)).toBe("bottom");
   });
-  it("placeholder figures produce no band", () => {
-    expect(getBand("burnMultiple", "5to20")).toBeNull();
-    expect(getBand("grossMargin", "20to50")).toBeNull();
+  it("licensed figures produce stage bands, with all-stages fallback", () => {
+    expect(getBand("burnMultiple", "5to20")).toMatchObject({ p25: 0.6, median: 1.3, p75: 1.7, lowerIsBetter: true, allStages: false });
+    expect(getBand("grossMargin", "20to50")).toMatchObject({ median: 0.8, allStages: true });
   });
 });
 
