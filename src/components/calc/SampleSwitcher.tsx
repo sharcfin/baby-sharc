@@ -5,7 +5,11 @@ import { useAppState } from "@/state/app-state";
 export function SampleSwitcher() {
   const { sampleId, setSampleId } = useAppState();
   return (
-    <div role="group" aria-label="Example company" className="inline-flex flex-wrap gap-1 self-start rounded-md border border-border p-1">
+    <div
+      role="group"
+      aria-label="Example company"
+      className="inline-flex flex-wrap gap-1 self-start rounded-md border border-border p-1"
+    >
       {SAMPLES.map((s) => (
         <button
           key={s.id}

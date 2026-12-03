@@ -31,7 +31,7 @@ This free version runs on numbers you enter or upload. Sharc connects the same m
 
 ## Privacy
 
-Runs entirely in the browser. Your numbers never leave your device.
+Runs entirely in the browser. Your numbers never leave your browser.
 
 ## Built with
 

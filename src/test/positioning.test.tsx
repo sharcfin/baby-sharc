@@ -36,13 +36,24 @@ describe("Overview intro preference", () => {
   });
 
   it("remains usable when storage is blocked", () => {
-    const blocked = { getItem: () => { throw new Error("Denied"); }, setItem: () => { throw new Error("Denied"); } };
+    const blocked = {
+      getItem: () => {
+        throw new Error("Denied");
+      },
+      setItem: () => {
+        throw new Error("Denied");
+      },
+    };
     expect(beginOverviewVisit(blocked)).toBe(true);
     expect(() => saveOverviewPreference(blocked, false)).not.toThrow();
   });
 
   it("saves changes made through the collapse control", () => {
-    render(<AppStateProvider><OverviewIntro /></AppStateProvider>);
+    render(
+      <AppStateProvider>
+        <OverviewIntro />
+      </AppStateProvider>,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Less" }));
     expect(beginOverviewVisit(localStorage)).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "More" }));

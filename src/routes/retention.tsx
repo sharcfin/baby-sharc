@@ -9,7 +9,12 @@ import { useAppState } from "@/state/app-state";
 
 export const Route = createFileRoute("/retention")({
   staticData: { sitemap: true },
-  head: () => pageHead("Retention", "GRR, NRR, and logo churn as T12M approximations, with a monthly trend.", "/retention"),
+  head: () =>
+    pageHead(
+      "Retention",
+      "GRR, NRR, and logo churn as T12M approximations, with a monthly trend.",
+      "/retention",
+    ),
   component: Retention,
 });
 
@@ -28,7 +33,10 @@ function Retention() {
   const avg = (k: "grr" | "nrr") => data.reduce((t, d) => t + d[k], 0) / Math.max(1, data.length);
   return (
     <>
-      <PageHeader title="Retention" intro="Churn is counted at notice. GRR and NRR use a T12M approximation because inputs are aggregate; true cohort retention needs customer-level data." />
+      <PageHeader
+        title="Retention"
+        intro="Churn is counted at notice. GRR and NRR use a T12M approximation because inputs are aggregate; true cohort retention needs customer-level data."
+      />
       <TileGrid>
         {(["grr", "nrr", "logoChurn"] as const).map((id) => (
           <MetricTile key={id} id={id} tile={report.tiles[id]} />

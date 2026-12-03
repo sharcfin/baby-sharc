@@ -18,12 +18,14 @@ const stillwater = fixture("stillwater-edge-cases");
 const copperline = fixture("copperline-profitable");
 const sw = buildReport({ companyName: "Stillwater", rows: stillwater }, 9, "lt5", false);
 const cp = buildReport({ companyName: "Copperline", rows: copperline }, 12, "20to50", false);
-const pct = (n: number | null) => n === null ? null : (n * 100).toFixed(1);
+const pct = (n: number | null) => (n === null ? null : (n * 100).toFixed(1));
 
 describe("Stillwater BS-006 expected results", () => {
   it("reports exactly the shortfall, June ARR break and July spend gap", () => {
     expect(sw.warnings.map((w) => [w.month, w.kind])).toEqual([
-      ["2026-03", "data"], ["2026-06", "arr"], ["2026-07", "spend"],
+      ["2026-03", "data"],
+      ["2026-06", "arr"],
+      ["2026-07", "spend"],
     ]);
   });
   it("ignores later beginning-ARR entries and ends at $2,805,000", () => {
@@ -40,7 +42,10 @@ describe("Stillwater BS-006 expected results", () => {
     expect(sw.tiles.cac.result).toEqual({ value: null, reason: "No new customers this quarter." });
   });
   it("CAC payback is n/m with negative quarterly margin", () => {
-    expect(sw.tiles.cacPayback.result).toEqual({ value: null, reason: "Gross margin is zero or negative." });
+    expect(sw.tiles.cacPayback.result).toEqual({
+      value: null,
+      reason: "Gross margin is zero or negative.",
+    });
   });
   it("magic number is -0.50", () => {
     expect(sw.tiles.magicNumber.result.value).toBe(-0.5);
@@ -61,8 +66,17 @@ describe("Stillwater BS-006 expected results", () => {
     expect(sw.tiles.opexPerNna.result.note).toBe("10-month");
   });
   it("ranks AI spend, sales efficiency, gross margin, then runway", () => {
-    expect(findOpportunities(sw, 10).map((o) => o.id)).toEqual(["aiCostRatio", "magicNumber", "grossMargin", "runway"]);
-    expect(findOpportunities(sw).map((o) => o.id)).toEqual(["aiCostRatio", "magicNumber", "grossMargin"]);
+    expect(findOpportunities(sw, 10).map((o) => o.id)).toEqual([
+      "aiCostRatio",
+      "magicNumber",
+      "grossMargin",
+      "runway",
+    ]);
+    expect(findOpportunities(sw).map((o) => o.id)).toEqual([
+      "aiCostRatio",
+      "magicNumber",
+      "grossMargin",
+    ]);
   });
 });
 
@@ -73,19 +87,31 @@ describe("Copperline BS-006 expected results", () => {
   it("ends at $25,345,000 ARR", () => {
     expect(cp.tiles.endingArr.result.value).toBe(25_345_000);
   });
-  for (const [id, value] of [["arrGrowth", "36.5"], ["grr", "99.0"], ["nrr", "109.4"], ["ruleOf40", "71.1"]] satisfies [MetricId, string][]) {
+  for (const [id, value] of [
+    ["arrGrowth", "36.5"],
+    ["grr", "99.0"],
+    ["nrr", "109.4"],
+    ["ruleOf40", "71.1"],
+  ] satisfies [MetricId, string][]) {
     it(`${id} is ${value}%`, () => {
       expect(pct(cp.tiles[id].result.value)).toBe(value);
     });
   }
   it("LTV is n/m for zero churn", () => {
     expect(cp.tiles.logoChurn.result.value).toBe(0);
-    expect(cp.tiles.ltv.result).toEqual({ value: null, reason: "Logo churn is zero, so expected customer life is unbounded." });
+    expect(cp.tiles.ltv.result).toEqual({
+      value: null,
+      reason: "Logo churn is zero, so expected customer life is unbounded.",
+    });
   });
   for (const id of ["burnMultiple", "runway"] as const) {
     it(`${id} displays Cash-flow positive and retains its reason`, () => {
       expect(cp.tiles[id].value).toBe("Cash-flow positive");
-      expect(cp.tiles[id].result.reason).toBe(id === "burnMultiple" ? "No net burn: the company is cash-flow positive." : "Cash is flat or growing over the last three months.");
+      expect(cp.tiles[id].result.reason).toBe(
+        id === "burnMultiple"
+          ? "No net burn: the company is cash-flow positive."
+          : "Cash is flat or growing over the last three months.",
+      );
     });
   }
   it("triggers no efficiency opportunities", () => {

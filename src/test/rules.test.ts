@@ -4,7 +4,7 @@ import { getBand, positionOf, type Band } from "@/lib/benchmarks";
 import { parseCsv, toCsv } from "@/lib/csv";
 import { buildReport } from "@/lib/report";
 import type { Dataset, MonthInput } from "@/lib/types";
-import { summarizeWarnings, validate } from "@/lib/validation";
+import { functionTotal, summarizeWarnings, validate } from "@/lib/validation";
 
 const ds = sample as Dataset;
 const END = ds.rows.length - 1;
@@ -45,7 +45,9 @@ describe("reads", () => {
   it("renders spec examples with Larkspur values", () => {
     const r = buildReport(ds, END, "5to20", false);
     expect(r.tiles.burnMultiple.read).toBe("You burn $1.58 for each $1 of net new ARR.");
-    expect(r.tiles.aiMarginDrag.read).toBe("Product AI cost takes 8.5 points of gross margin; ex-AI gross margin is 86.0%.");
+    expect(r.tiles.aiMarginDrag.read).toBe(
+      "Product AI cost takes 8.5 points of gross margin; ex-AI gross margin is 86.0%.",
+    );
     expect(r.tiles.arrGrowth.read).toBe("ARR grew 58.9% year over year.");
   });
   it("Framework metrics never get a position phrase", () => {
@@ -69,15 +71,25 @@ describe("CSV", () => {
 });
 
 describe("upload validity checks", () => {
-  const header = "month,beginning_arr,new_arr,total_spend,cost_of_revenue_ex_ai";
+  const base = toCsv(ds.rows.slice(0, 2)).trim().split("\n");
+  const withTotal = (vals: string[]) =>
+    [`${base[0]},total_spend`, ...base.slice(1).map((l, i) => `${l},${vals[i] ?? ""}`)].join("\n");
   it("skips total and subtotal rows", () => {
-    const res = parseCsv(`${header}\n2026-01,100,10,,5\n2026-02,110,10,,5\nTotal,,20,,10\nSubtotal,,1,,1\n`);
-    expect(res.ok && res.rows.map((r) => r.month)).toEqual(["2026-01", "2026-02"]);
+    const res = parseCsv(`${withTotal(["", ""])}\nTotal\nSubtotal\n`);
+    expect(res.ok && res.rows.map((r) => r.month)).toEqual([ds.rows[0]!.month, ds.rows[1]!.month]);
     expect(res.ok && res.notes.some((n) => n.startsWith("Skipped 2 total"))).toBe(true);
   });
   it("flags a supplied total that is off by more than 1%", () => {
-    const res = parseCsv(`${header}\n2026-01,100,10,50,5\n2026-02,110,10,5,5\n`);
-    expect(res.ok && res.notes.some((n) => n.includes("total spend differs") && n.includes("2026-01") && !n.includes("2026-02"))).toBe(true);
+    const res = parseCsv(withTotal(["50", String(functionTotal(ds.rows[1]!))]));
+    expect(
+      res.ok &&
+        res.notes.some(
+          (n) =>
+            n.includes("total spend differs") &&
+            n.includes(ds.rows[0]!.month) &&
+            !n.includes(ds.rows[1]!.month),
+        ),
+    ).toBe(true);
   });
   it("flags missing months, negatives and a broken customer count", () => {
     const rows = ds.rows.map((r) => ({ ...r }));

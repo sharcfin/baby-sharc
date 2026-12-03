@@ -3,12 +3,24 @@ import sample from "@/data/larkspur.json";
 import { buildBoardSummary } from "@/lib/boardSummary";
 import { findOpportunities } from "@/lib/opportunities";
 import { buildReport } from "@/lib/report";
-import { crossesThreshold, opportunitySeverity, THRESHOLDS, type OpportunityMetric } from "@/lib/thresholds";
+import {
+  crossesThreshold,
+  opportunitySeverity,
+  THRESHOLDS,
+  type OpportunityMetric,
+} from "@/lib/thresholds";
 import type { Dataset } from "@/lib/types";
 
 const ds = sample as Dataset;
 const report = buildReport(ds, ds.rows.length - 1, "5to20", false);
-const ids: OpportunityMetric[] = ["magicNumber", "grr", "ruleOf40", "runway", "burnMultiple", "nrr"];
+const ids: OpportunityMetric[] = [
+  "magicNumber",
+  "grr",
+  "ruleOf40",
+  "runway",
+  "burnMultiple",
+  "nrr",
+];
 
 function checkRule(id: OpportunityMetric, boundary: number, breached: number) {
   expect(THRESHOLDS[id].limit).toBe(boundary);
@@ -21,12 +33,17 @@ function checkRule(id: OpportunityMetric, boundary: number, breached: number) {
   const clean = { ...report, tiles };
   expect(findOpportunities(clean, 99).some((o) => o.id === id)).toBe(false);
   const baseline = buildBoardSummary(clean, "December 1, 2026");
-  const changed = { ...clean, tiles: { ...tiles, [id]: { ...tiles[id], result: { value: breached } } } };
+  const changed = {
+    ...clean,
+    tiles: { ...tiles, [id]: { ...tiles[id], result: { value: breached } } },
+  };
   expect(findOpportunities(changed, 99).some((o) => o.id === id)).toBe(true);
   expect(baseline.watchItems).toHaveLength(1);
   expect(buildBoardSummary(changed, "December 1, 2026").watchItems).toHaveLength(1);
   // A concrete breached value must replace the no-watch state, not leave it unchanged.
-  expect(buildBoardSummary(changed, "December 1, 2026").watchItems).not.toEqual(baseline.watchItems);
+  expect(buildBoardSummary(changed, "December 1, 2026").watchItems).not.toEqual(
+    baseline.watchItems,
+  );
 }
 
 describe("shared BS-005 thresholds", () => {

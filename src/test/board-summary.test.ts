@@ -13,7 +13,10 @@ describe("board summary", () => {
   it("matches the approved Larkspur copy word for word", () => {
     const report = buildReport(ds, ds.rows.length - 1, "5to20", false);
     const md = boardSummaryMarkdown(buildBoardSummary(report, "December 1, 2026"), "");
-    const fixture = readFileSync(path.resolve(__dirname, "fixtures/larkspur-board-summary.md"), "utf8");
+    const fixture = readFileSync(
+      path.resolve(__dirname, "fixtures/larkspur-board-summary.md"),
+      "utf8",
+    );
     expect(md).toBe(fixture);
   });
 });

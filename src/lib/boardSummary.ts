@@ -27,12 +27,15 @@ export function benchmarkDisclaimer(showBenchmarks: boolean): string {
     ? `${DISCLAIMER} Benchmarks: ${BENCHMARK_SOURCE.short}, last updated ${fmtMonthYearLong(BENCHMARK_SOURCE.lastUpdated)}.`
     : `${DISCLAIMER} Peer benchmarks pending.`;
 }
-export const METHOD_NOTE = "Retention uses a T12M approximation; Framework metrics have no public benchmark.";
+export const METHOD_NOTE =
+  "Retention uses a T12M approximation; Framework metrics have no public benchmark.";
 
 export function buildBoardSummary(r: Report, preparedDate: string): BoardSummary {
   const read = (id: MetricId) => r.tiles[id].read;
   const fw = (id: MetricId) => `${read(id)} (Framework)`;
-  const benchmarked = (Object.keys(r.tiles) as MetricId[]).filter((id) => r.tiles[id].position !== null);
+  const benchmarked = (Object.keys(r.tiles) as MetricId[]).filter(
+    (id) => r.tiles[id].position !== null,
+  );
 
   const highlights = [read("endingArr"), read("arrGrowth"), read("nrr")];
   if (benchmarked.length > 0) {
@@ -43,22 +46,39 @@ export function buildBoardSummary(r: Report, preparedDate: string): BoardSummary
     const sorted = [...benchmarked].sort((a, b) => rank(b) - rank(a));
     const best = sorted[0];
     const worst = sorted[sorted.length - 1];
-    if (best !== undefined) highlights.push(`Strongest benchmark position: ${DEF[best].label} at ${r.tiles[best].value}.`);
-    if (worst !== undefined && worst !== best) highlights.push(`Weakest benchmark position: ${DEF[worst].label} at ${r.tiles[worst].value}.`);
+    if (best !== undefined)
+      highlights.push(
+        `Strongest benchmark position: ${DEF[best].label} at ${r.tiles[best].value}.`,
+      );
+    if (worst !== undefined && worst !== best)
+      highlights.push(
+        `Weakest benchmark position: ${DEF[worst].label} at ${r.tiles[worst].value}.`,
+      );
   }
 
   const watch: string[] = [];
   for (const id of benchmarked) {
-    if (r.tiles[id].position === "bottom") watch.push(`${DEF[id].label} is in the bottom quartile at ${r.tiles[id].value}.`);
+    if (r.tiles[id].position === "bottom")
+      watch.push(`${DEF[id].label} is in the bottom quartile at ${r.tiles[id].value}.`);
   }
-  const watchMetrics: OpportunityMetric[] = ["runway", "burnMultiple", "grr", "nrr", "magicNumber", "ruleOf40"];
+  const watchMetrics: OpportunityMetric[] = [
+    "runway",
+    "burnMultiple",
+    "grr",
+    "nrr",
+    "magicNumber",
+    "ruleOf40",
+  ];
   for (const id of watchMetrics) {
     const tile = r.tiles[id];
     if (crossesThreshold(id, tile.result.value)) {
       watch.push(`${DEF[id].label} is ${THRESHOLDS[id].threshold} at ${tile.value}.`);
     }
   }
-  if (r.warnings.length > 0) watch.push(`Inputs have ${r.warnings.length} reconciliation warning${r.warnings.length === 1 ? "" : "s"}; see the Inputs screen.`);
+  if (r.warnings.length > 0)
+    watch.push(
+      `Inputs have ${r.warnings.length} reconciliation warning${r.warnings.length === 1 ? "" : "s"}; see the Inputs screen.`,
+    );
 
   return {
     title: `${r.companyName}: Board summary`,
@@ -67,9 +87,18 @@ export function buildBoardSummary(r: Report, preparedDate: string): BoardSummary
       { title: "Highlights", lines: highlights },
       { title: "Growth", lines: [read("arrBridge"), read("netNewArr")] },
       { title: "Retention", lines: [read("grr"), read("nrr"), read("logoChurn")] },
-      { title: "Unit economics", lines: [read("grossMargin"), read("cacPayback"), read("magicNumber"), read("ltvToCac")] },
-      { title: "Efficiency and cash", lines: [read("burnMultiple"), read("runway"), read("ruleOf40")] },
-      { title: "Resource mix and AI", lines: [fw("resourceMix"), fw("aiCostRatio"), fw("aiMarginDrag")] },
+      {
+        title: "Unit economics",
+        lines: [read("grossMargin"), read("cacPayback"), read("magicNumber"), read("ltvToCac")],
+      },
+      {
+        title: "Efficiency and cash",
+        lines: [read("burnMultiple"), read("runway"), read("ruleOf40")],
+      },
+      {
+        title: "Resource mix and AI",
+        lines: [fw("resourceMix"), fw("aiCostRatio"), fw("aiMarginDrag")],
+      },
     ],
     watchItems: watch.length > 0 ? watch : ["No watch items this period."],
     footer: [POSITIONING.footer, benchmarkDisclaimer(r.showBenchmarks), METHOD_NOTE],
@@ -85,7 +114,16 @@ export function boardSummaryMarkdown(s: BoardSummary, outlook: string): string {
   }
   out.push("## Watch items", "");
   for (const w of s.watchItems) out.push(`- ${w}`);
-  out.push("", "## Management outlook", "", outlook.trim() === "" ? "_To be written by management._" : outlook.trim(), "", sharcUpgradeMarkdown(), "---", "");
+  out.push(
+    "",
+    "## Management outlook",
+    "",
+    outlook.trim() === "" ? "_To be written by management._" : outlook.trim(),
+    "",
+    sharcUpgradeMarkdown(),
+    "---",
+    "",
+  );
   for (const f of s.footer) out.push(`_${f}_`, "");
   return out.join("\n");
 }

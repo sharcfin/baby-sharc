@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { stageForArr } from "@/lib/benchmarks";
 import { SHOW_BENCHMARKS } from "@/lib/config";
 import { endingArr } from "@/lib/metrics";
@@ -83,22 +91,31 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setEndChoice(null);
     persist(ds);
   }, []);
-  const updateRows = useCallback((fn: (rows: MonthInput[]) => MonthInput[]) => {
-    setUserDataState((prev) => {
-      const base = prev ?? { companyName: "Your company", rows: SAMPLE.rows.map((r) => ({ ...r })) };
-      const next = { ...base, rows: fn(base.rows) };
-      persist(next);
-      return next;
-    });
-  }, [SAMPLE]);
-  const setCompanyName = useCallback((name: string) => {
-    setUserDataState((prev) => {
-      const base = prev ?? { companyName: name, rows: SAMPLE.rows.map((r) => ({ ...r })) };
-      const next = { ...base, companyName: name };
-      persist(next);
-      return next;
-    });
-  }, [SAMPLE]);
+  const updateRows = useCallback(
+    (fn: (rows: MonthInput[]) => MonthInput[]) => {
+      setUserDataState((prev) => {
+        const base = prev ?? {
+          companyName: "Your company",
+          rows: SAMPLE.rows.map((r) => ({ ...r })),
+        };
+        const next = { ...base, rows: fn(base.rows) };
+        persist(next);
+        return next;
+      });
+    },
+    [SAMPLE],
+  );
+  const setCompanyName = useCallback(
+    (name: string) => {
+      setUserDataState((prev) => {
+        const base = prev ?? { companyName: name, rows: SAMPLE.rows.map((r) => ({ ...r })) };
+        const next = { ...base, companyName: name };
+        persist(next);
+        return next;
+      });
+    },
+    [SAMPLE],
+  );
   const resetToSample = useCallback(() => {
     setUserDataState(null);
     setEndChoice(null);
@@ -107,25 +124,53 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const setSampleId = useCallback((id: SampleId) => {
     setSampleState(id);
     setEndChoice(null);
-    try { localStorage.setItem(KEY_SAMPLE, id); } catch { /* ignore */ }
+    try {
+      localStorage.setItem(KEY_SAMPLE, id);
+    } catch {
+      /* ignore */
+    }
   }, []);
   const setStage = useCallback((s: StageId) => {
     setStageChoice(s);
-    try { localStorage.setItem(KEY_STAGE, s); } catch { /* ignore */ }
+    try {
+      localStorage.setItem(KEY_STAGE, s);
+    } catch {
+      /* ignore */
+    }
   }, []);
   const toggleTheme = useCallback(() => {
     setTheme((t) => {
       const n = t === "dark" ? "light" : "dark";
-      try { localStorage.setItem(KEY_THEME, n); } catch { /* ignore */ }
+      try {
+        localStorage.setItem(KEY_THEME, n);
+      } catch {
+        /* ignore */
+      }
       return n;
     });
   }, []);
 
-  const report = useMemo(() => buildReport(dataset, endIndex, stage, SHOW_BENCHMARKS), [dataset, endIndex, stage]);
+  const report = useMemo(
+    () => buildReport(dataset, endIndex, stage, SHOW_BENCHMARKS),
+    [dataset, endIndex, stage],
+  );
 
   const value: AppState = {
-    dataset, isSample: userData === null, sampleId, setSampleId, endIndex, setEndIndex: setEndChoice, stage, setStage,
-    theme, toggleTheme, report, setUserData, updateRows, setCompanyName, resetToSample,
+    dataset,
+    isSample: userData === null,
+    sampleId,
+    setSampleId,
+    endIndex,
+    setEndIndex: setEndChoice,
+    stage,
+    setStage,
+    theme,
+    toggleTheme,
+    report,
+    setUserData,
+    updateRows,
+    setCompanyName,
+    resetToSample,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

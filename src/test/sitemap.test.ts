@@ -9,30 +9,69 @@ describe("Public sitemap", () => {
 
   it("includes all eleven public calculator and introduction pages, not the sitemap endpoint", () => {
     expect(sitemapStaticPaths(router)).toEqual([
-      "/", "/about", "/board-summary", "/efficiency", "/glossary", "/growth", "/inputs", "/overview", "/resource-mix", "/retention", "/unit-economics",
+      "/",
+      "/about",
+      "/board-summary",
+      "/efficiency",
+      "/glossary",
+      "/growth",
+      "/inputs",
+      "/overview",
+      "/resource-mix",
+      "/retention",
+      "/unit-economics",
     ]);
   });
 
   it("uses the custom public domain without invented lastmod dates", () => {
-    const xml = sitemapXML("https://babysharc.sharc.ai", sitemapStaticPaths(router).map((path) => ({ path })));
+    const xml = sitemapXML(
+      "https://babysharc.sharc.ai",
+      sitemapStaticPaths(router).map((path) => ({ path })),
+    );
     expect(xml).toContain("<loc>https://babysharc.sharc.ai/about</loc>");
     expect(xml).not.toContain("<lastmod>");
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     expect(urls.length).toBe(11);
-    expect(urls.every((url) => url !== undefined && new URL(url).origin === "https://babysharc.sharc.ai")).toBe(true);
+    expect(
+      urls.every(
+        (url) => url !== undefined && new URL(url).origin === "https://babysharc.sharc.ai",
+      ),
+    ).toBe(true);
   });
 
   it("excludes an entire private subtree even if a descendant opts in", () => {
     const root = createRootRoute({ staticData: { sitemap: false } });
-    const home = createRoute({ getParentRoute: () => root, path: "/", staticData: { sitemap: true } });
-    const privateLayout = createRoute({ getParentRoute: () => root, path: "private", staticData: { sitemap: "exclude-subtree" } });
-    const child = createRoute({ getParentRoute: () => privateLayout, path: "child", staticData: { sitemap: true } });
-    const privateRouter = createRouter({ routeTree: root.addChildren([home, privateLayout.addChildren([child])]) });
+    const home = createRoute({
+      getParentRoute: () => root,
+      path: "/",
+      staticData: { sitemap: true },
+    });
+    const privateLayout = createRoute({
+      getParentRoute: () => root,
+      path: "private",
+      staticData: { sitemap: "exclude-subtree" },
+    });
+    const child = createRoute({
+      getParentRoute: () => privateLayout,
+      path: "child",
+      staticData: { sitemap: true },
+    });
+    const privateRouter = createRouter({
+      routeTree: root.addChildren([home, privateLayout.addChildren([child])]),
+    });
     expect(sitemapStaticPaths(privateRouter)).toEqual(["/"]);
   });
 
   it("rejects query strings and external paths", () => {
-    expect(() => sitemapXML("https://babysharc.sharc.ai", [{ path: "//example.com" }])).toThrow("Invalid sitemap path");
-    expect(sitemapPathForLocation(router, { pathname: "/about", publicHref: "/about?secret=1" }, "/about")).toBeUndefined();
+    expect(() => sitemapXML("https://babysharc.sharc.ai", [{ path: "//example.com" }])).toThrow(
+      "Invalid sitemap path",
+    );
+    expect(
+      sitemapPathForLocation(
+        router,
+        { pathname: "/about", publicHref: "/about?secret=1" },
+        "/about",
+      ),
+    ).toBeUndefined();
   });
 });

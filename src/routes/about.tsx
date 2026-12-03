@@ -27,56 +27,64 @@ function About() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">About this tool</h1>
         <p className="mt-1 max-w-2xl text-muted-foreground">
-          A SaaS company today runs on three kinds of capacity: people, AI, and systems. Most dashboards
-          report revenue and say nothing about that mix. This one reports both.
+          A SaaS company today runs on three kinds of capacity: people, AI, and systems. Most
+          dashboards report revenue and say nothing about that mix. This one reports both.
         </p>
       </div>
 
       <Section title="Why it exists">
         <p>
-          Founders and finance leads keep asking the same question in different words: is the growth we
-          bought worth what it cost, and how much of it is being produced by people versus AI? Answering it
-          needs about 12 months of operating data and a fixed list of formulas. This tool is that list,
-          turned into a screen, so the answer does not change depending on who built the spreadsheet.
+          Founders and finance leads keep asking the same question in different words: is the growth
+          we bought worth what it cost, and how much of it is being produced by people versus AI?
+          Answering it needs about 12 months of operating data and a fixed list of formulas. This
+          tool is that list, turned into a screen, so the answer does not change depending on who
+          built the spreadsheet.
         </p>
       </Section>
 
       <Section title="How the numbers are built">
         <ul className="flex list-disc flex-col gap-2 pl-5">
           <li>
-            Growth and efficiency use the trailing 12 months ending at the month you pick. Unit economics
-            use the latest quarter, with CAC against the prior quarter's sales and marketing spend.
+            Growth and efficiency use the trailing 12 months ending at the month you pick. Unit
+            economics use the latest quarter, with CAC against the prior quarter's sales and
+            marketing spend.
           </li>
-          <li>GRR and NRR are T12M approximations from monthly data, not cohort-level retention.</li>
+          <li>
+            GRR and NRR are T12M approximations from monthly data, not cohort-level retention.
+          </li>
           <li>Churn counts at notice, not at the end of the contract term.</li>
-          <li>Stock-based compensation stays separate from payroll and never sits inside the people cost ratio.</li>
+          <li>
+            Stock-based compensation stays separate from payroll and never sits inside the people
+            cost ratio.
+          </li>
           <li>Runway uses the average monthly net burn over the last three months.</li>
           <li>
-            A metric that has no honest answer shows as n/m, with the reason next to it, rather than a zero.
+            A metric that has no honest answer shows as n/m, with the reason next to it, rather than
+            a zero.
           </li>
         </ul>
       </Section>
 
       <Section title="Benchmarks">
         <p>
-          Peer benchmarks coming soon. The bands are built in but stay hidden until written permission to
-          republish them arrives. Metrics that belong to the resource-mix framework have no public benchmark,
-          so they carry no band at all.
+          Peer benchmarks coming soon. The bands are built in but stay hidden until written
+          permission to republish them arrives. Metrics that belong to the resource-mix framework
+          have no public benchmark, so they carry no band at all.
         </p>
       </Section>
 
       <Section title="What v1 leaves out">
         <p>
-          No accounts, no saved scenarios, no AI chat, no AI-adjusted FTE, no unit cost of work, no AI
-          leverage ratio, and no allocation recommendations. Those live in Sharc, not here.
+          No accounts, no saved scenarios, no AI chat, no AI-adjusted FTE, no unit cost of work, no
+          AI leverage ratio, and no allocation recommendations. Those live in Sharc, not here.
         </p>
       </Section>
 
       <Section title="Your data">
         <p>
-          Everything runs in your browser. What you type is stored on your device and never uploaded, so
-          there is no server to read it and no account to sign up for. Clearing your browser data clears
-          the tool's memory of it.
+          Everything runs in your browser. Your numbers never leave your browser. What you type is
+          stored on this device and never uploaded, so there is no server to read it and no account
+          to sign up for. Clearing your browser data clears the tool's memory of it.
         </p>
       </Section>
 

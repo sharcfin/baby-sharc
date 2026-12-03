@@ -20,7 +20,15 @@ const POS_LABEL: Record<Position, string> = {
   bottom: "Bottom quartile",
 };
 
-export function BenchmarkBand({ band, value, position }: { band: Band; value: number; position: Position }) {
+export function BenchmarkBand({
+  band,
+  value,
+  position,
+}: {
+  band: Band;
+  value: number;
+  position: Position;
+}) {
   // Scale: stretch a bit past p25..p75 so the dot can sit outside the band.
   const lo = Math.min(band.p25, value);
   const hi = Math.max(band.p75, value);
@@ -36,11 +44,24 @@ export function BenchmarkBand({ band, value, position }: { band: Band; value: nu
   return (
     <div className="mt-3">
       <div className="relative h-4" aria-hidden>
-        <div className="absolute top-1.5 h-1 rounded-full bg-pos-above/60" style={{ left: `${left}%`, width: `${right - left}%` }} />
+        <div
+          className="absolute top-1.5 h-1 rounded-full bg-pos-above/60"
+          style={{ left: `${left}%`, width: `${right - left}%` }}
+        />
         {[band.p25, band.median, band.p75].map((t, i) => (
-          <div key={i} className="absolute top-0.5 h-3 w-px bg-muted-foreground" style={{ left: `${x(t)}%` }} />
+          <div
+            key={i}
+            className="absolute top-0.5 h-3 w-px bg-muted-foreground"
+            style={{ left: `${x(t)}%` }}
+          />
         ))}
-        <div className={cn("absolute top-0 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-background", POS_COLOR[position])} style={{ left: `${x(value)}%` }} />
+        <div
+          className={cn(
+            "absolute top-0 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-background",
+            POS_COLOR[position],
+          )}
+          style={{ left: `${x(value)}%` }}
+        />
       </div>
       <p className="mt-1 text-xs text-muted-foreground">
         <span className="font-medium text-foreground">{POS_LABEL[position]}</span>
@@ -50,17 +71,36 @@ export function BenchmarkBand({ band, value, position }: { band: Band; value: nu
   );
 }
 
-export function MetricTile({ tile, id, extraNote }: { tile: Tile; id: MetricId; extraNote?: string }) {
+export function MetricTile({
+  tile,
+  id,
+  extraNote,
+}: {
+  tile: Tile;
+  id: MetricId;
+  extraNote?: string;
+}) {
   const def = DEF[id];
   const nm = tile.result.value === null;
   const note = tile.result.note ?? extraNote;
   return (
-    <article className="flex flex-col rounded-lg border border-border bg-surface p-4" aria-label={def.label}>
+    <article
+      className="flex flex-col rounded-lg border border-border bg-surface p-4"
+      aria-label={def.label}
+    >
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-[13px] font-medium uppercase tracking-[0.02em] text-muted-foreground">{def.label}</h3>
+        <h3 className="text-[13px] font-medium uppercase tracking-[0.02em] text-muted-foreground">
+          {def.label}
+        </h3>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button type="button" variant="ghost" size="icon" aria-label={`Formula for ${def.label}`} className="h-4 w-4 shrink-0 rounded p-0 text-muted-foreground hover:text-foreground">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label={`Formula for ${def.label}`}
+              className="h-4 w-4 shrink-0 rounded p-0 text-muted-foreground hover:text-foreground"
+            >
               <Info className="h-4 w-4" />
             </Button>
           </TooltipTrigger>
@@ -75,11 +115,22 @@ export function MetricTile({ tile, id, extraNote }: { tile: Tile; id: MetricId; 
         {nm ? (
           <Tooltip>
             <TooltipTrigger asChild>
-               <Button type="button" variant="link" className={cn("h-auto whitespace-normal p-0 text-left text-foreground underline decoration-dotted underline-offset-4", tile.result.display ? "text-xl font-semibold leading-tight" : "tabular text-[28px] font-semibold leading-tight")}>
+              <Button
+                type="button"
+                variant="link"
+                className={cn(
+                  "h-auto whitespace-normal p-0 text-left text-foreground underline decoration-dotted underline-offset-4",
+                  tile.result.display
+                    ? "text-xl font-semibold leading-tight"
+                    : "tabular text-[28px] font-semibold leading-tight",
+                )}
+              >
                 {tile.value}
-               </Button>
+              </Button>
             </TooltipTrigger>
-            <TooltipContent className="max-w-xs bg-foreground text-background">{tile.result.reason}</TooltipContent>
+            <TooltipContent className="max-w-xs bg-foreground text-background">
+              {tile.result.reason}
+            </TooltipContent>
           </Tooltip>
         ) : (
           <span className="tabular text-[28px] font-semibold leading-tight">{tile.value}</span>
@@ -92,11 +143,24 @@ export function MetricTile({ tile, id, extraNote }: { tile: Tile; id: MetricId; 
       <p className="mt-3 flex-1 text-sm leading-snug">{tile.read}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         {def.framework ? (
-          <Link to="/glossary" hash="framework" className="rounded border border-border px-1.5 py-0.5 hover:text-foreground">Framework</Link>
+          <Link
+            to="/glossary"
+            hash="framework"
+            className="rounded border border-border px-1.5 py-0.5 hover:text-foreground"
+          >
+            Framework
+          </Link>
         ) : tile.band ? (
           <>
             <span className="rounded border border-border px-1.5 py-0.5">Benchmarked</span>
-            <a href={BENCHMARK_SOURCE.url} target="_blank" rel="noreferrer" className="text-primary hover:underline">{BENCHMARK_SOURCE.short}</a>
+            <a
+              href={BENCHMARK_SOURCE.url}
+              target="_blank"
+              rel="noreferrer"
+              className="text-primary hover:underline"
+            >
+              {BENCHMARK_SOURCE.short}
+            </a>
           </>
         ) : def.benchmark && !tile.band ? (
           <span>Peer benchmarks coming soon.</span>
@@ -110,10 +174,20 @@ export function TileGrid({ children }: { children: React.ReactNode }) {
   return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{children}</div>;
 }
 
-export function ChartPanel({ title, summary, children }: { title: string; summary: string; children: React.ReactNode }) {
+export function ChartPanel({
+  title,
+  summary,
+  children,
+}: {
+  title: string;
+  summary: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="rounded-lg border border-border bg-surface p-4" aria-label={title}>
-      <h2 className="text-[13px] font-medium uppercase tracking-[0.02em] text-muted-foreground">{title}</h2>
+      <h2 className="text-[13px] font-medium uppercase tracking-[0.02em] text-muted-foreground">
+        {title}
+      </h2>
       <div className="mt-3 h-72">{children}</div>
       <p className="mt-3 text-sm text-muted-foreground">{summary}</p>
     </section>

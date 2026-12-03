@@ -25,7 +25,7 @@ ARR is carried forward from month one's beginning ARR plus each month's New and 
 | Net burn, burn multiple, runway | Ending cash, Financing inflows, Net new ARR |
 | FCF margin, Rule of 40 | Operating cash flow, Capex, Revenue, ARR growth |
 | Opex per $ of net new ARR | S&M, Other opex, Net new ARR |
-| Productivity | Revenue, Ending FTE, Gross profit, People spend |
+| Productivity | Revenue, Ending FTE, Gross profit, People spend. Revenue and gross profit per employee divide by the average of monthly ending FTE over the window. |
 | Resource mix and AI | People, Outsourced, Operating AI, Product AI, Systems, Other spend |
 
 ## Edge cases (shown as n/m with a reason)

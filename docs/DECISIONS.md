@@ -22,5 +22,8 @@ Seeded December 1, 2026.
 | 15 | Final domain is babysharc.sharc.ai; babysharc.sheenaweinberg.com redirects (301). Amends decision 11. | Sharc is the upgrade path, and the product-branded domain supports it. | Personal-domain primary |
 | 16 | Add rule-based "Top efficiency opportunities," deterministic, with shared thresholds. | It turns metrics into action for free users, while allocation logic stays in Sharc. | Separate thresholds or AI-generated advice |
 | 17 | ARR is carried forward from month one; later beginning-ARR entries are checked, not used. | One consistent ARR series, with breaks surfaced as warnings instead of silently changing results. | Restate ARR at each typed beginning value. |
+| 18 | The code is source-available, all rights reserved; reuse requires written approval. It replaces the MIT license. | Protects Sharc's methods while keeping the code visible for transparency. | MIT open source |
+| 19 | The product is renamed "Sheena's SaaS + AI Efficiency Calculator," keeping the shark artwork and the babysharc.sharc.ai domain. It amends decision 12. | Reduces trademark exposure to the "Baby Shark" mark while keeping the visual identity. | "Baby Sharc" |
+| 20 | CSV import rejects any file that would produce wrong numbers (missing required columns, duplicate months, blank required cells) and accepts common export formats. | A confident wrong number costs more than an error message. | Default missing or blank values to 0 |
 
 BS-005 redirect verification (December 1, 2026): HTTP HEAD requests to the personal-domain alias and the default hosting address both returned 301 to https://babysharc.sharc.ai/. Lovable controls the redirect status code; the project cannot configure it.

@@ -30,7 +30,16 @@ const MARKETING_PATHS = new Set<string>(["/", "/about"]);
 
 /** Uploaded shark brand mark. */
 export function SharkMark({ size = 32 }: { size?: number }) {
-  return <img src={iconAsset.url} width={size} height={size} alt="" aria-hidden="true" className="shrink-0 object-contain" />;
+  return (
+    <img
+      src={iconAsset.url}
+      width={size}
+      height={size}
+      alt=""
+      aria-hidden="true"
+      className="shrink-0 object-contain"
+    />
+  );
 }
 
 /** The company whose numbers are on screen: the chosen example or the uploaded one. */
@@ -53,14 +62,18 @@ const selectCls =
   "h-8 rounded-md border border-border bg-background px-2 text-sm text-foreground tabular";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { dataset, isSample, endIndex, setEndIndex, stage, setStage, theme, toggleTheme } = useAppState();
+  const { dataset, isSample, endIndex, setEndIndex, stage, setStage, theme, toggleTheme } =
+    useAppState();
   const { pathname } = useLocation();
   const isMarketing = MARKETING_PATHS.has(pathname);
   const isLanding = pathname === "/";
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-background focus:p-2">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-background focus:p-2"
+      >
         Skip to content
       </a>
       <header className="no-print sticky top-0 z-30 border-b border-border bg-background">
@@ -69,7 +82,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <SharkMark />
             <span className="min-w-0 max-w-64">
               <span className="block text-sm font-semibold">Sheena's</span>
-              <span className="block text-xs leading-snug text-muted-foreground">SaaS + AI Efficiency Calculator</span>
+              <span className="block text-xs leading-snug text-muted-foreground">
+                SaaS + AI Efficiency Calculator
+              </span>
             </span>
           </Link>
           <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -83,7 +98,12 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Link>
             ) : (
               <>
-                <span className="max-w-40 truncate text-sm font-semibold" title={dataset.companyName}>{dataset.companyName}</span>
+                <span
+                  className="max-w-40 truncate text-sm font-semibold"
+                  title={dataset.companyName}
+                >
+                  {dataset.companyName}
+                </span>
                 <label className="flex items-center gap-1 text-xs text-muted-foreground">
                   Period
                   <select
@@ -92,22 +112,37 @@ export function AppShell({ children }: { children: ReactNode }) {
                     value={endIndex}
                     onChange={(e) => {
                       setEndIndex(Number(e.target.value));
-                      window.__lovableEvents?.track?.("project.calculator_interaction", { action: "period_changed", own_data: !isSample });
+                      window.__lovableEvents?.track?.("project.calculator_interaction", {
+                        action: "period_changed",
+                        own_data: !isSample,
+                      });
                     }}
                   >
                     {dataset.rows.map((r, i) => (
-                      <option key={r.month} value={i}>T12M to {fmtMonthLabel(r.month)}</option>
+                      <option key={r.month} value={i}>
+                        T12M to {fmtMonthLabel(r.month)}
+                      </option>
                     ))}
                   </select>
                 </label>
                 <label className="flex items-center gap-1 text-xs text-muted-foreground">
                   ARR stage
-                  <select aria-label="ARR stage" className={selectCls} value={stage} onChange={(e) => {
-                    setStage(e.target.value as StageId);
-                    window.__lovableEvents?.track?.("project.calculator_interaction", { action: "stage_changed", own_data: !isSample });
-                  }}>
+                  <select
+                    aria-label="ARR stage"
+                    className={selectCls}
+                    value={stage}
+                    onChange={(e) => {
+                      setStage(e.target.value as StageId);
+                      window.__lovableEvents?.track?.("project.calculator_interaction", {
+                        action: "stage_changed",
+                        own_data: !isSample,
+                      });
+                    }}
+                  >
                     {STAGES.map((s) => (
-                      <option key={s.id} value={s.id}>{s.label}</option>
+                      <option key={s.id} value={s.id}>
+                        {s.label}
+                      </option>
                     ))}
                   </select>
                 </label>
@@ -126,7 +161,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </div>
         {!isMarketing ? (
-          <nav aria-label="Screens" className="flex gap-1 overflow-x-auto border-t border-border px-2 py-1 md:hidden">
+          <nav
+            aria-label="Screens"
+            className="flex gap-1 overflow-x-auto border-t border-border px-2 py-1 md:hidden"
+          >
             {NAV.map((n) => (
               <Link
                 key={n.to}
@@ -143,14 +181,20 @@ export function AppShell({ children }: { children: ReactNode }) {
       </header>
       <div className="flex flex-1">
         {!isMarketing ? (
-          <nav aria-label="Screens" className="no-print hidden w-56 shrink-0 border-r border-border bg-surface md:block">
+          <nav
+            aria-label="Screens"
+            className="no-print hidden w-56 shrink-0 border-r border-border bg-surface md:block"
+          >
             <ul className="sticky top-14 flex flex-col gap-1 p-3">
               {NAV.map((n) => (
                 <li key={n.to}>
                   <Link
                     to={n.to}
                     className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-background hover:text-foreground"
-                    activeProps={{ className: "bg-background font-semibold !text-primary border-l-2 border-primary" }}
+                    activeProps={{
+                      className:
+                        "bg-background font-semibold !text-primary border-l-2 border-primary",
+                    }}
                     activeOptions={{ exact: true }}
                   >
                     {n.label}

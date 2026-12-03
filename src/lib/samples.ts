@@ -19,9 +19,24 @@ function fromCsv(name: string, text: string): Dataset {
 }
 
 export const SAMPLES: Sample[] = [
-  { id: "larkspur", label: "Larkspur", blurb: "A fictional AI-native B2B SaaS company, growing and burning cash.", dataset: larkspur as Dataset },
-  { id: "stillwater", label: "Stillwater", blurb: "A fictional company with messy data: 10 months, broken totals and a short runway.", dataset: fromCsv("Stillwater", stillwaterCsv) },
-  { id: "copperline", label: "Copperline", blurb: "A fictional profitable company: cash-flow positive with strong retention.", dataset: fromCsv("Copperline", copperlineCsv) },
+  {
+    id: "larkspur",
+    label: "Larkspur",
+    blurb: "A fictional AI-native B2B SaaS company, growing and burning cash.",
+    dataset: larkspur as Dataset,
+  },
+  {
+    id: "stillwater",
+    label: "Stillwater",
+    blurb: "A fictional company with messy data: 10 months, broken totals and a short runway.",
+    dataset: fromCsv("Stillwater", stillwaterCsv),
+  },
+  {
+    id: "copperline",
+    label: "Copperline",
+    blurb: "A fictional profitable company: cash-flow positive with strong retention.",
+    dataset: fromCsv("Copperline", copperlineCsv),
+  },
 ];
 
 export const DEFAULT_SAMPLE: SampleId = "larkspur";

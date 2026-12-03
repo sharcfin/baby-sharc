@@ -31,7 +31,9 @@ function Landing() {
         <div className="min-w-0">
           <h1 className="font-semibold">
             <span className="block text-5xl leading-[1.05] sm:text-7xl">Sheena's</span>{" "}
-            <span className="mt-3 block text-lg font-medium text-primary sm:text-2xl">SaaS + AI Efficiency Calculator</span>
+            <span className="mt-3 block text-lg font-medium text-primary sm:text-2xl">
+              SaaS + AI Efficiency Calculator
+            </span>
           </h1>
         </div>
       </div>
@@ -39,26 +41,48 @@ function Landing() {
         Run your metrics in a flash.
       </p>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-        Most SaaS dashboards measure key revenue metrics. We measure the health behind each dollar.&nbsp;
+        Most SaaS dashboards measure key revenue metrics. We measure the health behind each dollar.
+        Your numbers never leave your browser.
       </p>
       <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
         <Button asChild size="lg" className="h-12 px-6 shadow-none">
-          <Link to="/overview" onClick={() => window.__lovableEvents?.track?.("project.calculator_entered", { destination: "overview" })}>
+          <Link
+            to="/overview"
+            onClick={() =>
+              window.__lovableEvents?.track?.("project.calculator_entered", {
+                destination: "overview",
+              })
+            }
+          >
             Open the calculator
             <ArrowRight aria-hidden="true" />
           </Link>
         </Button>
         <Button asChild variant="ghost" size="lg" className="h-12 px-6 text-muted-foreground">
-          <Link to="/inputs" onClick={() => window.__lovableEvents?.track?.("project.calculator_entered", { destination: "inputs" })}>Use your own data</Link>
+          <Link
+            to="/inputs"
+            onClick={() =>
+              window.__lovableEvents?.track?.("project.calculator_entered", {
+                destination: "inputs",
+              })
+            }
+          >
+            Use your own data
+          </Link>
         </Button>
       </div>
       <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-      The project is on GitHub for transparency. Anyone can read the code and the method. All rights reserved. Using its contents requires approval.{" "}
+        The project is on GitHub for transparency. Anyone can read the code and the method. All
+        rights reserved. Using its contents requires approval.{" "}
         <a
           href={GITHUB_URL}
           target="_blank"
           rel="noreferrer"
-          onClick={() => window.__lovableEvents?.track?.("project.external_link_clicked", { action: "github_opened" })}
+          onClick={() =>
+            window.__lovableEvents?.track?.("project.external_link_clicked", {
+              action: "github_opened",
+            })
+          }
           className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-primary"
         >
           Open it on GitHub

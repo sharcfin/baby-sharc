@@ -28,25 +28,53 @@ describe("Calculator analytics privacy", () => {
   it("tracks input edits without including the financial value or company name", () => {
     const Inputs = InputsRoute.options.component;
     if (!Inputs) throw new Error("Inputs route has no component");
-    render(<TooltipProvider><AppStateProvider><Inputs /></AppStateProvider></TooltipProvider>);
+    render(
+      <TooltipProvider>
+        <AppStateProvider>
+          <Inputs />
+        </AppStateProvider>
+      </TooltipProvider>,
+    );
     const cell = screen.getAllByRole("spinbutton")[0];
     if (!cell) throw new Error("Inputs has no numeric cells");
+    fireEvent.focus(cell);
     fireEvent.change(cell, { target: { value: "1234567" } });
-    expect(track.mock.calls).toEqual([["project.calculator_interaction", {
-      action: "input_changed", own_data: true,
-    }]]);
-    expect(localStorage.getItem("saic:data:v1")).toContain("1234567");
+    fireEvent.change(cell, { target: { value: "12345678" } });
+    expect(track).not.toHaveBeenCalled();
+    fireEvent.blur(cell);
+    expect(track.mock.calls).toEqual([
+      [
+        "project.calculator_interaction",
+        {
+          action: "input_changed",
+          own_data: true,
+        },
+      ],
+    ]);
+    expect(localStorage.getItem("saic:data:v1")).toContain("12345678");
   });
 
   it("tracks a completed sample summary copy without sending summary text", async () => {
     writeText.mockResolvedValue(undefined);
     const Summary = SummaryRoute.options.component;
     if (!Summary) throw new Error("Summary route has no component");
-    render(<AppStateProvider><Summary /></AppStateProvider>);
+    render(
+      <AppStateProvider>
+        <Summary />
+      </AppStateProvider>,
+    );
     fireEvent.click(screen.getByRole("button", { name: /^Copy$/ }));
-    await waitFor(() => expect(track.mock.calls).toEqual([["project.calculator_interaction", {
-      action: "summary_copied", own_data: false,
-    }]]));
+    await waitFor(() =>
+      expect(track.mock.calls).toEqual([
+        [
+          "project.calculator_interaction",
+          {
+            action: "summary_copied",
+            own_data: false,
+          },
+        ],
+      ]),
+    );
     expect(writeText).toHaveBeenCalledOnce();
   });
 
@@ -54,7 +82,11 @@ describe("Calculator analytics privacy", () => {
     writeText.mockRejectedValue(new Error("Clipboard denied"));
     const Summary = SummaryRoute.options.component;
     if (!Summary) throw new Error("Summary route has no component");
-    render(<AppStateProvider><Summary /></AppStateProvider>);
+    render(
+      <AppStateProvider>
+        <Summary />
+      </AppStateProvider>,
+    );
     fireEvent.click(screen.getByRole("button", { name: /^Copy$/ }));
     await waitFor(() => expect(writeText).toHaveBeenCalledOnce());
     await new Promise((resolve) => setTimeout(resolve, 0));
@@ -73,7 +105,9 @@ describe("Landing page GitHub link", () => {
     render(<RouterProvider router={router} />);
     fireEvent.click(screen.getByRole("link", { name: /Open it on GitHub/i }));
 
-    expect(track.mock.calls).toEqual([["project.external_link_clicked", { action: "github_opened" }]]);
+    expect(track.mock.calls).toEqual([
+      ["project.external_link_clicked", { action: "github_opened" }],
+    ]);
   });
 
   it("states that GitHub access is for transparency and reuse requires approval", async () => {

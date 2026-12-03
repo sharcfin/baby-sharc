@@ -44,7 +44,15 @@ describe("Larkspur expected values (calendar 2026)", () => {
     expect(r1(v(M.peopleCostRatio(rows, END)))).toBe(96.1);
     const mix = M.resourceMix(rows, END)!;
     expect(mix.total).toBe(14_053_000);
-    expect([mix.share.People, mix.share.Outsourced, mix.share.AI, mix.share.Systems, mix.share.Other].map(r1)).toEqual([57.0, 7.1, 7.1, 18.1, 10.8]);
+    expect(
+      [
+        mix.share.People,
+        mix.share.Outsourced,
+        mix.share.AI,
+        mix.share.Systems,
+        mix.share.Other,
+      ].map(r1),
+    ).toEqual([57.0, 7.1, 7.1, 18.1, 10.8]);
     expect(M.totalAiSpend(rows, END).total).toBe(995_000);
     expect(r1(v(M.aiCostRatio(rows, END)))).toBe(11.9);
     expect(r1(v(M.aiMarginDrag(rows, END)))).toBe(8.5);
@@ -54,7 +62,11 @@ describe("Larkspur expected values (calendar 2026)", () => {
 
 const base = rows[1]!;
 const mk = (n: number, patch: Partial<MonthInput> = {}): MonthInput[] =>
-  Array.from({ length: n }, (_, i) => ({ ...base, month: `2026-${String(i + 1).padStart(2, "0")}`, ...patch }));
+  Array.from({ length: n }, (_, i) => ({
+    ...base,
+    month: `2026-${String(i + 1).padStart(2, "0")}`,
+    ...patch,
+  }));
 
 describe("n/m cases", () => {
   it("under 13 months: ARR growth, T12M retention, Rule of 40, burn multiple", () => {

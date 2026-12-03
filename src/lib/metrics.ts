@@ -44,7 +44,9 @@ function monthsNeeded(end: number, need: number): string {
 /** Beginning ARR of month i: month 1's entered Beginning ARR plus every prior month's movements. */
 export function beginningArr(rows: MonthInput[], i: number): number {
   const first = row(rows, 0).beginningArr;
-  return first + sum(rows, 0, i - 1, (r) => r.newArr + r.expansionArr - r.contractionArr - r.churnedArr);
+  return (
+    first + sum(rows, 0, i - 1, (r) => r.newArr + r.expansionArr - r.contractionArr - r.churnedArr)
+  );
 }
 /** Ending ARR = Beginning ARR + New + Expansion − Contraction − Churned. */
 export function endingArr(rows: MonthInput[], i: number): number {
@@ -230,7 +232,8 @@ export function runway(rows: MonthInput[], end: number): MetricResult {
   let t = 0;
   for (let i = start; i <= end; i++) t += monthBurn(rows, i);
   const avg = t / (end - start + 1);
-  if (avg <= 0) return nm("Cash is flat or growing over the last three months.", "Cash-flow positive");
+  if (avg <= 0)
+    return nm("Cash is flat or growing over the last three months.", "Cash-flow positive");
   return ok(row(rows, end).endingCash / avg);
 }
 /** FCF margin = (T12M operating cash flow − T12M capex) ÷ T12M revenue. */
@@ -267,7 +270,7 @@ function averageFte(rows: MonthInput[], end: number): number {
   const { start, months } = t12mWindow(end);
   return sum(rows, start, end, (r) => r.endingFte) / months;
 }
-/** Revenue per employee = T12M revenue ÷ Average FTE. */
+/** Revenue per employee = T12M revenue ÷ average of monthly ending FTE over the window. */
 export function revenuePerEmployee(rows: MonthInput[], end: number): MetricResult {
   const fte = averageFte(rows, end);
   if (fte <= 0) return nm("No employees entered.");
@@ -280,7 +283,7 @@ export function arrPerEmployee(rows: MonthInput[], end: number): MetricResult {
   if (fte <= 0) return nm("No employees entered.");
   return ok(endingArr(rows, end) / fte);
 }
-/** Gross profit per employee = T12M gross profit ÷ Average FTE. */
+/** Gross profit per employee = T12M gross profit ÷ average of monthly ending FTE over the window. */
 export function grossProfitPerEmployee(rows: MonthInput[], end: number): MetricResult {
   const fte = averageFte(rows, end);
   if (fte <= 0) return nm("No employees entered.");
@@ -318,19 +321,31 @@ export interface ResourceMix {
 /** Resource mix = spend by class ÷ total spend (including cost of revenue), T12M. */
 export function resourceMix(rows: MonthInput[], end: number): ResourceMix | null {
   const { start } = t12mWindow(end);
-  const spend: Record<ResourceClass, number> = { People: 0, Outsourced: 0, AI: 0, Systems: 0, Other: 0 };
+  const spend: Record<ResourceClass, number> = {
+    People: 0,
+    Outsourced: 0,
+    AI: 0,
+    Systems: 0,
+    Other: 0,
+  };
   for (let i = start; i <= end; i++) {
     const c = classSpend(row(rows, i));
     for (const k of RESOURCE_CLASSES) spend[k] += c[k];
   }
   const total = RESOURCE_CLASSES.reduce((t, k) => t + spend[k], 0);
   if (total <= 0) return null;
-  const share = { People: 0, Outsourced: 0, AI: 0, Systems: 0, Other: 0 } as Record<ResourceClass, number>;
+  const share = { People: 0, Outsourced: 0, AI: 0, Systems: 0, Other: 0 } as Record<
+    ResourceClass,
+    number
+  >;
   for (const k of RESOURCE_CLASSES) share[k] = spend[k] / total;
   return { total, spend, share };
 }
 /** Total AI spend = T12M product AI cost + T12M operating AI spend. */
-export function totalAiSpend(rows: MonthInput[], end: number): { total: number; product: number; operating: number } {
+export function totalAiSpend(
+  rows: MonthInput[],
+  end: number,
+): { total: number; product: number; operating: number } {
   const { start } = t12mWindow(end);
   const product = sum(rows, start, end, (r) => r.productAiCost);
   const operating = sum(rows, start, end, (r) => r.operatingAiSpend);

@@ -41,7 +41,8 @@ function scale(unit: string): number {
 /** Band for a metric at a stage, in engine units (fractions, dollars). Falls back to total population. */
 export function getBand(key: BenchmarkKey, stage: StageId): Band | null {
   const m = raw.metrics[key] as RawMetric;
-  const complete = (v: (number | null)[] | null | undefined): v is number[] => !!v && v.length === 3 && v.every((n) => typeof n === "number");
+  const complete = (v: (number | null)[] | null | undefined): v is number[] =>
+    !!v && v.length === 3 && v.every((n) => typeof n === "number");
   const stagedVals = m.bands?.[stage];
   const staged = complete(stagedVals) ? stagedVals : null;
   const vals = staged ?? m.all_bands;
@@ -49,7 +50,13 @@ export function getBand(key: BenchmarkKey, stage: StageId): Band | null {
   if (!complete(vals)) return null;
   const s = scale(m.unit);
   const [a, b, c] = vals as [number, number, number];
-  return { p25: a * s, median: b * s, p75: c * s, lowerIsBetter: m.lowerIsBetter === true, allStages: !staged };
+  return {
+    p25: a * s,
+    median: b * s,
+    p75: c * s,
+    lowerIsBetter: m.lowerIsBetter === true,
+    allStages: !staged,
+  };
 }
 /**
  * Where a value falls in a band. Bands are numeric quartiles (p25 < median < p75).

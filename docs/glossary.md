@@ -158,7 +158,7 @@ Operating spend needed to add one dollar of ARR.
 
 Annual revenue supported by each employee.
 
-- Formula: T12M revenue ÷ Average FTE
+- Formula: T12M revenue ÷ average of monthly ending FTE over the window
 - Period: T12M
 
 ### ARR per employee
@@ -172,7 +172,7 @@ ARR supported by each employee.
 
 Annual gross profit supported by each employee.
 
-- Formula: T12M gross profit ÷ Average FTE
+- Formula: T12M gross profit ÷ average of monthly ending FTE over the window
 - Period: T12M
 
 ### People cost ratio (Framework)

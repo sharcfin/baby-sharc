@@ -19,7 +19,14 @@ export const Route = createFileRoute("/overview")({
   component: Overview,
 });
 
-const HEADLINE: MetricId[] = ["endingArr", "arrGrowth", "nrr", "cacPayback", "burnMultiple", "runway"];
+const HEADLINE: MetricId[] = [
+  "endingArr",
+  "arrGrowth",
+  "nrr",
+  "cacPayback",
+  "burnMultiple",
+  "runway",
+];
 
 function Overview() {
   const { report, isSample, dataset, sampleId } = useAppState();
@@ -32,44 +39,60 @@ function Overview() {
           <div className="flex min-w-0 flex-col gap-3">
             <p className="text-sm">
               <span className="font-semibold">Showing sample company: {dataset.companyName}.</span>{" "}
-              {getSample(sampleId).blurb} Replace it with your own numbers; they never leave your browser.
+              {getSample(sampleId).blurb} Replace it with your own numbers; they never leave your
+              browser.
             </p>
             <SampleSwitcher />
           </div>
-          <Link to="/inputs" className="inline-flex shrink-0 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+          <Link
+            to="/inputs"
+            className="inline-flex shrink-0 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          >
             Use your own data
           </Link>
         </div>
       ) : null}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="min-w-0">
-      <TileGrid>
-        {HEADLINE.map((id) => (
-          <MetricTile key={id} id={id} tile={report.tiles[id]} />
-        ))}
-      </TileGrid>
-      <SharcUpgrade placement="overview" />
-      </div>
-      <aside aria-labelledby="opps" className="rounded-lg border border-border bg-surface p-4 lg:self-start">
-        <h2 id="opps" className="text-base font-semibold">Top efficiency opportunities</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Fixed rules of thumb applied to your numbers, biggest gap first. No AI, nothing leaves your browser.</p>
-        {opps.length === 0 ? (
-          <p className="mt-3 text-sm">No metric is past its rule-of-thumb threshold for this period.</p>
-        ) : (
-          <ol className="mt-3 flex flex-col gap-3">
-            {opps.map((o) => (
-              <li key={o.id} className="rounded-lg border border-border bg-background p-3">
-                <h3 className="font-semibold">{o.title}</h3>
-                <p className="mt-1 text-sm tabular text-primary">{o.value}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{o.why}</p>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-sm">
-                  {o.fixes.map((f) => <li key={f}>{f}</li>)}
-                </ul>
-              </li>
+        <div className="min-w-0">
+          <TileGrid>
+            {HEADLINE.map((id) => (
+              <MetricTile key={id} id={id} tile={report.tiles[id]} />
             ))}
-          </ol>
-        )}
-      </aside>
+          </TileGrid>
+          <SharcUpgrade placement="overview" />
+        </div>
+        <aside
+          aria-labelledby="opps"
+          className="rounded-lg border border-border bg-surface p-4 lg:self-start"
+        >
+          <h2 id="opps" className="text-base font-semibold">
+            Top efficiency opportunities
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Fixed rules of thumb applied to your numbers, biggest gap first. No AI, nothing leaves
+            your browser.
+          </p>
+          {opps.length === 0 ? (
+            <p className="mt-3 text-sm">
+              No metric is past its rule-of-thumb threshold for this period.
+            </p>
+          ) : (
+            <ol className="mt-3 flex flex-col gap-3">
+              {opps.map((o) => (
+                <li key={o.id} className="rounded-lg border border-border bg-background p-3">
+                  <h3 className="font-semibold">{o.title}</h3>
+                  <p className="mt-1 text-sm tabular text-primary">{o.value}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{o.why}</p>
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-sm">
+                    {o.fixes.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          )}
+        </aside>
       </div>
     </>
   );
