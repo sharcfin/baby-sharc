@@ -7,7 +7,7 @@ export const Route = createFileRoute("/how-i-built-it")({
   head: () =>
     pageHead(
       "How I built this",
-      "The prompts that built this calculator, in order, with what each one produced. Every feature here started as a written request.",
+      "A cleaned-up account of the prompts behind Sheena's SaaS + AI Efficiency Calculator, with the results of each request and private details removed.",
       "/how-i-built-it",
     ),
   component: BuildStory,
@@ -19,9 +19,9 @@ function BuildStory() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">How I built this</h1>
         <p className="mt-1 max-w-2xl text-muted-foreground">
-          Every feature here started as a written prompt. These are the {BUILD_STORY.length} that
-          shaped the tool, in order, with what each one produced. The wording is the owner's,
-          trimmed for length.
+          These {BUILD_STORY.length} entries trace the requests that shaped the tool and what they
+          produced. Prompts are lightly edited for length and clarity, with related requests
+          combined and private details removed. They are not verbatim quotes.
         </p>
       </div>
 
@@ -33,7 +33,7 @@ function BuildStory() {
             </p>
             <div className="mt-2 rounded-md border border-border bg-surface px-4 py-3">
               <p className="text-[11px] uppercase tracking-[0.02em] text-muted-foreground">
-                Prompt
+                Edited prompt
               </p>
               <p className="mt-1 text-sm font-medium leading-relaxed">{step.prompt}</p>
             </div>
