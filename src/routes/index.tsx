@@ -1,6 +1,6 @@
 import { track } from "@/lib/analytics";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import iconAsset from "@/assets/baby-sharc-icon.png.asset.json";
 import { pageHead } from "@/lib/head";
@@ -72,34 +72,43 @@ function Landing() {
           </Link>
         </Button>
       </div>
-      <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        The project is publicly available on GitHub for transparency and shared learning. All
-        rights reserved. Using its contents requires approval.{" "}
-        <a
-          href={GITHUB_URL}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() =>
-            track("project.external_link_clicked", {
-              action: "github_opened",
-            })
-          }
-          className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-primary"
-        >
-          Open it on GitHub
-          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-        </a>
-      </p>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        The prompts and decisions behind it are written up too:{" "}
-        <Link
-          to="/how-i-built-it"
-          className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-primary"
-        >
-          how I built this
-        </Link>
-        .
-      </p>
+      <section aria-labelledby="behind-the-build" className="mt-10 border-t border-border pt-6">
+        <h2 id="behind-the-build" className="text-xl font-semibold">
+          Explore how this was built
+        </h2>
+        <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">
+          Read the code on GitHub, or follow the prompts and decisions that shaped the calculator
+          in the build story. Shared for transparency and learning.
+        </p>
+        <div className="mt-4 flex flex-col items-start gap-3 sm:flex-row">
+          <Button asChild variant="outline" className="h-11 px-4 shadow-none">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() =>
+                track("project.external_link_clicked", {
+                  action: "github_opened",
+                })
+              }
+            >
+              <Github aria-hidden="true" />
+              View code on GitHub
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </Button>
+          <Button asChild variant="outline" className="h-11 px-4 shadow-none">
+            <Link to="/how-i-built-it">
+              <BookOpen aria-hidden="true" />
+              Read how I built this
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          All rights reserved. Using the project’s contents requires approval.
+        </p>
+      </section>
     </section>
   );
 }
