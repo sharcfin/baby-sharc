@@ -9,7 +9,7 @@ import { STAGES } from "@/lib/benchmarks";
 import { benchmarkDisclaimer } from "@/lib/boardSummary";
 import { fmtMonthLabel } from "@/lib/format";
 import { SHOW_BENCHMARKS } from "@/lib/config";
-import { POSITIONING, SHARC_URL, sharcUrl } from "@/lib/positioning";
+import { POSITIONING } from "@/lib/positioning";
 import type { StageId } from "@/lib/types";
 import { useAppState } from "@/state/app-state";
 
@@ -210,18 +210,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {children}
           </main>
           <footer className="no-print border-t border-border px-4 py-4 text-xs text-muted-foreground md:px-8">
-            <p className="mb-1">
-              {POSITIONING.footer}{" "}
-              <a
-                href={sharcUrl(SHARC_URL, "footer")}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="text-primary underline-offset-4 hover:underline"
-                onClick={() => track("project.sharc_upgrade_clicked", { action: "footer" })}
-              >
-                {POSITIONING.cta}
-              </a>
-            </p>
+            <p className="mb-1">{POSITIONING.footer}</p>
             {!isLanding ? <p>{benchmarkDisclaimer(SHOW_BENCHMARKS)}</p> : null}
             <p className="mt-1">
               <Link

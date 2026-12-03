@@ -14,13 +14,13 @@ export const POSITIONING = {
   intro: `Every SaaS company runs on three kinds of capacity: people, AI, and systems. ${APP_NAME} shows your growth, retention, efficiency, and cash alongside the mix of capacity behind them, so finance teams can see what's possible in minutes.`,
   privacy:
     "Free. Private: your numbers stay in your browser. Start with our sample company or upload your own.",
-  upgradeTitle: "Want this running on your live data?",
+  upgradeTitle: "Want to talk through your numbers?",
   upgradeBody:
-    "This free version runs on numbers you enter or upload. Sharc connects the same metrics, benchmarks, and board summary directly to your accounting system, CRM, and reporting tools, keeps them current automatically, and sets it all up with your team.",
-  bookCta: "Book a 15-min walkthrough",
-  infoCta: "Request more info",
+    "Sheena Weinberg built this calculator. Book time to talk about SaaS finance, AI operations, or a role on your team.",
+  bookCta: "Book time with Sheena",
+  infoCta: "Send Sheena a note",
   cta: "See Sharc →",
-  footer: `${APP_NAME} is a free preview of Sharc, the AI-native operating suite for finance and executive teams. Built by Sheena Weinberg.`,
+  footer: "Built by Sheena Weinberg, founder of Sharc.",
 } as const;
 
 export const SHARC_PLACEMENTS = [
@@ -71,9 +71,8 @@ export function saveOverviewPreference(storage: PreferenceStorage, expanded: boo
 
 export type SharcPromptKind = "post_import" | "post_summary";
 export const SHARC_PROMPT_COPY: Record<SharcPromptKind, string> = {
-  post_import:
-    "Running this every month? Sharc connects directly to your accounting system and CRM.",
-  post_summary: "Want this board summary generated automatically every month?",
+  post_import: "Want a second read on what these numbers say? Book time with Sheena.",
+  post_summary: "Want to talk through this board summary? Book time with Sheena.",
 };
 const PROMPT_KEYS: Record<SharcPromptKind, string> = {
   post_import: "saic:sharc-prompt:post-import:v1",
@@ -110,6 +109,5 @@ export function sharcUpgradeMarkdown(
       `[${POSITIONING.infoCta}](${sharcUrl(infoUrl, "board_export")})`,
     );
   }
-  links.push(`[${POSITIONING.cta}](${sharcUrl(SHARC_URL, "board_export")})`);
   return `## ${POSITIONING.upgradeTitle}\n\n${POSITIONING.upgradeBody}\n\n${links.join("\n\n")}\n`;
 }

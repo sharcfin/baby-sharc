@@ -97,8 +97,8 @@ describe("BS-009 Sharc lead capture", () => {
     render(
       <SharcLeadActions placement="post_import" bookingUrl={urls.booking} infoUrl={urls.info} />,
     );
-    const book = screen.getByRole("link", { name: "Book a 15-min walkthrough" });
-    const info = screen.getByRole("link", { name: "Request more info" });
+    const book = screen.getByRole("link", { name: "Book time with Sheena" });
+    const info = screen.getByRole("link", { name: "Send Sheena a note" });
     expect(book).toHaveAttribute("target", "_blank");
     expect(info).toHaveAttribute("target", "_blank");
     expect(book).toHaveAttribute("href", sharcUrl(urls.booking, "post_import"));
@@ -113,20 +113,17 @@ describe("BS-009 Sharc lead capture", () => {
     ]);
   });
 
-  it("puts both actions and See Sharc in upgrade blocks and Markdown exports", () => {
+  it("puts both actions and no Sharc link in upgrade blocks and Markdown exports", () => {
     render(<SharcUpgrade placement="overview" />);
-    expect(screen.getByRole("link", { name: "Book a 15-min walkthrough" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Request more info" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "See Sharc →" })).toHaveAttribute(
-      "href",
-      sharcUrl("https://sharc.ai", "overview"),
-    );
+    expect(screen.getByRole("link", { name: "Book time with Sheena" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Send Sheena a note" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "See Sharc →" })).toBeNull();
     const markdown = sharcUpgradeMarkdown(urls.booking, urls.info);
     expect(markdown).toContain(
-      `[Book a 15-min walkthrough](${sharcUrl(urls.booking, "board_export")})`,
+      `[Book time with Sheena](${sharcUrl(urls.booking, "board_export")})`,
     );
-    expect(markdown).toContain(`[Request more info](${sharcUrl(urls.info, "board_export")})`);
-    expect(markdown).toContain(`[See Sharc →](${sharcUrl("https://sharc.ai", "board_export")})`);
+    expect(markdown).toContain(`[Send Sheena a note](${sharcUrl(urls.info, "board_export")})`);
+    expect(markdown).not.toContain("sharc.ai");
   });
 
   it("remembers each prompt dismissal independently", () => {
@@ -140,7 +137,7 @@ describe("BS-009 Sharc lead capture", () => {
     renderInputs();
     importOwnCsv();
     const copy =
-      "Running this every month? Sharc connects directly to your accounting system and CRM.";
+      "Want a second read on what these numbers say? Book time with Sheena.";
     expect(await screen.findByText(copy)).toBeInTheDocument();
 
     importOwnCsv();
@@ -164,7 +161,7 @@ describe("BS-009 Sharc lead capture", () => {
 
   it("shows the summary prompt once after repeated successful copies", async () => {
     renderSummary();
-    const copy = "Want this board summary generated automatically every month?";
+    const copy = "Want to talk through this board summary? Book time with Sheena.";
     fireEvent.click(screen.getByRole("button", { name: /^Copy$/ }));
     expect(await screen.findByText(copy)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^Copy$/ }));
@@ -184,7 +181,7 @@ describe("BS-009 Sharc lead capture", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: /^Copy$/ }));
     expect(
-      await screen.findByText("Want this board summary generated automatically every month?"),
+      await screen.findByText("Want to talk through this board summary? Book time with Sheena."),
     ).toBeInTheDocument();
 
     view.rerender(
@@ -200,7 +197,7 @@ describe("BS-009 Sharc lead capture", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Copy$/ }));
     await waitFor(() => expect(writeText).toHaveBeenCalledTimes(2));
     expect(
-      screen.queryByText("Want this board summary generated automatically every month?"),
+      screen.queryByText("Want to talk through this board summary? Book time with Sheena."),
     ).not.toBeInTheDocument();
   });
 
@@ -217,7 +214,7 @@ describe("BS-009 Sharc lead capture", () => {
     renderSummary();
     fireEvent.click(screen.getByRole("button", { name: "Download Markdown" }));
     expect(
-      await screen.findByText("Want this board summary generated automatically every month?"),
+      await screen.findByText("Want to talk through this board summary? Book time with Sheena."),
     ).toBeInTheDocument();
     expect(track).toHaveBeenCalledWith("project.calculator_interaction", {
       action: "summary_downloaded",
@@ -231,15 +228,15 @@ describe("BS-009 Sharc lead capture", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Copy$/ }));
     await waitFor(() => expect(writeText).toHaveBeenCalledOnce());
     expect(
-      screen.queryByText("Want this board summary generated automatically every month?"),
+      screen.queryByText("Want to talk through this board summary? Book time with Sheena."),
     ).not.toBeInTheDocument();
   });
 
   it("sends neither lead event when Global Privacy Control is on", () => {
     Object.defineProperty(navigator, "globalPrivacyControl", { value: true, configurable: true });
     render(<SharcLeadActions placement="overview" bookingUrl={urls.booking} infoUrl={urls.info} />);
-    const book = screen.getByRole("link", { name: "Book a 15-min walkthrough" });
-    const info = screen.getByRole("link", { name: "Request more info" });
+    const book = screen.getByRole("link", { name: "Book time with Sheena" });
+    const info = screen.getByRole("link", { name: "Send Sheena a note" });
     preventNavigation(book);
     preventNavigation(info);
     fireEvent.click(book);

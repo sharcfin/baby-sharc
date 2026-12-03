@@ -76,7 +76,7 @@ function About() {
       <Section title="What v1 leaves out">
         <p>
           No accounts, no saved scenarios, no AI chat, no AI-adjusted FTE, no unit cost of work, no
-          AI leverage ratio, and no allocation recommendations. Those live in Sharc, not here.
+          AI leverage ratio, and no allocation recommendations. Those are out of scope here.
         </p>
       </Section>
 

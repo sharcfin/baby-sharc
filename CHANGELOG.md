@@ -4,6 +4,7 @@ Semantic versioning. Any formula change is a major version with a note on what c
 
 ## 1.0.0 (unreleased)
 
+- Personal project: the calculator is operated by Sheena Weinberg, with Sharc as a credit only. Upgrade blocks and prompts now say "Book time with Sheena", sharc.ai links are removed, the site address is www.saascalc.sheenaweinberg.com, and the policy is version 1.3.
 - BS-009: Off-app Sharc booking and info-request actions use fixed UTM campaign parameters and placement-only analytics, with dismissible prompts after successful own-data imports and Board Summary copy or download. No contact details, company names, figures, or other user input enter the URLs. The privacy policy describes the optional off-app handoff. Decision 25 records the approach because BS-008 already used decision 24. The Reevo booking URL and information request form are configured, the button says 15 minutes to match the booking page, and Sheena Weinberg answers requests within one business day; a named backup responder for a full-time role remains open.
 
 - Data and Security Policy v1.1 at /privacy, rendered from src/content/privacy-policy.md; SECURITY.md carries its reporting section word for word.

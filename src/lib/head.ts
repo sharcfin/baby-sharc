@@ -1,6 +1,6 @@
 import { APP_NAME } from "./brand";
 
-const SITE_URL = "https://babysharc.sharc.ai";
+const SITE_URL = "https://www.saascalc.sheenaweinberg.com";
 const SHARE_IMAGE_URL = new URL("/og-image.png", SITE_URL).href;
 
 export { APP_NAME } from "./brand";

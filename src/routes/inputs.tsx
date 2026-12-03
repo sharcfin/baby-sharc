@@ -14,10 +14,7 @@ import { pageHead } from "@/lib/head";
 import {
   dismissSharcPrompt,
   isSharcPromptDismissed,
-  POSITIONING,
   SHARC_LEAD_CAPTURE_READY,
-  SHARC_URL,
-  sharcUrl,
 } from "@/lib/positioning";
 import type { MonthInput, NumericField } from "@/lib/types";
 import { classTotal, functionTotal, summarizeWarnings } from "@/lib/validation";
@@ -196,23 +193,6 @@ function Inputs() {
         <button type="button" className={btnPrimary} onClick={() => fileRef.current?.click()}>
           Import CSV
         </button>
-        <p className="text-sm text-muted-foreground">
-          Tired of uploading? Sharc connects to your systems directly.{" "}
-          <Button asChild variant="link" className="h-auto p-0 font-normal underline">
-            <a
-              href={sharcUrl(SHARC_URL, "inputs")}
-              target="_blank"
-              rel="noreferrer noopener"
-              onClick={() => {
-                track("project.sharc_upgrade_clicked", {
-                  action: "inputs",
-                });
-              }}
-            >
-              {POSITIONING.cta}
-            </a>
-          </Button>
-        </p>
         <input
           ref={fileRef}
           type="file"

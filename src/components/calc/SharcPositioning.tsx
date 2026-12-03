@@ -161,9 +161,6 @@ export function SharcUpgrade({
       <h2 className="text-lg font-semibold">{POSITIONING.upgradeTitle}</h2>
       <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{POSITIONING.upgradeBody}</p>
       <ConfiguredLeadActions placement={placement} plain={plain} />
-      <div className="mt-3">
-        <SharcProductLink placement={placement} />
-      </div>
     </section>
   );
 }
@@ -181,7 +178,7 @@ export function SharcPrompt({
 }) {
   return (
     <section
-      aria-label="Sharc follow-up"
+      aria-label="Talk with Sheena"
       className="no-print mb-6 rounded-lg border border-border bg-surface p-4"
     >
       <div className="flex items-start justify-between gap-4">

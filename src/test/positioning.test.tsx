@@ -95,15 +95,15 @@ describe("Upgrade analytics privacy", () => {
     const track = vi.fn();
     window.__lovableEvents = { track };
     render(<SharcUpgrade placement="overview" />);
-    const link = screen.getByRole("link", { name: "See Sharc →" });
+    const link = screen.getByRole("link", { name: "Book time with Sheena" });
     link.addEventListener("click", (event) => event.preventDefault());
     fireEvent.click(link);
-    expect(track.mock.calls).toEqual([["project.sharc_upgrade_clicked", { action: "overview" }]]);
+    expect(track.mock.calls).toEqual([["project.sharc_book_clicked", { placement: "overview" }]]);
   });
 
   it("works without optional analytics", () => {
     render(<SharcUpgrade placement="board_summary" />);
-    const link = screen.getByRole("link", { name: "See Sharc →" });
+    const link = screen.getByRole("link", { name: "Book time with Sheena" });
     link.addEventListener("click", (event) => event.preventDefault());
     expect(() => fireEvent.click(link)).not.toThrow();
   });

@@ -2,7 +2,7 @@
 
 ![test](https://github.com/sharcfin/baby-sharc/actions/workflows/test.yml/badge.svg)
 
-Turn 12 months of SaaS operating data into the ARR bridge, retention, unit economics, efficiency, and resource-mix metrics, each with a plain-language read. Live: https://babysharc.sharc.ai.
+Turn 12 months of SaaS operating data into the ARR bridge, retention, unit economics, efficiency, and resource-mix metrics, each with a plain-language read. Live: https://www.saascalc.sheenaweinberg.com.
 
 ![Overview](public/og-image.png)
 
@@ -14,13 +14,9 @@ Most SaaS dashboards measure revenue. This one also measures how revenue gets pr
 
 Growth, Retention, Unit economics, Efficiency and cash, Resource mix and AI, and a Board summary. Definitions: [docs/glossary.md](docs/glossary.md).
 
-## Run it on live data
+## Talk it through
 
-**Want this running on your live data?**
-
-This free version runs on numbers you enter or upload. Sharc connects the same metrics, benchmarks, and board summary directly to your accounting system, CRM, and reporting tools, keeps them current automatically, and sets it all up with your team.
-
-[See Sharc →](https://sharc.ai)
+Built by Sheena Weinberg, founder of Sharc. This is a personal project, not a Sharc product. [Book time with Sheena](https://cal.reevo.ai/schedule/sheena-sharc-ai/15-minute-intro-call) to talk about SaaS finance, AI operations, or a role.
 
 ## Point of view
 
@@ -31,7 +27,7 @@ This free version runs on numbers you enter or upload. Sharc connects the same m
 
 ## Privacy
 
-Runs entirely in the browser. Your numbers never leave your browser. Full policy: [babysharc.sharc.ai/privacy](https://babysharc.sharc.ai/privacy). Security reports: see [SECURITY.md](SECURITY.md).
+Runs entirely in the browser. Your numbers never leave your browser. Full policy: [www.saascalc.sheenaweinberg.com/privacy](https://www.saascalc.sheenaweinberg.com/privacy). Security reports: see [SECURITY.md](SECURITY.md).
 
 ## Built with
 

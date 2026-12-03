@@ -55,3 +55,5 @@ use the editor.
 - Device storage is limited to the saic: localStorage keys; add no cookies or other storage without revisiting BS-008. Why: strictly necessary storage needs no EU consent.
 - Fonts are self-hosted and no page loads third-party resources; security headers live in src/lib/security-headers.ts. Why: no visitor IP transfers and a same-origin CSP.
 - The policy text lives only in src/content/privacy-policy.md; SECURITY.md is its reporting section, checked by a test. Why: one source for published privacy claims.
+
+- The calculator is Sheena Weinberg's personal project: Sharc appears only as a credit, calls to action book time with Sheena, and no link points to sharc.ai. Why: owner decision on December 3, 2026.

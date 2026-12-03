@@ -48,19 +48,17 @@ Period: Jan 2026 to Dec 2026 · ARR stage: $5M–$20M. Prepared December 1, 2026
 
 _To be written by management._
 
-## Want this running on your live data?
+## Want to talk through your numbers?
 
-This free version runs on numbers you enter or upload. Sharc connects the same metrics, benchmarks, and board summary directly to your accounting system, CRM, and reporting tools, keeps them current automatically, and sets it all up with your team.
+Sheena Weinberg built this calculator. Book time to talk about SaaS finance, AI operations, or a role on your team.
 
-[Book a 15-min walkthrough](https://cal.reevo.ai/schedule/sheena-sharc-ai/15-minute-intro-call?utm_source=calculator&utm_medium=app&utm_campaign=v1&utm_content=board_export)
+[Book time with Sheena](https://cal.reevo.ai/schedule/sheena-sharc-ai/15-minute-intro-call?utm_source=calculator&utm_medium=app&utm_campaign=v1&utm_content=board_export)
 
-[Request more info](https://forms.reevo.ai/sharc-ai/contact-me?utm_source=calculator&utm_medium=app&utm_campaign=v1&utm_content=board_export)
-
-[See Sharc →](https://sharc.ai/?utm_source=calculator&utm_medium=app&utm_campaign=v1&utm_content=board_export)
+[Send Sheena a note](https://forms.reevo.ai/sharc-ai/contact-me?utm_source=calculator&utm_medium=app&utm_campaign=v1&utm_content=board_export)
 
 ---
 
-_Sheena's SaaS + AI Efficiency Calculator is a free preview of Sharc, the AI-native operating suite for finance and executive teams. Built by Sheena Weinberg._
+_Built by Sheena Weinberg, founder of Sharc._
 
 _Educational and benchmarking only, not financial or investment advice. Peer benchmarks pending._
 

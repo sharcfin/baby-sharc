@@ -1,7 +1,7 @@
 # Data and Security Policy
 
 **Sheena's SaaS + AI Efficiency Calculator**
-Version 1.2 · Effective [DATE] · Applies to babysharc.sharc.ai and the calculator's public source code.
+Version 1.3 · Effective [DATE] · Applies to www.saascalc.sheenaweinberg.com and the calculator's public source code.
 
 ## Summary
 
@@ -9,7 +9,7 @@ Your numbers never leave your browser. The calculator runs entirely on your devi
 
 ## Who is responsible
 
-The calculator is operated by [LEGAL ENTITY NAME] ("Sharc," "we"), [REGISTERED ADDRESS]. For privacy questions or requests, email security@sharc.ai.
+The calculator is operated by Sheena Weinberg ("we"), an individual based in Austin, Texas. For privacy questions or requests, email security@sharc.ai.
 
 ## What the calculator handles
 
@@ -32,19 +32,19 @@ The calculator itself sends three kinds of requests from your device. None of th
 | What | Sent to | Contains | Why |
 | --- | --- | --- | --- |
 | Page requests | Our hosting provider, Lovable | Standard web request data: the page requested, your IP address, browser type | To deliver the site and keep it secure |
-| Anonymous usage events | Lovable's built-in analytics | The pages visited, where you came from, your country, browser, operating system and device type, time on page, page speed, errors, clicks, calculator action names (for example, `csv_imported` or `summary_downloaded`) with whether you were viewing sample data or your own, and outbound Sharc action names with their placement. No cookies, nothing stored on your device, no IP address kept, no persistent identifier. | To understand which features are used |
+| Anonymous usage events | Lovable's built-in analytics | The pages visited, where you came from, your country, browser, operating system and device type, time on page, page speed, errors, clicks, calculator action names (for example, `csv_imported` or `summary_downloaded`) with whether you were viewing sample data or your own, and outbound booking and note action names with their placement. No cookies, nothing stored on your device, no IP address kept, no persistent identifier. | To understand which features are used |
 | Error reports | Lovable's error reporting | The error message, technical stack trace, and page path | To find and fix bugs |
 
 If your browser sends a Global Privacy Control signal, the calculator sends no usage events. Lovable collects analytics data for us; [Lovable's privacy policy](https://lovable.dev/privacy) explains how it handles it.
 
 If you choose to book a call or request information, you leave the calculator and enter your details on Reevo's booking page or information request form, which process them under their own privacy policies. The calculator never shares your figures with these tools. These optional pages receive only the details you choose to enter there and fixed campaign parameters that identify the link placement; the calculator never pre-fills them with your inputs.
 
-Fonts and all other site files are served from our own domain. Links to Sharc (sharc.ai), its booking page and info-request form, and GitHub take you to those sites, which have their own policies.
+Fonts and all other site files are served from our own domain. Links to the booking page, the contact form, and GitHub take you to those sites, which have their own policies.
 
 ## What we never do
 
 - Send your figures, company name, or files to any server.
-- Require an account, email address, or login to use the calculator. Booking and info requests are optional and happen on separate Sharc pages.
+- Require an account, email address, or login to use the calculator. Booking and info requests are optional and happen on separate pages.
 - Use advertising trackers, sell data, or share it with data brokers.
 - Send your data to an AI model. Every calculation, read, and board summary is produced by fixed rules running in your browser.
 - Combine usage events with any other information to identify you.
@@ -97,7 +97,7 @@ Depending on where you live, you may have the right to access, correct, delete, 
 | --- | --- | --- |
 | [Lovable](https://lovable.dev) | Hosting, cookie-free usage analytics, error reporting | Page requests, anonymous action events, error messages |
 | [GitHub](https://github.com) | Public source code hosting | Nothing from the calculator; only visitors who open the repository |
-| [Reevo](https://reevo.ai) | Sharc walkthrough booking and information requests, used only if you choose to book or request | Only the details you enter on its separate booking page or form; nothing from the calculator |
+| [Reevo](https://reevo.ai) | Booking time with Sheena and contact requests, used only if you choose to book or request | Only the details you enter on its separate booking page or form; nothing from the calculator |
 
 ## Reporting a security issue
 
@@ -111,4 +111,4 @@ We will update this policy whenever the calculator's data handling changes, reco
 
 Questions about this policy or your data: **security@sharc.ai**.
 
-*This policy describes the free calculator only. Sharc's paid services, which connect to company systems, are covered by their own agreements.*
+*This policy describes the free calculator only. It is a personal project of Sheena Weinberg and is not a Sharc product.*
