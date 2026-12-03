@@ -35,5 +35,6 @@
 - [x] BS-008 code items: self-hosted Inter, GPC check, sidebar removed, error-report test, security headers, SECURITY.md, /privacy page, decisions 22 to 24
 - [x] BS-008: Final policy v1.1 published at /privacy from src/content/privacy-policy.md; SECURITY.md matches its reporting section
 - [ ] BS-008: Fill the policy brackets: effective date, legal entity name, registered address, hosting log and error report retention, DPA transfer safeguard (waits on Sheena and the Lovable DPA); publish only after they are filled
-- [ ] BS-008: GitHub secret scanning, push protection and Dependabot; security@sharc.ai alias test; attorney review and EU representative question (owner actions)
+- [x] BS-008: GitHub secret scanning and push protection enabled (confirmed by Sheena on December 3, 2026)
+- [ ] BS-008: Dependabot; security@sharc.ai alias test; attorney review and EU representative question (owner actions)
 - [ ] BS-008: Switch the content security policy from report-only to enforced once the live site shows no violations
