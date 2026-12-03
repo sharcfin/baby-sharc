@@ -7,6 +7,7 @@ import { Route as SummaryRoute } from "@/routes/board-summary";
 import { routeTree } from "@/routeTree.gen";
 import { AppStateProvider } from "@/state/app-state";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { GITHUB_URL } from "@/lib/links";
 
 const track = vi.fn(() => null);
 const writeText = vi.fn();
@@ -103,25 +104,24 @@ describe("Landing page GitHub link", () => {
     });
     await router.load();
     render(<RouterProvider router={router} />);
-    fireEvent.click(screen.getByRole("link", { name: /Open it on GitHub/i }));
+    fireEvent.click(screen.getByRole("link", { name: /View code on GitHub/i }));
 
     expect(track.mock.calls).toEqual([
       ["project.external_link_clicked", { action: "github_opened" }],
     ]);
   });
 
-  it("states that GitHub access is for transparency and reuse requires approval", async () => {
+  it("opens the source repository in a separate tab without sharing a referrer", async () => {
     const router = createRouter({
       routeTree,
       history: createMemoryHistory({ initialEntries: ["/"] }),
       context: { queryClient: new QueryClient() },
     });
     await router.load();
-    const { container } = render(<RouterProvider router={router} />);
-    const text = container.textContent ?? "";
-
-    expect(text).toContain("for transparency");
-    expect(text).toContain("Using its contents requires approval");
-    expect(text).not.toContain("open for review and direct use");
+    render(<RouterProvider router={router} />);
+    const link = screen.getByRole("link", { name: /View code on GitHub/i });
+    expect(link.getAttribute("href")).toBe(GITHUB_URL);
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toBe("noreferrer");
   });
 });

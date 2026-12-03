@@ -1,62 +1,61 @@
 import { QueryClient } from "@tanstack/react-query";
-import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
+import {
+  createMemoryHistory,
+  createRouter,
+  isRedirect,
+  RouterProvider,
+} from "@tanstack/react-router";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-
-import { BUILD_STORY } from "@/lib/build-story";
+import { Route as LegacyRoute } from "@/routes/how-i-built-it";
 import { routeTree } from "@/routeTree.gen";
 
 afterEach(() => cleanup());
 
-const storyText = () => BUILD_STORY.map((step) => `${step.prompt} ${step.result}`).join("\n");
-
-async function renderStoryPage() {
-  const router = createRouter({
-    routeTree,
-    history: createMemoryHistory({ initialEntries: ["/how-i-built-it"] }),
-    context: { queryClient: new QueryClient() },
+describe("Build method navigation", () => {
+  it("permanently redirects the old story address to the teaching method", async () => {
+    const router = createRouter({
+      routeTree,
+      history: createMemoryHistory({ initialEntries: ["/how-i-built-it"] }),
+      context: { queryClient: new QueryClient() },
+    });
+    await router.load();
+    expect(router.state.location.pathname).toBe("/how-it-was-built");
+    expect(LegacyRoute.options.staticData?.sitemap).toBe(false);
   });
-  await router.load();
-  render(<RouterProvider router={router} />);
-}
 
-describe("Build story content", () => {
-  it("lists a bounded set of milestone prompts, each with its result", () => {
-    expect(BUILD_STORY.length).toBeGreaterThanOrEqual(15);
-    expect(BUILD_STORY.length).toBeLessThanOrEqual(25);
-    for (const step of BUILD_STORY) {
-      expect(step.prompt.trim().length).toBeGreaterThan(0);
-      expect(step.result.trim().length).toBeGreaterThan(0);
-      expect(step.date).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}$/);
-      expect(step.time).toMatch(/^\d{1,2}:\d{2} (am|pm)$/);
+  it("uses HTTP 301 rather than a temporary redirect", () => {
+    const beforeLoad = LegacyRoute.options.beforeLoad;
+    if (!beforeLoad) throw new Error("Missing legacy redirect");
+    // The redirect has no dependency on loader context or company data.
+    const call = beforeLoad as () => unknown;
+    try {
+      call();
+      throw new Error("Expected a redirect");
+    } catch (error) {
+      expect(isRedirect(error)).toBe(true);
+      if (!isRedirect(error)) throw error;
+      expect(error.status).toBe(301);
+      expect(error.options.to).toBe("/how-it-was-built");
     }
   });
 
-  it("keeps personal addresses, placeholders and em dashes out of the published prompts", () => {
-    const text = storyText();
-    expect(text).not.toContain("@");
-    expect(text).not.toMatch(/\[[A-Z][A-Z ]*\]/);
-    expect(text).not.toContain("\u2014");
-  });
-});
-
-describe("Build story page", () => {
-  it("renders every prompt and its result", async () => {
-    await renderStoryPage();
-
-    expect(screen.getByRole("heading", { name: "How I built this" })).toBeTruthy();
-    expect(screen.getAllByRole("listitem")).toHaveLength(BUILD_STORY.length);
-    for (const step of BUILD_STORY) {
-      expect(screen.getByText(step.prompt)).toBeTruthy();
-      expect(screen.getByText(step.result)).toBeTruthy();
-    }
-  });
-
-  it("is reachable from the header and the footer on every screen", async () => {
-    await renderStoryPage();
-    const header = screen.getByRole("banner");
-    const footer = screen.getByRole("contentinfo");
-    expect(within(header).getByRole("link", { name: "How I built this" })).toBeTruthy();
-    expect(within(footer).getByRole("link", { name: "How I built this" })).toBeTruthy();
+  it("links to the new address from both the header and the footer", async () => {
+    const router = createRouter({
+      routeTree,
+      history: createMemoryHistory({ initialEntries: ["/how-it-was-built"] }),
+      context: { queryClient: new QueryClient() },
+    });
+    await router.load();
+    render(<RouterProvider router={router} />);
+    const header = screen.getAllByRole("banner")[0];
+    const footer = screen.getAllByRole("contentinfo").at(-1);
+    if (!header || !footer) throw new Error("Missing site navigation");
+    expect(
+      within(header).getByRole("link", { name: "How it was built" }).getAttribute("href"),
+    ).toBe("/how-it-was-built");
+    expect(
+      within(footer).getByRole("link", { name: "How it was built" }).getAttribute("href"),
+    ).toBe("/how-it-was-built");
   });
 });

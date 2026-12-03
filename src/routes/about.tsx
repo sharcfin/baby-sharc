@@ -113,10 +113,10 @@ function About() {
             Inputs
           </Link>
           <Link
-            to="/how-i-built-it"
+            to="/how-it-was-built"
             className="inline-flex items-center rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:border-primary"
           >
-            How I built this
+            How it was built
           </Link>
         </p>
       </Section>

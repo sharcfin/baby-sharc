@@ -77,8 +77,8 @@ function Landing() {
           Explore how this was built
         </h2>
         <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          Read the code on GitHub, or follow the prompts and decisions that shaped the calculator
-          in the build story. Shared for transparency and learning.
+          Read the code on GitHub, or explore the six-stage method behind the calculator, with
+          example prompts, review checks and lessons learned. Shared for transparency and learning.
         </p>
         <div className="mt-4 flex flex-col items-start gap-3 sm:flex-row">
           <Button asChild variant="outline" className="h-11 px-4 shadow-none">
@@ -98,9 +98,9 @@ function Landing() {
             </a>
           </Button>
           <Button asChild variant="outline" className="h-11 px-4 shadow-none">
-            <Link to="/how-i-built-it">
+            <Link to="/how-it-was-built">
               <BookOpen aria-hidden="true" />
-              Read how I built this
+              Read how it was built
               <ArrowRight aria-hidden="true" />
             </Link>
           </Button>

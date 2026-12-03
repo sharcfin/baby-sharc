@@ -27,7 +27,7 @@ export const NAV = [
 ] as const;
 
 /** Pages that explain the tool rather than measure a company. */
-const MARKETING_PATHS = new Set<string>(["/", "/about", "/how-i-built-it"]);
+const MARKETING_PATHS = new Set<string>(["/", "/about", "/how-it-was-built", "/how-i-built-it"]);
 
 /** Uploaded shark brand mark. */
 export function SharkMark({ size = 32 }: { size?: number }) {
@@ -68,6 +68,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const isMarketing = MARKETING_PATHS.has(pathname);
   const isLanding = pathname === "/";
+  const isBuildMethod = pathname === "/how-it-was-built";
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -79,24 +80,33 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <header className="no-print sticky top-0 z-30 border-b border-border bg-background">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 md:px-6">
-          <Link to="/" aria-label={APP_NAME} className="flex min-w-0 items-center gap-2">
-            <SharkMark />
-            <span className="min-w-0 max-w-64">
-              <span className="block text-sm font-semibold">Sheena's</span>
-              <span className="block text-xs leading-snug text-muted-foreground">
-                SaaS + AI Efficiency Calculator
-              </span>
-            </span>
+          <Link
+            to="/"
+            aria-label={isBuildMethod ? "Calculator home" : APP_NAME}
+            className="flex min-w-0 items-center gap-2"
+          >
+            {isBuildMethod ? (
+              <span className="text-sm font-semibold">Calculator</span>
+            ) : (
+              <>
+                <SharkMark />
+                <span className="min-w-0 max-w-64">
+                  <span className="block text-sm font-semibold">Sheena's</span>
+                  <span className="block text-xs leading-snug text-muted-foreground">
+                    SaaS + AI Efficiency Calculator
+                  </span>
+                </span>
+              </>
+            )}
           </Link>
           <div className="ml-auto flex flex-wrap items-center gap-2">
             {isLanding ? null : isMarketing ? (
-              <Link
-                to="/overview"
-                className="inline-flex items-center gap-1 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-              >
-                Open calculator
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <Button asChild className="shadow-none">
+                <Link to="/overview">
+                  Open calculator
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
             ) : (
               <>
                 <span
@@ -151,10 +161,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             )}
             {isMarketing ? (
               <Link
-                to="/how-i-built-it"
+                to="/how-it-was-built"
                 className="text-sm text-muted-foreground hover:text-foreground"
               >
-                How I built this
+                How it was built
               </Link>
             ) : null}
             <Button
@@ -218,9 +228,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             {children}
           </main>
           <footer className="no-print border-t border-border px-4 py-4 text-xs text-muted-foreground md:px-8">
-            <p className="mb-1">{POSITIONING.footer}</p>
+            {!isBuildMethod ? <p className="mb-1">{POSITIONING.footer}</p> : null}
             <p className="mb-1">{POSITIONING.usOnly}</p>
-            {!isLanding ? <p>{benchmarkDisclaimer(SHOW_BENCHMARKS)}</p> : null}
+            {!isLanding && !isBuildMethod ? <p>{benchmarkDisclaimer(SHOW_BENCHMARKS)}</p> : null}
             <p className="mt-1 flex flex-wrap items-center gap-2">
               <Link
                 to="/privacy"
@@ -230,10 +240,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Link>
               <span aria-hidden="true">·</span>
               <Link
-                to="/how-i-built-it"
+                to="/how-it-was-built"
                 className="underline decoration-border underline-offset-4 hover:text-foreground"
               >
-                How I built this
+                How it was built
               </Link>
             </p>
           </footer>

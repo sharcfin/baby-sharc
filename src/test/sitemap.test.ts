@@ -18,7 +18,7 @@ describe("Public sitemap", () => {
       "/efficiency",
       "/glossary",
       "/growth",
-      "/how-i-built-it",
+      "/how-it-was-built",
       "/inputs",
       "/overview",
       "/privacy",

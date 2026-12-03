@@ -4,6 +4,7 @@ Semantic versioning. Any formula change is a major version with a note on what c
 
 ## 1.0.0 (unreleased)
 
+- BS-014: replaced the dated prompt log with the supplied six-stage teaching method at /how-it-was-built, including principles, example prompts, stage checks, change requests and review lessons. Neutral, image-free page with a desktop review table and phone cards. The old /how-i-built-it address redirects 301; header, homepage, About and sitemap use the new address.
 - Build story discovery: the story page is now linked from the page header on every marketing page and named in a line under the GitHub note on the landing page, in addition to the footer and About links. A test checks the header and footer links separately.
 - Build story: a public /how-i-built-it page lists 20 entries adapted from the project chat, each with what it produced. Prompts are lightly edited for length and clarity, related requests are combined, and personal contact details and private notes are excluded. The page labels them as edited rather than verbatim quotes. Linked from every footer and the About page, and opted into the sitemap.
 - Addresses: the crawler rules now name the sitemap on www.saascalc.sheenaweinberg.com instead of the retired babysharc address, and the sitemap route shares the page metadata's site address constant (decision 30). calc.sharc.ai, www.calc.sharc.ai and saascalc.sheenaweinberg.com were confirmed to redirect 301 to the primary address.

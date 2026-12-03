@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] BS-014: Replace the dated prompt log with the supplied six-stage teaching method at /how-it-was-built, redirect the old address with HTTP 301, and update navigation and sitemap (186 tests pass; 375px, 768px and 1280px verified in both themes; ready to publish)
+
 - [x] Clean up the in-app build story prompts for length and clarity, remove private details, and label combined or edited requests accurately
 
 - [x] Publish the build story: a public /how-i-built-it page listing the 20 milestone prompts with what each produced, linked from the footer and About (186 tests pass; preview verified)
