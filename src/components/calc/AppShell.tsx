@@ -47,10 +47,12 @@ export function SharkMark({ size = 32 }: { size?: number }) {
 export function CompanyName({ className = "" }: { className?: string }) {
   const { dataset } = useAppState();
   return (
-    <p className={`flex min-w-0 items-center gap-2 ${className}`}>
-      <span className="text-xs uppercase tracking-[0.02em] text-muted-foreground">Company</span>
+    <p className={`flex min-w-0 max-w-full items-center gap-2 ${className}`}>
+      <span className="shrink-0 text-xs uppercase tracking-[0.02em] text-muted-foreground">
+        Company
+      </span>
       <span
-        className="max-w-56 truncate rounded-md border border-border bg-surface px-2 py-0.5 text-sm font-semibold"
+        className="min-w-0 max-w-56 truncate rounded-md border border-border bg-surface px-2 py-0.5 text-sm font-semibold"
         title={dataset.companyName}
       >
         {dataset.companyName}
@@ -60,7 +62,7 @@ export function CompanyName({ className = "" }: { className?: string }) {
 }
 
 const selectCls =
-  "h-8 rounded-md border border-border bg-background px-2 text-sm text-foreground tabular";
+  "h-9 min-w-0 w-full rounded-md border border-border bg-background px-2 text-sm text-foreground tabular sm:w-auto";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { dataset, isSample, endIndex, setEndIndex, stage, setStage, theme, toggleTheme } =
@@ -79,7 +81,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <header className="no-print sticky top-0 z-30 border-b border-border bg-background">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 md:px-6">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-3 lg:flex lg:flex-wrap lg:px-6 lg:py-2">
           <Link
             to="/"
             aria-label={isBuildMethod ? "Calculator home" : APP_NAME}
@@ -99,7 +101,17 @@ export function AppShell({ children }: { children: ReactNode }) {
               </>
             )}
           </Link>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="h-9 w-9 shrink-0 lg:order-3"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </Button>
+          <div className="col-span-2 grid min-w-0 grid-cols-1 items-end gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3 lg:order-2 lg:ml-auto">
             {isLanding ? null : isMarketing ? (
               <Button asChild className="shadow-none">
                 <Link to="/overview">
@@ -110,12 +122,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             ) : (
               <>
                 <span
-                  className="max-w-40 truncate text-sm font-semibold"
+                  className="min-w-0 truncate text-sm font-semibold sm:max-w-40"
                   title={dataset.companyName}
                 >
                   {dataset.companyName}
                 </span>
-                <label className="flex items-center gap-1 text-xs text-muted-foreground">
+                <label className="flex min-w-0 flex-col gap-1 text-xs text-muted-foreground sm:flex-row sm:items-center">
                   Period
                   <select
                     aria-label="Period end month"
@@ -136,7 +148,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     ))}
                   </select>
                 </label>
-                <label className="flex items-center gap-1 text-xs text-muted-foreground">
+                <label className="flex min-w-0 flex-col gap-1 text-xs text-muted-foreground sm:flex-row sm:items-center">
                   ARR stage
                   <select
                     aria-label="ARR stage"
@@ -167,22 +179,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                 How it was built
               </Link>
             ) : null}
-            <Button
-              variant="ghost"
-              size="icon"
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="h-8 w-8"
-            >
-              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </Button>
           </div>
         </div>
         {!isMarketing ? (
           <nav
             aria-label="Screens"
-            className="flex gap-1 overflow-x-auto border-t border-border px-2 py-1 md:hidden"
+            className="flex min-w-0 gap-1 overflow-x-auto border-t border-border px-2 py-1 lg:hidden"
           >
             {NAV.map((n) => (
               <Link
@@ -202,7 +204,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {!isMarketing ? (
           <nav
             aria-label="Screens"
-            className="no-print hidden w-56 shrink-0 border-r border-border bg-surface md:block"
+            className="no-print hidden w-48 shrink-0 border-r border-border bg-surface lg:block xl:w-56"
           >
             <ul className="sticky top-14 flex flex-col gap-1 p-3">
               {NAV.map((n) => (
@@ -224,7 +226,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           </nav>
         ) : null}
         <div className="flex min-w-0 flex-1 flex-col">
-          <main id="main" className="print-area mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">
+          <main
+            id="main"
+            className="print-area mx-auto min-w-0 w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 xl:px-8"
+          >
             {children}
           </main>
           <footer className="no-print border-t border-border px-4 py-4 text-xs text-muted-foreground md:px-8">
@@ -256,8 +261,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 export function PageHeader({ title, intro }: { title: string; intro?: string }) {
   return (
     <div className="mb-6">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+      <div className="grid min-w-0 grid-cols-1 items-center gap-x-4 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <h1 className="min-w-0 text-2xl font-semibold leading-tight">{title}</h1>
         <CompanyName />
       </div>
       {intro ? <p className="mt-1 max-w-2xl text-muted-foreground">{intro}</p> : null}

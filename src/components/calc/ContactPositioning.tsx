@@ -23,8 +23,8 @@ export function OverviewIntro() {
 
   return (
     <section aria-labelledby="overview-positioning" className="mb-6 border-b border-border pb-6">
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-        <h1 id="overview-positioning" className="text-2xl font-semibold">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3">
+        <h1 id="overview-positioning" className="min-w-0 text-2xl font-semibold leading-tight">
           {POSITIONING.headline}
         </h1>
         <Button
@@ -41,7 +41,7 @@ export function OverviewIntro() {
         >
           {expanded ? "Less" : "More"}
         </Button>
-        <CompanyName className="ml-auto" />
+        <CompanyName className="col-span-2" />
       </div>
       <div
         id="overview-positioning-details"
@@ -181,8 +181,8 @@ export function ContactPrompt({
       aria-label="Talk with Sheena"
       className="no-print mb-6 rounded-lg border border-border bg-surface p-4"
     >
-      <div className="flex items-start justify-between gap-4">
-        <p className="text-sm font-medium">{CONTACT_PROMPT_COPY[kind]}</p>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+        <p className="min-w-0 text-sm font-medium">{CONTACT_PROMPT_COPY[kind]}</p>
         <Button type="button" variant="ghost" size="sm" onClick={onDismiss}>
           Dismiss
         </Button>

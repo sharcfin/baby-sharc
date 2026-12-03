@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Dashboard sizing: tidy shared header controls, tile widths, chart fit, and tablet navigation without changing calculations (186 tests pass; all eight dashboards verified at 320px, 375px, 768px, 1125px and 1440px)
+
 - [x] BS-014: Replace the dated prompt log with the supplied six-stage teaching method at /how-it-was-built, redirect the old address with HTTP 301, and update navigation and sitemap (186 tests pass; 375px, 768px and 1280px verified in both themes; ready to publish)
 
 - [x] Clean up the in-app build story prompts for length and clarity, remove private details, and label combined or edited requests accurately

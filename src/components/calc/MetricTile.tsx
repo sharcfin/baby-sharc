@@ -89,11 +89,11 @@ export function MetricTile({
   const note = tile.result.note ?? extraNote;
   return (
     <article
-      className="flex flex-col rounded-lg border border-border bg-surface p-4"
+      className="flex min-w-0 flex-col rounded-lg border border-border bg-surface p-4"
       aria-label={def.label}
     >
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="text-[13px] font-medium uppercase tracking-[0.02em] text-muted-foreground">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
+        <h3 className="min-w-0 text-[13px] font-medium uppercase text-muted-foreground">
           {def.label}
         </h3>
         <Tooltip>
@@ -115,7 +115,7 @@ export function MetricTile({
           </TooltipContent>
         </Tooltip>
       </div>
-      <div className="mt-1 flex items-baseline gap-2">
+      <div className="mt-2 flex min-w-0 flex-col items-start gap-1">
         {nm ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -123,7 +123,7 @@ export function MetricTile({
                 type="button"
                 variant="link"
                 className={cn(
-                  "h-auto whitespace-normal p-0 text-left text-foreground underline decoration-dotted underline-offset-4",
+                  "h-auto max-w-full whitespace-normal break-words p-0 text-left text-foreground underline decoration-dotted underline-offset-4",
                   tile.result.display
                     ? "text-xl font-semibold leading-tight"
                     : "tabular text-[28px] font-semibold leading-tight",
@@ -137,14 +137,16 @@ export function MetricTile({
             </TooltipContent>
           </Tooltip>
         ) : (
-          <span className="tabular text-[28px] font-semibold leading-tight">{tile.value}</span>
+          <span className="tabular max-w-full break-words text-[28px] font-semibold leading-tight">
+            {tile.value}
+          </span>
         )}
         {note && !nm ? <span className="text-xs text-muted-foreground">{note}</span> : null}
       </div>
       {tile.band && tile.position && tile.result.value !== null ? (
         <BenchmarkBand band={tile.band} value={tile.result.value} position={tile.position} />
       ) : null}
-      <p className="mt-3 flex-1 text-sm leading-snug">{tile.read}</p>
+      <p className="mt-3 flex-1 break-words text-sm leading-relaxed">{tile.read}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         {def.framework ? (
           <Link
@@ -175,7 +177,7 @@ export function MetricTile({
 }
 
 export function TileGrid({ children }: { children: React.ReactNode }) {
-  return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{children}</div>;
+  return <div className="metric-grid">{children}</div>;
 }
 
 export function ChartPanel({
@@ -188,11 +190,13 @@ export function ChartPanel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-lg border border-border bg-surface p-4" aria-label={title}>
+    <section className="min-w-0 rounded-lg border border-border bg-surface p-4" aria-label={title}>
       <h2 className="text-[13px] font-medium uppercase tracking-[0.02em] text-muted-foreground">
         {title}
       </h2>
-      <div className="mt-3 h-72">{children}</div>
+      <div className="mt-3 overflow-x-auto" tabIndex={0} role="group" aria-label={`${title} chart`}>
+        <div className="h-64 min-w-[32rem] sm:h-72">{children}</div>
+      </div>
       <p className="mt-3 text-sm text-muted-foreground">{summary}</p>
     </section>
   );

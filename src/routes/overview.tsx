@@ -52,7 +52,7 @@ function Overview() {
           </Link>
         </div>
       ) : null}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="min-w-0">
           <TileGrid>
             {HEADLINE.map((id) => (
@@ -63,7 +63,7 @@ function Overview() {
         </div>
         <aside
           aria-labelledby="opps"
-          className="rounded-lg border border-border bg-surface p-4 lg:self-start"
+          className="min-w-0 rounded-lg border border-border bg-surface p-4 xl:self-start"
         >
           <h2 id="opps" className="text-base font-semibold">
             Top efficiency opportunities

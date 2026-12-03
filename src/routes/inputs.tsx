@@ -200,10 +200,10 @@ function Inputs() {
         intro="Monthly, in USD. Enter 13 months so the first quarter has prior-period S&M. Losses are positive numbers. Everything stays in this browser."
       />
       <div className="mb-4 flex flex-wrap items-end gap-3">
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex min-w-0 w-full flex-col gap-1 text-sm sm:w-auto">
           <span className="text-muted-foreground">Company name</span>
           <input
-            className="h-9 w-56 rounded-md border border-border bg-background px-3"
+            className="h-9 min-w-0 w-full rounded-md border border-border bg-background px-3 sm:w-56"
             value={dataset.companyName}
             onChange={(e) => setCompanyName(e.target.value)}
           />

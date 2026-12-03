@@ -114,7 +114,7 @@ function BoardSummaryPage() {
           />
         ) : null}
       </div>
-      <article className="max-w-3xl rounded-lg border border-border bg-background p-6 print:border-0 print:p-0">
+      <article className="min-w-0 max-w-3xl break-words rounded-lg border border-border bg-background p-4 sm:p-6 print:border-0 print:p-0">
         <h1 className="text-2xl font-semibold text-primary">{summary.title}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{summary.subtitle}</p>
         {summary.sections.map((s) => (
