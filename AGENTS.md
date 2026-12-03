@@ -54,3 +54,4 @@ use the editor.
 - CSV import rejects files that would yield wrong numbers (missing required columns, duplicate months, blank required cells); only optional columns default to 0, with a note. Why: a confident wrong number costs more than an error message.
 - Device storage is limited to the saic: localStorage keys; add no cookies or other storage without revisiting BS-008. Why: strictly necessary storage needs no EU consent.
 - Fonts are self-hosted and no page loads third-party resources; security headers live in src/lib/security-headers.ts. Why: no visitor IP transfers and a same-origin CSP.
+- The policy text lives only in src/content/privacy-policy.md; SECURITY.md is its reporting section, checked by a test. Why: one source for published privacy claims.

@@ -1,7 +1,5 @@
-# Security policy
+# Security Policy
 
 ## Reporting a security issue
 
-Email security@sharc.ai with steps to reproduce. Please don't test against other people's data or disrupt the site. We aim to reply within 5 business days.
-
-This text is a draft until the final privacy policy's reporting section is supplied.
+If you find a vulnerability, email **security@sharc.ai** with a description and steps to reproduce. Please do not open a public GitHub issue for security problems. We acknowledge reports within 3 business days and share what we found and fixed.
