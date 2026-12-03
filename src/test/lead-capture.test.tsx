@@ -97,7 +97,7 @@ describe("BS-009 Sharc lead capture", () => {
     render(
       <SharcLeadActions placement="post_import" bookingUrl={urls.booking} infoUrl={urls.info} />,
     );
-    const book = screen.getByRole("link", { name: "Book a 20-min walkthrough" });
+    const book = screen.getByRole("link", { name: "Book a 15-min walkthrough" });
     const info = screen.getByRole("link", { name: "Request more info" });
     expect(book).toHaveAttribute("target", "_blank");
     expect(info).toHaveAttribute("target", "_blank");
@@ -115,7 +115,7 @@ describe("BS-009 Sharc lead capture", () => {
 
   it("puts both actions and See Sharc in upgrade blocks and Markdown exports", () => {
     render(<SharcUpgrade placement="overview" />);
-    expect(screen.getByRole("link", { name: "Book a 20-min walkthrough" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Book a 15-min walkthrough" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Request more info" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "See Sharc →" })).toHaveAttribute(
       "href",
@@ -123,7 +123,7 @@ describe("BS-009 Sharc lead capture", () => {
     );
     const markdown = sharcUpgradeMarkdown(urls.booking, urls.info);
     expect(markdown).toContain(
-      `[Book a 20-min walkthrough](${sharcUrl(urls.booking, "board_export")})`,
+      `[Book a 15-min walkthrough](${sharcUrl(urls.booking, "board_export")})`,
     );
     expect(markdown).toContain(`[Request more info](${sharcUrl(urls.info, "board_export")})`);
     expect(markdown).toContain(`[See Sharc →](${sharcUrl("https://sharc.ai", "board_export")})`);
@@ -238,7 +238,7 @@ describe("BS-009 Sharc lead capture", () => {
   it("sends neither lead event when Global Privacy Control is on", () => {
     Object.defineProperty(navigator, "globalPrivacyControl", { value: true, configurable: true });
     render(<SharcLeadActions placement="overview" bookingUrl={urls.booking} infoUrl={urls.info} />);
-    const book = screen.getByRole("link", { name: "Book a 20-min walkthrough" });
+    const book = screen.getByRole("link", { name: "Book a 15-min walkthrough" });
     const info = screen.getByRole("link", { name: "Request more info" });
     preventNavigation(book);
     preventNavigation(info);

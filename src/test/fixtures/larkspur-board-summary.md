@@ -52,6 +52,10 @@ _To be written by management._
 
 This free version runs on numbers you enter or upload. Sharc connects the same metrics, benchmarks, and board summary directly to your accounting system, CRM, and reporting tools, keeps them current automatically, and sets it all up with your team.
 
+[Book a 15-min walkthrough](https://cal.reevo.ai/schedule/sheena-sharc-ai/15-minute-intro-call?utm_source=calculator&utm_medium=app&utm_campaign=v1&utm_content=board_export)
+
+[Request more info](https://forms.reevo.ai/sharc-ai/contact-me?utm_source=calculator&utm_medium=app&utm_campaign=v1&utm_content=board_export)
+
 [See Sharc →](https://sharc.ai/?utm_source=calculator&utm_medium=app&utm_campaign=v1&utm_content=board_export)
 
 ---

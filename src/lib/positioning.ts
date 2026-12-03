@@ -6,7 +6,7 @@ export const SHARC_URL = "https://sharc.ai";
 // Supplied by the owner after the external Sharc booking page and info form are live.
 export const SHARC_BOOKING_URL: string | null =
   "https://cal.reevo.ai/schedule/sheena-sharc-ai/15-minute-intro-call";
-export const SHARC_INFO_URL: string | null = null;
+export const SHARC_INFO_URL: string | null = "https://forms.reevo.ai/sharc-ai/contact-me";
 export const SHARC_LEAD_CAPTURE_READY = Boolean(SHARC_BOOKING_URL && SHARC_INFO_URL);
 
 export const POSITIONING = {
@@ -17,7 +17,7 @@ export const POSITIONING = {
   upgradeTitle: "Want this running on your live data?",
   upgradeBody:
     "This free version runs on numbers you enter or upload. Sharc connects the same metrics, benchmarks, and board summary directly to your accounting system, CRM, and reporting tools, keeps them current automatically, and sets it all up with your team.",
-  bookCta: "Book a 20-min walkthrough",
+  bookCta: "Book a 15-min walkthrough",
   infoCta: "Request more info",
   cta: "See Sharc →",
   footer: `${APP_NAME} is a free preview of Sharc, the AI-native operating suite for finance and executive teams. Built by Sheena Weinberg.`,

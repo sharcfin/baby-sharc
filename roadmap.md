@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] BS-009: Add off-app Sharc booking and info links, UTM attribution, contextual prompts, analytics, policy and decision log (Reevo booking URL supplied; waiting on the live info-form URL and provider, lead owner, full-time-role response plan, and booking duration decision)
+- [ ] BS-009: Add off-app Sharc booking and info links, UTM attribution, contextual prompts, analytics, policy and decision log (booking and info URLs supplied and verified live; button says 15 minutes to match the booking page; Sheena responds within one business day and stays the responder if she takes a full-time role)
 - [x] Landing page: state that GitHub access is for transparency and that using the contents requires approval
 - [x] Show the selected or uploaded company name on every calculator screen, including Overview
 - [x] License: MIT replaced by source-available, all rights reserved, reuse by written approval (decision 18)

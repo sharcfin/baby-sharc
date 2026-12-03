@@ -6,6 +6,7 @@ import {
   OVERVIEW_INTRO_KEY,
   saveOverviewPreference,
   SHARC_BOOKING_URL,
+  SHARC_INFO_URL,
   sharcUrl,
 } from "@/lib/positioning";
 import { AppStateProvider } from "@/state/app-state";
@@ -79,12 +80,22 @@ describe("Booking destination", () => {
   });
 });
 
+describe("Info request destination", () => {
+  it("uses the supplied Reevo form with fixed placement attribution", () => {
+    expect(SHARC_INFO_URL).toBe("https://forms.reevo.ai/sharc-ai/contact-me");
+    if (!SHARC_INFO_URL) throw new Error("Info URL is not configured");
+    const linked = new URL(sharcUrl(SHARC_INFO_URL, "board_summary"));
+    expect(linked.searchParams.get("utm_content")).toBe("board_summary");
+    expect(linked.searchParams.get("utm_medium")).toBe("app");
+  });
+});
+
 describe("Upgrade analytics privacy", () => {
   it("sends only the approved placement enum", () => {
     const track = vi.fn();
     window.__lovableEvents = { track };
     render(<SharcUpgrade placement="overview" />);
-    const link = screen.getByRole("link");
+    const link = screen.getByRole("link", { name: "See Sharc →" });
     link.addEventListener("click", (event) => event.preventDefault());
     fireEvent.click(link);
     expect(track.mock.calls).toEqual([["project.sharc_upgrade_clicked", { action: "overview" }]]);
@@ -92,7 +103,7 @@ describe("Upgrade analytics privacy", () => {
 
   it("works without optional analytics", () => {
     render(<SharcUpgrade placement="board_summary" />);
-    const link = screen.getByRole("link");
+    const link = screen.getByRole("link", { name: "See Sharc →" });
     link.addEventListener("click", (event) => event.preventDefault());
     expect(() => fireEvent.click(link)).not.toThrow();
   });

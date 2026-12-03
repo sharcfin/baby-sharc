@@ -37,7 +37,7 @@ The calculator itself sends three kinds of requests from your device. None of th
 
 If your browser sends a Global Privacy Control signal, the calculator sends no usage events. Lovable collects analytics data for us; [Lovable's privacy policy](https://lovable.dev/privacy) explains how it handles it.
 
-If you choose to book a call or request information, you leave the calculator and enter your details on Reevo's booking page or Sharc's info-request form, which process them under their own privacy policies. The calculator never shares your figures with these tools. These optional pages receive only the details you choose to enter there and fixed campaign parameters that identify the link placement; the calculator never pre-fills them with your inputs.
+If you choose to book a call or request information, you leave the calculator and enter your details on Reevo's booking page or information request form, which process them under their own privacy policies. The calculator never shares your figures with these tools. These optional pages receive only the details you choose to enter there and fixed campaign parameters that identify the link placement; the calculator never pre-fills them with your inputs.
 
 Fonts and all other site files are served from our own domain. Links to Sharc (sharc.ai), its booking page and info-request form, and GitHub take you to those sites, which have their own policies.
 
@@ -97,8 +97,7 @@ Depending on where you live, you may have the right to access, correct, delete, 
 | --- | --- | --- |
 | [Lovable](https://lovable.dev) | Hosting, cookie-free usage analytics, error reporting | Page requests, anonymous action events, error messages |
 | [GitHub](https://github.com) | Public source code hosting | Nothing from the calculator; only visitors who open the repository |
-| [Reevo](https://reevo.ai) | Sharc walkthrough booking, used only if you choose to book | Only the details you enter on its separate booking page; nothing from the calculator |
-| [FORM TOOL] | Sharc information requests, used only if you choose to request information | Only the details you enter on its separate form; nothing from the calculator |
+| [Reevo](https://reevo.ai) | Sharc walkthrough booking and information requests, used only if you choose to book or request | Only the details you enter on its separate booking page or form; nothing from the calculator |
 
 ## Reporting a security issue
 
