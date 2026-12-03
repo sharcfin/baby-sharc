@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Landing",
-      "Twelve months of operating data in, 29 metrics out: growth, retention, unit economics, cash efficiency, and how much of the work is done by people versus AI and systems.",
+      "See what's really driving your SaaS growth. Free calculator: ARR bridge, retention, CAC payback, burn, and the people, AI, and systems mix behind every dollar. Board-ready summary in minutes.",
       "/",
     ),
   component: Landing,
