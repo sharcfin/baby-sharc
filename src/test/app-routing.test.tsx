@@ -18,6 +18,7 @@ const PAGES = [
   "/board-summary",
   "/inputs",
   "/glossary",
+  "/how-i-built-it",
 ] as const;
 
 describe("App routing", () => {

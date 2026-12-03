@@ -10,7 +10,7 @@ import { sitemapPathForLocation, sitemapStaticPaths, sitemapXML } from "@/lib/si
 describe("Public sitemap", () => {
   const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-  it("includes all eleven public calculator and introduction pages, not the sitemap endpoint", () => {
+  it("includes all thirteen public calculator and introduction pages, not the sitemap endpoint", () => {
     expect(sitemapStaticPaths(router)).toEqual([
       "/",
       "/about",
@@ -18,6 +18,7 @@ describe("Public sitemap", () => {
       "/efficiency",
       "/glossary",
       "/growth",
+      "/how-i-built-it",
       "/inputs",
       "/overview",
       "/privacy",
@@ -35,7 +36,7 @@ describe("Public sitemap", () => {
     expect(xml).toContain("<loc>https://www.saascalc.sheenaweinberg.com/about</loc>");
     expect(xml).not.toContain("<lastmod>");
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    expect(urls.length).toBe(12);
+    expect(urls.length).toBe(13);
     expect(
       urls.every(
         (url) =>

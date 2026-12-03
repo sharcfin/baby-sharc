@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Publish the build story: a public /how-i-built-it page listing the 20 milestone prompts with what each produced, linked from the footer and About (186 tests pass; preview verified)
+
 - [x] CSV repair: explain rejected imports using local validation rules and allow cell editing before importing, without AI or data uploads (desktop and phone flow verified; all 181 tests pass)
 
 - [ ] BS-009: Add off-app Sharc booking and info links, UTM attribution, contextual prompts, analytics, policy and decision log (booking and info URLs supplied and verified live; button says 15 minutes to match the booking page; Sheena responds within one business day and stays the responder if she takes a full-time role)

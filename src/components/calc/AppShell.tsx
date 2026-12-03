@@ -27,7 +27,7 @@ export const NAV = [
 ] as const;
 
 /** Pages that explain the tool rather than measure a company. */
-const MARKETING_PATHS = new Set<string>(["/", "/about"]);
+const MARKETING_PATHS = new Set<string>(["/", "/about", "/how-i-built-it"]);
 
 /** Uploaded shark brand mark. */
 export function SharkMark({ size = 32 }: { size?: number }) {
@@ -213,12 +213,19 @@ export function AppShell({ children }: { children: ReactNode }) {
             <p className="mb-1">{POSITIONING.footer}</p>
             <p className="mb-1">{POSITIONING.usOnly}</p>
             {!isLanding ? <p>{benchmarkDisclaimer(SHOW_BENCHMARKS)}</p> : null}
-            <p className="mt-1">
+            <p className="mt-1 flex flex-wrap items-center gap-2">
               <Link
                 to="/privacy"
                 className="underline decoration-border underline-offset-4 hover:text-foreground"
               >
                 Privacy
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link
+                to="/how-i-built-it"
+                className="underline decoration-border underline-offset-4 hover:text-foreground"
+              >
+                How I built this
               </Link>
             </p>
           </footer>

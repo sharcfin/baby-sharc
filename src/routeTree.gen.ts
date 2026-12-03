@@ -15,6 +15,7 @@ import { Route as BoardSummaryRouteImport } from './routes/board-summary'
 import { Route as EfficiencyRouteImport } from './routes/efficiency'
 import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as GrowthRouteImport } from './routes/growth'
+import { Route as HowIBuiltItRouteImport } from './routes/how-i-built-it'
 import { Route as InputsRouteImport } from './routes/inputs'
 import { Route as OverviewRouteImport } from './routes/overview'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -51,6 +52,11 @@ const GlossaryRoute = GlossaryRouteImport.update({
 const GrowthRoute = GrowthRouteImport.update({
   id: '/growth',
   path: '/growth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowIBuiltItRoute = HowIBuiltItRouteImport.update({
+  id: '/how-i-built-it',
+  path: '/how-i-built-it',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InputsRoute = InputsRouteImport.update({
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/efficiency': typeof EfficiencyRoute
   '/glossary': typeof GlossaryRoute
   '/growth': typeof GrowthRoute
+  '/how-i-built-it': typeof HowIBuiltItRoute
   '/inputs': typeof InputsRoute
   '/overview': typeof OverviewRoute
   '/privacy': typeof PrivacyRoute
@@ -111,6 +118,7 @@ export interface FileRoutesByTo {
   '/efficiency': typeof EfficiencyRoute
   '/glossary': typeof GlossaryRoute
   '/growth': typeof GrowthRoute
+  '/how-i-built-it': typeof HowIBuiltItRoute
   '/inputs': typeof InputsRoute
   '/overview': typeof OverviewRoute
   '/privacy': typeof PrivacyRoute
@@ -127,6 +135,7 @@ export interface FileRoutesById {
   '/efficiency': typeof EfficiencyRoute
   '/glossary': typeof GlossaryRoute
   '/growth': typeof GrowthRoute
+  '/how-i-built-it': typeof HowIBuiltItRoute
   '/inputs': typeof InputsRoute
   '/overview': typeof OverviewRoute
   '/privacy': typeof PrivacyRoute
@@ -144,6 +153,7 @@ export interface FileRouteTypes {
     | '/efficiency'
     | '/glossary'
     | '/growth'
+    | '/how-i-built-it'
     | '/inputs'
     | '/overview'
     | '/privacy'
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/efficiency'
     | '/glossary'
     | '/growth'
+    | '/how-i-built-it'
     | '/inputs'
     | '/overview'
     | '/privacy'
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/efficiency'
     | '/glossary'
     | '/growth'
+    | '/how-i-built-it'
     | '/inputs'
     | '/overview'
     | '/privacy'
@@ -190,6 +202,7 @@ export interface RootRouteChildren {
   EfficiencyRoute: typeof EfficiencyRoute
   GlossaryRoute: typeof GlossaryRoute
   GrowthRoute: typeof GrowthRoute
+  HowIBuiltItRoute: typeof HowIBuiltItRoute
   InputsRoute: typeof InputsRoute
   OverviewRoute: typeof OverviewRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -241,6 +254,13 @@ declare module '@tanstack/react-router' {
       path: '/growth'
       fullPath: '/growth'
       preLoaderRoute: typeof GrowthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-i-built-it': {
+      id: '/how-i-built-it'
+      path: '/how-i-built-it'
+      fullPath: '/how-i-built-it'
+      preLoaderRoute: typeof HowIBuiltItRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inputs': {
@@ -302,6 +322,7 @@ const rootRouteChildren: RootRouteChildren = {
   EfficiencyRoute: EfficiencyRoute,
   GlossaryRoute: GlossaryRoute,
   GrowthRoute: GrowthRoute,
+  HowIBuiltItRoute: HowIBuiltItRoute,
   InputsRoute: InputsRoute,
   OverviewRoute: OverviewRoute,
   PrivacyRoute: PrivacyRoute,
