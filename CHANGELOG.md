@@ -4,6 +4,7 @@ Semantic versioning. Any formula change is a major version with a note on what c
 
 ## 1.0.0 (unreleased)
 
+- Addresses: the crawler rules now name the sitemap on www.saascalc.sheenaweinberg.com instead of the retired babysharc address, and the sitemap route shares the page metadata's site address constant (decision 30). calc.sharc.ai, www.calc.sharc.ai and saascalc.sheenaweinberg.com were confirmed to redirect 301 to the primary address.
 - BS-013: the policy (v1.6), README and docs name Sharc AI, Inc. as operator with Sheena as builder (decision 28). Cookie and anonymous usage wording updated. Benchmark tags read Better or Worse than median, and median comparisons follow each metric's direction (longer or shorter for CAC payback, higher or lower for cost and ratio metrics). The under-$5M ARR-per-employee p25 is left empty (decision 29) and the license note records the granted permission. Internal component and constant names no longer say Sharc.
 - Policy v1.5: all bracketed placeholders are resolved. Effective December 3, 2026; hosting request logs are retained up to 90 days subject to Trust Center confirmation; usage and error retention criteria and the SCCs plus UK Addendum transfer safeguards are stated. Decision 27 records that no EU representative is appointed and the question remains open with the attorney.
 - Policy v1.4: the calculator states that it is intended for users in the United States, in the policy and in the site footer. The EEA, UK, and Switzerland legal-basis and rights sections are unchanged. Decision 26.

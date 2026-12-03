@@ -42,5 +42,6 @@
 - [ ] BS-008: Switch the content security policy from report-only to enforced once the live site shows no violations
 - [x] Personal project switch: operator, copy, booking calls to action, domain, policy 1.3
 - [x] BS-013: Sharc AI, Inc. as operator (policy 1.6), benchmark wording and tags, under-$5M p25 empty, cookie and usage wording, lint, internal renames
-- [ ] BS-013 item 2 (owner): point babysharc.sharc.ai and babysharc.sheenaweinberg.com DNS at the site (connect them as domains), keep redirects 12 months; update the GitHub website field
+- [x] BS-013 item 2: the old babysharc names were replaced by calc.sharc.ai, www.calc.sharc.ai and saascalc.sheenaweinberg.com, all connected and 301 to www.saascalc.sheenaweinberg.com; the crawler rules now name the sitemap at the primary address (decision 30)
+- [ ] BS-013 item 2 (owner): update the GitHub repository website field
 - [x] US-only statement: policy v1.4 and the site footer say the tool is intended for users in the United States; EU privacy sections kept (decision 26)

@@ -1,7 +1,10 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { QueryClient } from "@tanstack/react-query";
 import { createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
+import { SITE_URL } from "@/lib/head";
 import { sitemapPathForLocation, sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 describe("Public sitemap", () => {
@@ -26,16 +29,17 @@ describe("Public sitemap", () => {
 
   it("uses the custom public domain without invented lastmod dates", () => {
     const xml = sitemapXML(
-      "https://babysharc.sharc.ai",
+      "https://www.saascalc.sheenaweinberg.com",
       sitemapStaticPaths(router).map((path) => ({ path })),
     );
-    expect(xml).toContain("<loc>https://babysharc.sharc.ai/about</loc>");
+    expect(xml).toContain("<loc>https://www.saascalc.sheenaweinberg.com/about</loc>");
     expect(xml).not.toContain("<lastmod>");
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     expect(urls.length).toBe(12);
     expect(
       urls.every(
-        (url) => url !== undefined && new URL(url).origin === "https://babysharc.sharc.ai",
+        (url) =>
+          url !== undefined && new URL(url).origin === "https://www.saascalc.sheenaweinberg.com",
       ),
     ).toBe(true);
   });
@@ -64,9 +68,9 @@ describe("Public sitemap", () => {
   });
 
   it("rejects query strings and external paths", () => {
-    expect(() => sitemapXML("https://babysharc.sharc.ai", [{ path: "//example.com" }])).toThrow(
-      "Invalid sitemap path",
-    );
+    expect(() =>
+      sitemapXML("https://www.saascalc.sheenaweinberg.com", [{ path: "//example.com" }]),
+    ).toThrow("Invalid sitemap path");
     expect(
       sitemapPathForLocation(
         router,
@@ -74,5 +78,14 @@ describe("Public sitemap", () => {
         "/about",
       ),
     ).toBeUndefined();
+  });
+});
+
+describe("Crawler rules", () => {
+  const robots = readFileSync(join(process.cwd(), "public", "robots.txt"), "utf8");
+
+  it("points crawlers at the sitemap on the live primary address", () => {
+    expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
+    expect(robots).not.toMatch(/babysharc/i);
   });
 });
