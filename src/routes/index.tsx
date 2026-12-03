@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -49,7 +50,7 @@ function Landing() {
           <Link
             to="/overview"
             onClick={() =>
-              window.__lovableEvents?.track?.("project.calculator_entered", {
+              track("project.calculator_entered", {
                 destination: "overview",
               })
             }
@@ -62,7 +63,7 @@ function Landing() {
           <Link
             to="/inputs"
             onClick={() =>
-              window.__lovableEvents?.track?.("project.calculator_entered", {
+              track("project.calculator_entered", {
                 destination: "inputs",
               })
             }
@@ -79,7 +80,7 @@ function Landing() {
           target="_blank"
           rel="noreferrer"
           onClick={() =>
-            window.__lovableEvents?.track?.("project.external_link_clicked", {
+            track("project.external_link_clicked", {
               action: "github_opened",
             })
           }

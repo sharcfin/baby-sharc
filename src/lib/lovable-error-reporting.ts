@@ -24,7 +24,8 @@ declare global {
   }
 }
 
-export function reportLovableError(error: unknown, context: Record<string, unknown> = {}) {
+/** Sends only the error, the route path and fixed string labels: never app state, inputs or the company name. */
+export function reportLovableError(error: unknown, context: Record<string, string> = {}) {
   if (typeof window === "undefined") return;
   window.__lovableEvents?.captureException?.(
     error,

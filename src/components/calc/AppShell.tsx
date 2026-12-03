@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, Moon, Sun } from "lucide-react";
 import type { ReactNode } from "react";
@@ -112,7 +113,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     value={endIndex}
                     onChange={(e) => {
                       setEndIndex(Number(e.target.value));
-                      window.__lovableEvents?.track?.("project.calculator_interaction", {
+                      track("project.calculator_interaction", {
                         action: "period_changed",
                         own_data: !isSample,
                       });
@@ -133,7 +134,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     value={stage}
                     onChange={(e) => {
                       setStage(e.target.value as StageId);
-                      window.__lovableEvents?.track?.("project.calculator_interaction", {
+                      track("project.calculator_interaction", {
                         action: "stage_changed",
                         own_data: !isSample,
                       });
@@ -211,6 +212,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           <footer className="no-print border-t border-border px-4 py-4 text-xs text-muted-foreground md:px-8">
             <p className="mb-1">{POSITIONING.footer}</p>
             {!isLanding ? <p>{benchmarkDisclaimer(SHOW_BENCHMARKS)}</p> : null}
+            <p className="mt-1">
+              <Link
+                to="/privacy"
+                className="underline decoration-border underline-offset-4 hover:text-foreground"
+              >
+                Privacy
+              </Link>
+            </p>
           </footer>
         </div>
       </div>

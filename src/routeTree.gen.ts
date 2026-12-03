@@ -17,6 +17,7 @@ import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as GrowthRouteImport } from './routes/growth'
 import { Route as InputsRouteImport } from './routes/inputs'
 import { Route as OverviewRouteImport } from './routes/overview'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResourceMixRouteImport } from './routes/resource-mix'
 import { Route as RetentionRouteImport } from './routes/retention'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -62,6 +63,11 @@ const OverviewRoute = OverviewRouteImport.update({
   path: '/overview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourceMixRoute = ResourceMixRouteImport.update({
   id: '/resource-mix',
   path: '/resource-mix',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/growth': typeof GrowthRoute
   '/inputs': typeof InputsRoute
   '/overview': typeof OverviewRoute
+  '/privacy': typeof PrivacyRoute
   '/resource-mix': typeof ResourceMixRoute
   '/retention': typeof RetentionRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/growth': typeof GrowthRoute
   '/inputs': typeof InputsRoute
   '/overview': typeof OverviewRoute
+  '/privacy': typeof PrivacyRoute
   '/resource-mix': typeof ResourceMixRoute
   '/retention': typeof RetentionRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/growth': typeof GrowthRoute
   '/inputs': typeof InputsRoute
   '/overview': typeof OverviewRoute
+  '/privacy': typeof PrivacyRoute
   '/resource-mix': typeof ResourceMixRoute
   '/retention': typeof RetentionRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/growth'
     | '/inputs'
     | '/overview'
+    | '/privacy'
     | '/resource-mix'
     | '/retention'
     | '/sitemap.xml'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/growth'
     | '/inputs'
     | '/overview'
+    | '/privacy'
     | '/resource-mix'
     | '/retention'
     | '/sitemap.xml'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/growth'
     | '/inputs'
     | '/overview'
+    | '/privacy'
     | '/resource-mix'
     | '/retention'
     | '/sitemap.xml'
@@ -180,6 +192,7 @@ export interface RootRouteChildren {
   GrowthRoute: typeof GrowthRoute
   InputsRoute: typeof InputsRoute
   OverviewRoute: typeof OverviewRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResourceMixRoute: typeof ResourceMixRoute
   RetentionRoute: typeof RetentionRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -244,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OverviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resource-mix': {
       id: '/resource-mix'
       path: '/resource-mix'
@@ -284,6 +304,7 @@ const rootRouteChildren: RootRouteChildren = {
   GrowthRoute: GrowthRoute,
   InputsRoute: InputsRoute,
   OverviewRoute: OverviewRoute,
+  PrivacyRoute: PrivacyRoute,
   ResourceMixRoute: ResourceMixRoute,
   RetentionRoute: RetentionRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

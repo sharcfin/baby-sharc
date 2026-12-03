@@ -31,7 +31,7 @@ This free version runs on numbers you enter or upload. Sharc connects the same m
 
 ## Privacy
 
-Runs entirely in the browser. Your numbers never leave your browser.
+Runs entirely in the browser. Your numbers never leave your browser. Full policy: [babysharc.sharc.ai/privacy](https://babysharc.sharc.ai/privacy). Security reports: see [SECURITY.md](SECURITY.md).
 
 ## Built with
 

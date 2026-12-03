@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { SampleSwitcher } from "@/components/calc/SampleSwitcher";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
@@ -98,7 +99,7 @@ function Inputs() {
   };
   /** Sent once per edited cell, when it loses focus with a changed value. */
   const trackEdit = () =>
-    window.__lovableEvents?.track?.("project.calculator_interaction", {
+    track("project.calculator_interaction", {
       action: "input_changed",
       own_data: true,
     });
@@ -115,7 +116,7 @@ function Inputs() {
     setNotes(res.notes);
     setImportMismatches(res.totalMismatches);
     setUserData({ companyName: isSample ? "Your company" : dataset.companyName, rows: res.rows });
-    window.__lovableEvents?.track?.("project.calculator_interaction", {
+    track("project.calculator_interaction", {
       action: "csv_imported",
       own_data: true,
     });
@@ -135,7 +136,7 @@ function Inputs() {
       const blank = { ...last, month: addMonths(last.month, 1) } as MonthInput;
       return [...rs, blank];
     });
-    window.__lovableEvents?.track?.("project.calculator_interaction", {
+    track("project.calculator_interaction", {
       action: "month_added",
       own_data: true,
     });
@@ -143,7 +144,7 @@ function Inputs() {
   const removeLast = () => {
     if (rows.length <= 1) return;
     updateRows((rs) => rs.slice(0, -1));
-    window.__lovableEvents?.track?.("project.calculator_interaction", {
+    track("project.calculator_interaction", {
       action: "month_removed",
       own_data: true,
     });
@@ -175,7 +176,7 @@ function Inputs() {
             <a
               href={SHARC_URL}
               onClick={() => {
-                window.__lovableEvents?.track?.("project.sharc_upgrade_clicked", {
+                track("project.sharc_upgrade_clicked", {
                   action: "inputs",
                 });
               }}
@@ -205,7 +206,7 @@ function Inputs() {
               toCsv(rows),
               "text/csv",
             );
-            window.__lovableEvents?.track?.("project.calculator_interaction", {
+            track("project.calculator_interaction", {
               action: "csv_exported",
               own_data: !isSample,
             });
@@ -221,7 +222,7 @@ function Inputs() {
           className={btn}
           onClick={() => {
             resetToSample();
-            window.__lovableEvents?.track?.("project.calculator_interaction", {
+            track("project.calculator_interaction", {
               action: "sample_reset",
               own_data: false,
             });

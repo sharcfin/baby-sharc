@@ -42,7 +42,7 @@ use the editor.
 
 - Keep the landing introduction independent of calculator state, with calculator controls and benchmark disclaimers restricted to other pages. Why: the homepage stays uncluttered without changing the tool.
 
-- Use native visitor analytics for page views and inline optional track calls for calculator actions; register closed event schemas and send only action enums and sample-status booleans. Why: avoid duplicate page views and keep company inputs out of analytics.
+- Use native visitor analytics for page views and calculator-action events sent only through track() in src/lib/analytics.ts (skips when Global Privacy Control is on); register closed event schemas and send only action enums and sample-status booleans. Why: avoid duplicate page views and keep company inputs out of analytics.
 
 - Serve uploaded brand imagery through asset pointers, keep the favicon as a small public raster, serve the current branded share thumbnail at public/og-image.png for its stable public URL, and set absolute self-referencing URLs through leaf pageHead metadata. Why: consistent branding without duplicate head tags or bulky repository images.
 - Share the display name from src/lib/brand.ts across metadata and deterministic summary copy. Why: renaming the tool stays consistent without changing addresses or browser storage.
@@ -52,3 +52,5 @@ use the editor.
 - Built-in example companies live in src/lib/samples.ts (CSV copies in src/data); the chosen example is its own localStorage key and switching never touches own data. Why: visitors compare scenarios without risking their inputs.
 
 - CSV import rejects files that would yield wrong numbers (missing required columns, duplicate months, blank required cells); only optional columns default to 0, with a note. Why: a confident wrong number costs more than an error message.
+- Device storage is limited to the saic: localStorage keys; add no cookies or other storage without revisiting BS-008. Why: strictly necessary storage needs no EU consent.
+- Fonts are self-hosted and no page loads third-party resources; security headers live in src/lib/security-headers.ts. Why: no visitor IP transfers and a same-origin CSP.

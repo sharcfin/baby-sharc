@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { useEffect, useState } from "react";
 import { CompanyName } from "@/components/calc/AppShell";
 import { Button } from "@/components/ui/button";
@@ -60,7 +61,7 @@ export function SharcUpgrade({ placement }: { placement: "overview" | "board_sum
         <a
           href={SHARC_URL}
           onClick={() => {
-            window.__lovableEvents?.track?.("project.sharc_upgrade_clicked", { action: placement });
+            track("project.sharc_upgrade_clicked", { action: placement });
           }}
         >
           {POSITIONING.cta}

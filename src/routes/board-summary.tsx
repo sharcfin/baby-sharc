@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -36,7 +37,7 @@ function BoardSummaryPage() {
     try {
       await navigator.clipboard.writeText(md);
       toast.success("Board summary copied");
-      window.__lovableEvents?.track?.("project.calculator_interaction", {
+      track("project.calculator_interaction", {
         action: "summary_copied",
         own_data: !isSample,
       });
@@ -51,7 +52,7 @@ function BoardSummaryPage() {
     a.download = `${report.companyName.replace(/\W+/g, "-").toLowerCase()}-board-summary.md`;
     a.click();
     URL.revokeObjectURL(url);
-    window.__lovableEvents?.track?.("project.calculator_interaction", {
+    track("project.calculator_interaction", {
       action: "summary_downloaded",
       own_data: !isSample,
     });
@@ -76,7 +77,7 @@ function BoardSummaryPage() {
             className={btn}
             onClick={() => {
               window.print();
-              window.__lovableEvents?.track?.("project.calculator_interaction", {
+              track("project.calculator_interaction", {
                 action: "summary_print_requested",
                 own_data: !isSample,
               });

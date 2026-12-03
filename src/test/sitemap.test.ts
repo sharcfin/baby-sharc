@@ -17,6 +17,7 @@ describe("Public sitemap", () => {
       "/growth",
       "/inputs",
       "/overview",
+      "/privacy",
       "/resource-mix",
       "/retention",
       "/unit-economics",
@@ -31,7 +32,7 @@ describe("Public sitemap", () => {
     expect(xml).toContain("<loc>https://babysharc.sharc.ai/about</loc>");
     expect(xml).not.toContain("<lastmod>");
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    expect(urls.length).toBe(11);
+    expect(urls.length).toBe(12);
     expect(
       urls.every(
         (url) => url !== undefined && new URL(url).origin === "https://babysharc.sharc.ai",

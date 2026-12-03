@@ -31,3 +31,9 @@
 - [x] BS-003: Verify exact positioning hero, first-visit collapse, upgrade blocks, summary exports, and shared footer
 - [x] BS-003: Verify README live-data section, decision 14, CHANGELOG entry, and updated Board Summary fixture
 - [ ] Confirm sharc.ai publicly describes live accounting/CRM connections and team setup before launch (waits on the Sharc website content)
+
+- [x] BS-008 code items: self-hosted Inter, GPC check, sidebar removed, error-report test, security headers, SECURITY.md, /privacy page, decisions 22 to 24
+- [ ] BS-008: Replace the draft /privacy and SECURITY.md text with the final policy (waits on Sheena)
+- [ ] BS-008: Add the legal entity name, address, Lovable DPA transfer safeguard and log retention to /privacy, then bump to v1.1 (waits on Sheena and the DPA)
+- [ ] BS-008: GitHub secret scanning, push protection and Dependabot; security@sharc.ai alias test; attorney review and EU representative question (owner actions)
+- [ ] BS-008: Switch the content security policy from report-only to enforced once the live site shows no violations
