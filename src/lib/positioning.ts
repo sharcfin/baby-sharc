@@ -4,7 +4,8 @@ import { APP_NAME } from "./brand";
 export const SHARC_URL = "https://sharc.ai";
 
 // Supplied by the owner after the external Sharc booking page and info form are live.
-export const SHARC_BOOKING_URL: string | null = null;
+export const SHARC_BOOKING_URL: string | null =
+  "https://cal.reevo.ai/schedule/sheena-sharc-ai/15-minute-intro-call";
 export const SHARC_INFO_URL: string | null = null;
 export const SHARC_LEAD_CAPTURE_READY = Boolean(SHARC_BOOKING_URL && SHARC_INFO_URL);
 

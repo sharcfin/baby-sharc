@@ -1,7 +1,13 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OverviewIntro, SharcUpgrade } from "@/components/calc/SharcPositioning";
-import { beginOverviewVisit, OVERVIEW_INTRO_KEY, saveOverviewPreference } from "@/lib/positioning";
+import {
+  beginOverviewVisit,
+  OVERVIEW_INTRO_KEY,
+  saveOverviewPreference,
+  SHARC_BOOKING_URL,
+  sharcUrl,
+} from "@/lib/positioning";
 import { AppStateProvider } from "@/state/app-state";
 
 beforeEach(() => localStorage.clear());
@@ -58,6 +64,18 @@ describe("Overview intro preference", () => {
     expect(beginOverviewVisit(localStorage)).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "More" }));
     expect(beginOverviewVisit(localStorage)).toBe(true);
+  });
+});
+
+describe("Booking destination", () => {
+  it("uses the supplied Reevo page with fixed placement attribution", () => {
+    expect(SHARC_BOOKING_URL).toBe(
+      "https://cal.reevo.ai/schedule/sheena-sharc-ai/15-minute-intro-call",
+    );
+    if (!SHARC_BOOKING_URL) throw new Error("Booking URL is not configured");
+    const linked = new URL(sharcUrl(SHARC_BOOKING_URL, "overview"));
+    expect(linked.searchParams.get("utm_content")).toBe("overview");
+    expect(linked.searchParams.get("utm_source")).toBe("calculator");
   });
 });
 
