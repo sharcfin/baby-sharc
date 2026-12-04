@@ -31,7 +31,7 @@ function Landing() {
         />
         <div className="min-w-0">
           <h1 className="font-semibold">
-            <span className="block text-5xl leading-[1.05] sm:text-7xl">Sheena's</span>{" "}
+            <span className="block text-5xl leading-[1.05] sm:text-7xl">Free Demo</span>{" "}
             <span className="mt-3 block text-lg font-medium text-primary sm:text-2xl">
               SaaS + AI Efficiency Calculator
             </span>
