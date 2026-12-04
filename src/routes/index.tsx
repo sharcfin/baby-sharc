@@ -31,7 +31,7 @@ function Landing() {
         />
         <div className="min-w-0">
           <h1 className="font-semibold">
-            <span className="block text-5xl leading-[1.05] sm:text-7xl">Free Demo</span>{" "}
+            <span className="block text-5xl leading-[1.05] sm:text-7xl">Sharc Free Demo</span>{" "}
             <span className="mt-3 block text-lg font-medium text-primary sm:text-2xl">
               SaaS + AI Efficiency Calculator
             </span>
@@ -42,12 +42,12 @@ function Landing() {
         A free demo for SaaS founders, finance leaders, and operators.
       </p>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-        Revenue growth can hide customers leaving, acquisition costs taking too long to pay back,
+        Revenue growth and surface level metrics can hide a leaky customer base, acquisition costs taking too long to pay back,
         and spending that shortens your runway. Looking at metrics in isolation can also leave
         expansion opportunities and a more efficient people, AI, and systems mix unexplored.
       </p>
       <p className="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
-        Check your numbers together. See where growth is leaking, what it costs to win it, and
+        Sharc delivers a comprehensive view, instantly. See where growth is leaking, what it costs to win it, and
         where to focus next, then take a clear summary into your next board or budget discussion.
       </p>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
