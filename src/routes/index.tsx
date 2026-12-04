@@ -42,8 +42,13 @@ function Landing() {
         A free demo for SaaS founders, finance leaders, and operators.
       </p>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-        Explore best-practice metrics for growth, retention, efficiency, cash, and the people, AI,
-        and systems behind every dollar.
+        Revenue growth can hide customers leaving, acquisition costs taking too long to pay back,
+        and spending that shortens your runway. Looking at metrics in isolation can also leave
+        expansion opportunities and a more efficient people, AI, and systems mix unexplored.
+      </p>
+      <p className="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
+        Check your numbers together. See where growth is leaking, what it costs to win it, and
+        where to focus next, then take a clear summary into your next board or budget discussion.
       </p>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
         Built to instantly deliver SaaS analysis that's easier to understand and use, offered free as a
@@ -59,7 +64,7 @@ function Landing() {
               })
             }
           >
-            Open the calculator
+            Explore the demo
             <ArrowRight aria-hidden="true" />
           </Link>
         </Button>
@@ -72,7 +77,7 @@ function Landing() {
               })
             }
           >
-            Use your own data
+            Check your own numbers
           </Link>
         </Button>
       </div>
