@@ -31,7 +31,9 @@ function Landing() {
         />
         <div className="min-w-0">
           <h1 className="font-semibold">
-            <span className="block text-5xl leading-[1.05] sm:text-7xl">Sharc Free Demo</span>{" "}
+            <span className="block text-4xl leading-[1.08] sm:text-6xl">
+              Find where your SaaS growth is leaking.
+            </span>
             <span className="mt-3 block text-lg font-medium text-primary sm:text-2xl">
               SaaS + AI Efficiency Calculator
             </span>
@@ -39,36 +41,58 @@ function Landing() {
         </div>
       </div>
       <p className="mt-10 max-w-2xl text-xl font-medium leading-snug sm:text-2xl">
-        A free demo for SaaS founders, finance leaders, and operators.
+        A free, working Sharc demo for SaaS founders, CFOs, and operators. Enter your core metrics
+        and get a board-ready read on retention, CAC payback, burn, and where to focus next.
       </p>
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-        Revenue growth and surface level metrics can hide a leaky customer base, acquisition costs taking too long to pay back,
-        and spending that shortens your runway. Looking at metrics in isolation can also leave
-        expansion opportunities and a more efficient people, AI, and systems mix unexplored.
+
+      <section aria-labelledby="why-it-matters" className="mt-10">
+        <h2 id="why-it-matters" className="text-xl font-semibold">
+          Why it matters
+        </h2>
+        <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Top-line growth can mask churn, slow CAC payback, and spending that shortens your runway.
+          Metrics read one at a time also hide expansion upside and a leaner mix of people, AI, and
+          systems. Sharc reads them together.
+        </p>
+      </section>
+
+      <section aria-labelledby="how-it-works" className="mt-8">
+        <h2 id="how-it-works" className="text-xl font-semibold">
+          How it works
+        </h2>
+        <ol className="mt-3 max-w-2xl list-decimal space-y-2 pl-5 text-base leading-relaxed sm:text-lg">
+          <li>
+            <span className="font-semibold">Enter your numbers:</span> monthly ARR moves, customer
+            counts, revenue and costs, spend by function and by resource class, headcount, and cash.
+            Thirteen months, typed in or imported as CSV.
+          </li>
+          <li>
+            <span className="font-semibold">Sharc connects them:</span> retention, unit economics,
+            burn, and runway in one view.
+          </li>
+          <li>
+            <span className="font-semibold">Take it to the room:</span> a plain-language summary
+            ready for your next board or budget discussion.
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="what-you-see" className="mt-8">
+        <h2 id="what-you-see" className="text-xl font-semibold">
+          What you'll see
+        </h2>
+        <ul className="mt-3 max-w-2xl list-disc space-y-1 pl-5 text-base leading-relaxed sm:text-lg">
+          <li>Where growth is leaking</li>
+          <li>What it costs to win each new dollar</li>
+          <li>Where to focus next</li>
+        </ul>
+      </section>
+
+      <p className="mt-8 max-w-2xl text-base font-medium leading-relaxed sm:text-lg">
+        Free and anonymous. Your numbers stay in your browser.
       </p>
-      <p className="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
-        Sharc delivers a comprehensive view, instantly. See where growth is leaking, what it costs to win it, and
-        where to focus next, then take a clear summary into your next board or budget discussion.
-      </p>
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-        Built to instantly deliver SaaS analysis that's easier to understand and use, offered free as a
-        working proof case. No account or email required. Your numbers never leave your browser.
-      </p>
-      <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+      <div className="mt-6">
         <Button asChild size="lg" className="h-12 px-6 shadow-none">
-          <Link
-            to="/overview"
-            onClick={() =>
-              track("project.calculator_entered", {
-                destination: "overview",
-              })
-            }
-          >
-            Explore the demo
-            <ArrowRight aria-hidden="true" />
-          </Link>
-        </Button>
-        <Button asChild variant="ghost" size="lg" className="h-12 px-6 text-muted-foreground">
           <Link
             to="/inputs"
             onClick={() =>
@@ -77,10 +101,12 @@ function Landing() {
               })
             }
           >
-            Check your own numbers
+            Run my analysis
+            <ArrowRight aria-hidden="true" />
           </Link>
         </Button>
       </div>
+
       <section aria-labelledby="behind-the-build" className="mt-10 border-t border-border pt-6">
         <h2 id="behind-the-build" className="text-xl font-semibold">
           Explore how this was built

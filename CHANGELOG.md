@@ -4,6 +4,7 @@ Semantic versioning. Any formula change is a major version with a note on what c
 
 ## 1.0.0 (unreleased)
 
+- Landing page: the headline now leads with "Find where your SaaS growth is leaking." followed by the free Sharc demo, Why it matters, How it works, What you'll see, the free and anonymous note, and a single "Run my analysis" call to action into Inputs. The input list names the fields the calculator actually asks for: monthly ARR moves, customer counts, revenue and costs, spend by function and by resource class, headcount, and cash over thirteen months.
 - Dashboard sizing: tablet navigation no longer consumes a sidebar, header controls align in a phone grid, tiles choose columns from available space, metric notes stay below values, and dense charts scroll within their own panels rather than squeezing labels. No calculation changes.
 - BS-014: replaced the dated prompt log with the supplied six-stage teaching method at /how-it-was-built, including principles, example prompts, stage checks, change requests and review lessons. Neutral, image-free page with a desktop review table and phone cards. The old /how-i-built-it address redirects 301; header, homepage, About and sitemap use the new address.
 - Build story discovery: the story page is now linked from the page header on every marketing page and named in a line under the GitHub note on the landing page, in addition to the footer and About links. A test checks the header and footer links separately.
