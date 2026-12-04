@@ -16,20 +16,27 @@ function readMeta(): MetaEntry[] {
 }
 
 const meta = readMeta();
+const value = (key: string, entry: MetaEntry) => entry[key];
 
 describe("Homepage metadata", () => {
   it("titles the page with the Sharc brand and the landing headline", () => {
-    expect(meta.find((entry) => entry.title)?.title).toBe(TITLE);
+    const title = meta.find((entry) => value("title", entry));
+    expect(title && value("title", title)).toBe(TITLE);
   });
 
   it("describes the free demo in the words the page shows", () => {
-    expect(meta.find((entry) => entry.name === "description")?.content).toBe(DESCRIPTION);
+    const description = meta.find((entry) => value("name", entry) === "description");
+    expect(description && value("content", description)).toBe(DESCRIPTION);
   });
 
   it("repeats the same title and description for social previews", () => {
-    expect(meta.find((entry) => entry.property === "og:title")?.content).toBe(TITLE);
-    expect(meta.find((entry) => entry.property === "og:description")?.content).toBe(DESCRIPTION);
-    expect(meta.find((entry) => entry.name === "twitter:title")?.content).toBe(TITLE);
-    expect(meta.find((entry) => entry.name === "twitter:description")?.content).toBe(DESCRIPTION);
+    const ogTitle = meta.find((entry) => value("property", entry) === "og:title");
+    const ogDescription = meta.find((entry) => value("property", entry) === "og:description");
+    const twitterTitle = meta.find((entry) => value("name", entry) === "twitter:title");
+    const twitterDescription = meta.find((entry) => value("name", entry) === "twitter:description");
+    expect(ogTitle && value("content", ogTitle)).toBe(TITLE);
+    expect(ogDescription && value("content", ogDescription)).toBe(DESCRIPTION);
+    expect(twitterTitle && value("content", twitterTitle)).toBe(TITLE);
+    expect(twitterDescription && value("content", twitterDescription)).toBe(DESCRIPTION);
   });
 });
