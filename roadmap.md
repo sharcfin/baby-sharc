@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Homepage metadata: refresh the stale title and description to match the new landing copy, with a test pinning both (189 tests pass; preview HTML verified)
+
 - [x] Landing page: rewrite the contents around the leak-focused headline, why it matters, how it works, what you'll see, and one "Run my analysis" call to action, with the input list confirmed against the actual fields (186 tests pass; desktop and phone verified)
 
 - [x] Dashboard sizing: tidy shared header controls, tile widths, chart fit, and tablet navigation without changing calculations (186 tests pass; all eight dashboards verified at 320px, 375px, 768px, 1125px and 1440px)

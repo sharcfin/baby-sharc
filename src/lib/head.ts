@@ -6,8 +6,8 @@ const SHARE_IMAGE_URL = new URL("/og-image.png", SITE_URL).href;
 export { APP_NAME } from "./brand";
 
 /** Per-route head tags: title, description, Open Graph, Twitter, canonical. */
-export function pageHead(title: string, description: string, path: string) {
-  const full = path === "/" ? APP_NAME : `${title} | ${APP_NAME}`;
+export function pageHead(title: string, description: string, path: string, fullTitle?: string) {
+  const full = fullTitle ?? (path === "/" ? APP_NAME : `${title} | ${APP_NAME}`);
   return {
     meta: [
       { title: full },

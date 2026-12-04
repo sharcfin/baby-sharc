@@ -11,8 +11,9 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Landing",
-      "See what's really driving your SaaS growth. Free calculator: ARR bridge, retention, CAC payback, burn, and the people, AI, and systems mix behind every dollar. Board-ready summary in minutes.",
+      "A free, working Sharc demo for SaaS founders, CFOs, and operators. Enter your core metrics and get a board-ready read on retention, CAC payback, burn, and where to focus next.",
       "/",
+      "Sharc | Find where your SaaS growth is leaking",
     ),
   component: Landing,
 });
