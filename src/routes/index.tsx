@@ -39,11 +39,15 @@ function Landing() {
         </div>
       </div>
       <p className="mt-10 max-w-2xl text-xl font-medium leading-snug sm:text-2xl">
-        Run your metrics in a flash.
+        A free demo for SaaS founders, finance leaders, and operators.
       </p>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-        Most SaaS dashboards measure key revenue metrics. We measure the health behind each dollar.
-        Your numbers never leave your browser.
+        Explore best-practice metrics for growth, retention, efficiency, cash, and the people, AI,
+        and systems behind every dollar.
+      </p>
+      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Built to make sound SaaS analysis easier to understand and use, it’s offered free as a
+        working proof case. No account or email required. Your numbers never leave your browser.
       </p>
       <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
         <Button asChild size="lg" className="h-12 px-6 shadow-none">
