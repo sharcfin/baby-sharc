@@ -46,7 +46,7 @@ function Landing() {
         and systems behind every dollar.
       </p>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-        Built to make sound SaaS analysis easier to understand and use, it’s offered free as a
+        Built to instantly deliver SaaS analysis that's easier to understand and use, offered free as a
         working proof case. No account or email required. Your numbers never leave your browser.
       </p>
       <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
